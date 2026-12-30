@@ -1,0 +1,159 @@
+# Evaluation, December 30, 2026
+
+All runs used Blender 5.2.6 LTS and Python 3.13 on a Windows 11 desktop, on the processor. Claude wrote the code, chose the tests and ran them, so nothing here is independent evidence unless it says so.
+
+## 1. The original reproduces
+
+"The original" is the first prototype, kept in `original_v1`. Its ten tests pass. The original demo gives pull errors of 0, 0, 0, 10, 50 and 150 mm for the limited cabinet and 0 for the working one. Its author had recorded these on Blender 4.3.2 for Linux. This run extends them to Blender 5.2.6 for Windows. Version 2 gives the same numbers from the same contract within 0.001 mm.
+
+## 2. Original against version 2 on 21 designed scenes
+
+Fourteen scenes are broken by construction and seven work. Both versions got the same edits and tolerance (0.01 mm). The original received the closest contract it can express. Full table: [evidence/comparison.csv](../evidence/comparison.csv).
+
+| | Original | Version 2, default | Version 2, with the matching option |
+|---|---:|---:|---:|
+| Broken scenes caught (of 14) | 6 | 10 | 12 |
+| Broken scenes passed | 7 | 3 | 2 |
+| Broken scenes with no verdict | 1 | 1 | 0 |
+| Working scenes passed (of 7) | 3 | 5 | 6 |
+| Working scenes failed in error | 2 | 0 | 0 |
+| Working scenes with no verdict | 2 | 2 | 1 |
+
+The matching option is `--trust-scripts` for the two scripted scenes and `--baseline` for the shifted assembly.
+
+**Read these counts as a feature checklist.** The scenes were written by the author of version 2, who already knew the gaps in the original. They show which kinds of fault each version can see. They say nothing about how often such faults occur in real projects.
+
+What the original got wrong:
+
+* It passed a pull that turned in place, a pull that stretched, and a second pull that was left behind.
+* It passed a scene whose fault lived in a scripted driver. The original blocks scripts, which is right, and gave no sign that the scene had changed as a result.
+* It failed a correct scene 2 km from the origin, because rounding there is larger than the tolerance.
+
+What version 2 still misses: a fault between samples, and a shape change inside a part's bounds. Both are kept as tests.
+
+## 3. How much rounding to allow
+
+Correct scenes were measured at distances from 0 to 10 km, in three unit scales, for slides and turns. Any error in them is rounding.
+
+* The first setting allowed 4 float steps. One of the first 54 trials used 90 percent of it, which left too little room.
+* On 540 more scenes at 4 steps the worst used 74 percent.
+* The allowance was doubled to 8 steps and checked on another 540 new scenes (68,040 measurements). The worst used 41 percent. None was failed in error. See [evidence/precision.csv](../evidence/precision.csv).
+* The cost: at 0.01 mm, metre scale scenes are inconclusive from 30 m out, and centimetre scale scenes from 10 m out.
+
+The allowance is measured on one simple assembly. Long parent chains could accumulate more rounding.
+
+## 4. The three behaviour demonstration
+
+Revision B replaces one parent link with a copy location constraint. The closed renders of A and B are identical in every pixel at 1280 by 720. SceneProof fails B at 5 degrees and reports 212.36 mm at 90 degrees. By hand, the end of a 300 mm bar that does not turn is off by 150 x √2 = 212.13 mm, and the bar's 14 mm thickness accounts for the rest.
+
+Three timed runs of the whole check took 0.81, 0.76 and 0.79 seconds.
+
+## 5. Real exports that lose or mix motion
+
+The scene, clips and contract were made for this test. The behaviour is that of Blender 5.2.6 with its bundled glTF exporter 5.2.42. The constrained version of the sideboard follows the descriptions in public issues 2588 and 2750. The reporters' own files were not downloaded, so their exact cases are not confirmed here.
+
+The two pulls are held by Child Of constraints. SceneProof passes this scene in Blender. Three clips are then exported in one file: panel left, panel right, door opens.
+
+| Export | Left | Right | Door | Validator errors |
+|---|---|---|---|---:|
+| Pulls parented, NLA tracks (working control) | PASS | PASS | PASS | 0 |
+| Constraints, default settings | 700 mm | 700 mm | 824.2 mm | 0 |
+| Constraints, default settings and Bake All Objects | 700 mm | 700 mm | 824.2 mm | 0 |
+| Constraints, NLA tracks | 700 mm | 700 mm | 824.2 mm | 0 |
+| Constraints, NLA tracks and Bake All Objects | 700 mm | 700 mm | 824.2 mm | 0 |
+| Constraints, NLA tracks, placeholder tracks on the pulls | 1400 mm | PASS | PASS | 0 |
+
+These are two different problems:
+
+1. **Motion left out.** The pulls have no keyframes of their own, so the exporter writes no motion for them. Without Bake All Objects that is the documented default. The Blender manual calls the option "Useful when some objects are constrained without being animated themselves." With NLA tracks it made no difference: the two files are identical byte for byte. In every case the export gave no warning.
+2. **Motion mixed between clips.** The last row uses the workaround from issue 2588. The left clip carries the pull's motion from the right clip, so the pull travels the wrong way. This matches the fault described in 2588. Issue 2750 describes the same mixing and a repository collaborator replied "Confirmed".
+
+By hand: the far edge of the pull is 0.583 m from the hinge, and staying put through 90 degrees leaves it 0.583 x √2 = 0.824 m away.
+
+With only one clip in the scene, three of eight setting combinations kept the pull on the door: Scene mode with or without Bake All Objects, and Active Actions with Bake All Objects ([table](../evidence/export_settings.csv)). In Actions mode with Bake All Objects the pull's motion is saved under a second clip name, so a player that runs only "Door opens" shows the fault. For several separate clips, parenting the pulls was the only arrangement tested that worked.
+
+Checks on the reader itself: part origins matched Blender's own glTF importer within 0.0001 mm on all six files, at every fourth keyframe ([data](../evidence/importer_agreement.csv)). Only the parented file tests a part carried by a turning parent. In the others the parts sit at the top level. Unit tests cover a turn, a slide, interpolation and unreadable files with values worked out by hand.
+
+The validator does its own job correctly here. It tests whether a file follows the glTF standard, and these files do.
+
+## 6. What more positions cost
+
+Twelve shuffled repeats on the sideboard, three behaviours each, including starting Blender ([data](../evidence/probe_cost.csv)):
+
+| Positions per behaviour | Median seconds | Range | Added time |
+|---:|---:|---|---:|
+| 5 | 0.590 | 0.565 to 0.605 | |
+| 41 | 0.620 | 0.605 to 0.701 | 5.0 percent |
+| 201 | 0.694 | 0.675 to 0.725 | 17.6 percent |
+
+The probe study set a rule before this run: stop if 41 positions add more than 10 percent. An independent review by ChatGPT timed checks inside an open Blender 4.3.2 and found 41 positions failed that rule, while the whole run was still unmeasured. Both were then measured here, on a second small scene and on a real one ([data](../evidence/cost)).
+
+| Scene | Timed | 5 positions | 41 positions | 201 positions |
+|---|---|---:|---:|---:|
+| Cabinet, 1 behaviour | Whole run | 0.846 s | 0.842 s | 0.881 s |
+| Cabinet, 1 behaviour | Scene already open | 1.3 ms | 5.9 ms | 27.0 ms |
+| Apartment, 13,861 objects, 3 behaviours | Whole run | 3.43 s | 5.68 s | 16.32 s |
+| Apartment, 13,861 objects, 3 behaviours | Scene already open | 0.56 s | 3.12 s | 14.59 s |
+
+**The 5 percent figure does not carry over to large scenes.** In a tiny scene, starting Blender hides the cost. In the apartment, 41 positions add 65 percent and break the rule. So `--positions` stays optional and off by default. The absolute cost is about 2 seconds for three behaviours, which is still short next to a manual check. Medians are of 10 whole runs for the cabinet, 5 for the apartment, and 10 for each open scene.
+
+With 41 positions the narrow dip that the default samples miss is caught. That fault is 10 mm wide and the spacing is 10 mm, with a sample exactly on its peak. A narrower fault could still slip through.
+
+## 7. The mixed clips, narrowed down
+
+ChatGPT built its own small test of issue 2588 on Blender 4.3.2: an empty and a cube with two tracks. Run twice here on Blender 5.2.6, it gives the same table: the clip on the lower track is wrong by 360.56 mm and the other is right, in both track orders.
+
+With three tracks, two of three clips are wrong. The topmost track is the only one that exports correctly. The review described the first track as the wrong one, which is the two track case of this.
+
+The exporter's source explains it. Before baking an object it isolates that object's own tracks. The tracks of the object it is constrained to all stay on. That predicts that muting all but one track on the target gives the same motion in every clip, and it does. [repro](../repro/overlapping_nla_tracks.py) is a self contained script. No fix has been written or tested.
+
+## 8. First run on scenes that were not built for this test
+
+Four finished scenes from Christian Lunsford's own studio work, made for still images. The scene files are private and are not included. Copies were used. Contracts were written after reading each scene's part list, and the expected verdicts were saved before any check ran. All nine matched ([data](../evidence/real_scenes.csv)).
+
+| Scene | Objects | Parented | Behaviours that held |
+|---|---:|---:|---|
+| Apartment | 13,861 | 1,188 | 3 of 3 |
+| Aircraft cabin | 1,137 | 14 | 1 of 2 |
+| Bedroom | 6,482 | 0 | 0 of 3 |
+| Kitchen | 6,454 | 0 | 0 of 1 |
+
+The failures are plain: the stool's frame moves and its seat stays, the armchair's frame leaves its upholstery, the door leaves its latch. After the loose parts were parented on a second copy, all five passed, and a baseline comparison confirmed that no checked part had moved at rest.
+
+What this does and does not show:
+
+* The checker handles real scenes of this size, and it gave no false alarm on the four behaviours that should hold.
+* These scenes were made for pictures, which come out right without any parenting. A failure here means "not ready for a client who wants to move things". It is not a fault in the images.
+* The behaviours were chosen by hand, by the tool's author, from part names. The counts are no estimate of how common this is.
+* A person could have found these five by looking at the parenting. The prediction shows that. The value to test next is on scenes with constraints and drivers, where it is harder to see.
+* The shade contract is debatable. Real fabric unrolls, so a well made shade might rightly fail it.
+* None of the four scenes contains a constraint, driver or animation, so nothing here tests those in real work.
+
+## 9. A false failure in versions 2.1 and 2.2, fixed in 2.3
+
+The `.glb` check asks whether a clip reaches the largest and smallest listed values. It looked only at keyframes and the points halfway between them. A clip that slides 200 mm in one move passes 105 mm, but the samples were 0, 100 and 200 mm, so the check said 105 mm was never reached. A ChatGPT review reported this and it was reproduced here.
+
+Version 2.3 finds the moment the control passes each listed value and measures every part there, on every pass. A position beyond the move still fails. So does one that a stepped clip jumps over. Both cases have tests.
+
+No earlier result was affected. All 14 exported files behind section 5 were checked again with the same verdicts and errors, because their listed end positions are keyframes. The `.blend` check moves the control to each listed value directly and never had this fault.
+
+**Checking continuously between keyframes was considered and left out.** A baked part that is right at two keyframes drifts most near the middle. In 400 random cases for each step size, the halfway point saw at least 99.9 percent of the worst drift for turns up to 15 degrees between keyframes, 99.5 percent at 45 and 96.7 percent at 90 ([script](../experiments/between_keyframes.py)). Exporters usually write a key on every frame, where turns are far smaller. The remaining risk is a close call in a clip with very few keys. These cases assume that both parts have keys at the same times.
+
+## Mistakes found on the way
+
+* The first build of the demo saved revision B with its door pull 669 mm out of place, because the script read a position before Blender had updated it. The baseline comparison caught it. It was a real mistake, outside the designed set.
+* The first error messages quoted a line of source code. A test caught this.
+* A malformed baseline made the command exit with 1, the code for a broken contract. A final review by another AI reviewer caught it. It now exits with 2 and has a test.
+* The first check of the reader against the importer showed a 696 mm disagreement. The test was wrong: Blender kept the last pose of a previous clip. Loading each clip fresh fixed it.
+* The first side by side render compared two different door angles, because the clip eases in and out. Both sides now play the same keyframes.
+* The first report listed two passing tables before the failure. Failures now come first.
+
+## Not yet tested
+
+The `.glb` reader on files made outside Blender. Blender on Linux or macOS, and any Blender except 5.2.6. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Python 3.10 and 3.11 are supported on paper and are first tested by the GitHub workflow.
+
+## Next
+
+1. Try real scenes that contain constraints, drivers or animation, with a contract written by someone else. Record setup minutes, false alarms and faults found. If writing a contract takes longer than opening the doors by hand across three revisions, stop and rethink the interface.
+2. Run the `.glb` check on an export from a scene from another source, with permission.
+3. Choose test positions from the scene's own limits and drivers.
