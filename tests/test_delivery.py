@@ -88,6 +88,34 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(report["verdict"], "FAIL")
         self.assertIn("never reaches 1000 mm: the closest it gets is 600.00 mm", report["findings"][0])
 
+    def test_listed_position_between_samples_is_reached_and_measured(self):
+        """200 mm in one move passes 105 mm, which is neither a keyframe nor a midpoint."""
+        slide = [(0, "translation", [(0, 0, 0), (.2, 0, 0)])]
+        good = self.score({**SLIDE, "values": [0, .105]}, slide, parented=True)
+        self.assertEqual((good["verdict"], good["findings"]), ("PASS", []))
+        self.assertTrue(any(abs(s["value"] - .105) < 1e-7 for s in good["samples"]))
+        turn = self.score({**SWING, "values": [0, 37]}, [(0, "rotation", TURN)], parented=True)
+        self.assertEqual(turn["verdict"], "PASS")
+        self.assertTrue(any(abs(s["value"] - 37) < 1e-4 for s in turn["samples"]))
+
+    def test_every_crossing_is_measured(self):
+        """The clip opens and closes, so 0.3 is passed twice. The pull is wrong only on the way back."""
+        tracks = [(0, "translation", [(0, 0, 0), (1, 0, 0), (0, 0, 0)]),
+                  (1, "translation", [(1, 0, 0), (2, 0, 0), (1, .5, 0)])]
+        report = self.score({**SLIDE, "values": [0, .3, 1]}, tracks)
+        at = [s["verdict"] for s in report["samples"] if abs(s["value"] - .3) < 1e-6]
+        self.assertEqual(at, ["PASS", "FAIL"])
+
+    def test_position_beyond_the_move_is_still_missed(self):
+        slide = [(0, "translation", [(0, 0, 0), (.2, 0, 0)])]
+        report = self.score({**SLIDE, "values": [0, .205]}, slide, parented=True)
+        self.assertIn("never reaches 205 mm", report["findings"][0])
+
+    def test_step_clip_jumps_over_a_position(self):
+        slide = [(0, "translation", [(0, 0, 0), (.2, 0, 0)])]
+        report = self.score({**SLIDE, "values": [0, .105]}, slide, parented=True, mode="STEP")
+        self.assertIn("never reaches 105 mm", report["findings"][0])
+
     def test_step_clip(self):
         report = self.score(SLIDE, [(0, "translation", [(0, 0, 0), (1, 0, 0)])], parented=True,
                             mode="STEP")

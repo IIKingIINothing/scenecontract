@@ -2,7 +2,8 @@
 
 The file is read directly, so no importer can hide or add a fault. Positions are converted from
 glTF's Y up axes to the Z up axes used in contracts. Parts are measured at every keyframe and
-halfway between keyframes, because players interpolate there.
+halfway between keyframes, because players interpolate there, and wherever the control passes a
+position listed in the contract.
 """
 import json
 import math
@@ -157,6 +158,24 @@ def _progress(b, before, after):
     return math.degrees(math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]))
 
 
+def _crossings(progress, times, goal):
+    """Times between samples at which a moving control passes a listed position."""
+    found = []
+    for a, b in zip(times, times[1:]):
+        low, high = progress(a) - goal, progress(b) - goal
+        if low * high >= 0:
+            continue
+        for _ in range(60):
+            middle = (a + b) / 2
+            if (progress(middle) - goal) * low > 0:
+                a = middle
+            else:
+                b = middle
+        if abs(progress(b) - goal) < 1e-6:  # a stepped clip jumps past without being there
+            found.append(b)
+    return found
+
+
 def measure(path, behaviours):
     """Return, for each behaviour, the rest pose, the edits found in its clip and the poses."""
     file, result = Delivery(path), []
@@ -170,6 +189,11 @@ def measure(path, behaviours):
             raise ValueError(f"{b['name']}: clip {b['clip']!r} moves nothing")
         times = sorted({*keys, *((a + c) / 2 for a, c in zip(keys, keys[1:]))})
         initial = {n: file.points(i) for n, i in nodes.items()}
+
+        def progress(time):
+            control = b["control"]
+            return _progress(b, initial[control], file.points(nodes[control], tracks, time))
+        times = sorted({*times, *(t for v in b["values"] for t in _crossings(progress, times, v))})
         poses = [{n: file.points(i, tracks, t) for n, i in nodes.items()} for t in times]
         values = [_progress(b, initial[b["control"]], p[b["control"]]) for p in poses]
         result.append({"initial": initial, "values": values, "poses": poses})
