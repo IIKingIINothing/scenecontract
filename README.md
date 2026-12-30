@@ -113,3 +113,7 @@ python -m unittest discover -s tests -t .
 ```
 
 Set `SCENECONTRACT_BLENDER` to a Blender executable to add the end to end tests.
+
+## License
+
+[GPL-3.0-or-later](LICENSE). Blender asks for a GPL compliant license on published scripts that use its Python API. Reports that the tool writes about your scenes are yours.
