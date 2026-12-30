@@ -152,7 +152,7 @@ No earlier result was affected. All 14 exported files behind section 5 were chec
 
 ## Not yet tested
 
-The `.glb` reader on files made outside Blender. Blender on Linux or macOS, and any Blender except 5.2.6. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Python 3.10 and 3.11 are supported on paper and are first tested by the GitHub workflow.
+The `.glb` reader on files made outside Blender. Blender on Linux or macOS, and any Blender except 5.2.6. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Older Python versions are untested.
 
 ## Next
 

@@ -24,7 +24,7 @@ You write down once which parts must follow and which must stay still. SceneCont
 
 ## Try it
 
-You need Python 3.10 or newer, and Blender for `.blend` scenes. There is nothing else to install. If Blender is not on your path, pass its location with `--blender`.
+You need Python 3.12 or newer, and Blender for `.blend` scenes. There is nothing else to install. If Blender is not on your path, pass its location with `--blender`.
 
 ```sh
 blender --background --factory-startup --python examples/sideboard.py -- demo
