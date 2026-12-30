@@ -5,6 +5,7 @@ glTF's Y up axes to the Z up axes used in contracts. Parts are measured at every
 halfway between keyframes, because players interpolate there, and wherever the control passes a
 position listed in the contract.
 """
+from bisect import bisect_left
 import json
 import math
 from pathlib import Path
@@ -117,7 +118,7 @@ class Delivery:
             if time is None or (i, path) not in tracks:
                 continue
             times, values, mode = tracks[i, path]
-            after = next((k for k, t in enumerate(times) if t >= time), len(times) - 1)
+            after = min(bisect_left(times, time), len(times) - 1)
             if times[after] <= time or after == 0:
                 out[path] = values[after]
             elif mode == "STEP":

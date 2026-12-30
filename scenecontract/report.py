@@ -63,3 +63,36 @@ def write_html(report, path):
                f"only.</small></p></html>")
     with open(path, "x", encoding="utf8") as file:
         file.write("\n".join(out))
+
+
+def write_comparison(report, path):
+    """The page for an export compared with its scene."""
+    rows, title = report["parts"], f"{report['export']} against {report['scene']}"
+    passed = sum(r["verdict"] == "PASS" for r in rows.values())
+    out = [f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport "
+           f"content='width=device-width'><title>SceneContract: {escape(title)}</title>"
+           f"<style>{STYLE}</style><h1>{escape(title)} {badge(report['verdict'])}</h1>"
+           f"<p>{passed} of {len(rows)} parts match the scene within {report['tolerance_m'] * 1000:g} mm.</p>"]
+    out += [f"<p><strong>Note.</strong> {escape(w)}</p>" for w in report["warnings"]]
+    if report["findings"]:
+        out.append("<h2>What was found</h2><ul>" + "".join(
+            f"<li>{escape(f)}" for f in report["findings"]) + "</ul>")
+    bad = sorted((n for n in rows if rows[n]["verdict"] != "PASS"),
+                 key=lambda n: -(rows[n]["place_error_m"] or 0))
+    if bad:
+        def mm(value):
+            return "" if value is None else f"{value * 1000:.3f}"
+        out.append("<div class=wrap><table><tr><th>Part<th>Problem<th>Out of place mm<th>Worst frame"
+                   "<th>Shape difference mm")
+        out += [f"<tr><td>{escape(n)}<td>{escape(rows[n]['problem'] or 'too close to call')}<td>"
+                f"{mm(rows[n]['place_error_m'])}<td>{rows[n]['frame'] or ''}"
+                f"<td>{mm(rows[n]['shape_error_m'])}" for n in bad[:200]]
+        out.append("</table></div>")
+        if len(bad) > 200:
+            out.append(f"<p>{len(bad) - 200} more are in report.json.</p>")
+    out.append(f"<p><small>{escape(report['tool'])}, Blender {escape(report['blender'])}. "
+               f"{len(report['frames'])} frames from {report['frames'][0]} to {report['frames'][-1]}. "
+               f"Scene SHA-256 {report['scene_sha256']}. Export SHA-256 {report['export_sha256']}. "
+               f"Materials and appearance were not checked.</small></p></html>")
+    with open(path, "x", encoding="utf8") as file:
+        file.write("\n".join(out))
