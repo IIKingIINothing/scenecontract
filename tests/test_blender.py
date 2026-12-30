@@ -55,6 +55,14 @@ class BlenderTests(unittest.TestCase):
                 self.assertEqual(report["verdict"], "FAIL")
                 self.assertAlmostEqual(self.worst(report, part), metres, delta=2e-6)
 
+    def test_free_axis_matches_the_letter(self):
+        for scene, axis in (("hinge_good", [0, 0, 3]), ("slide_good", [2, 0, 0]),
+                            ("slide_good_parented", [1, 0, 0])):
+            with self.subTest(scene=scene):
+                self.assertEqual(self.run_case(scene, {"axis": axis})["verdict"], "PASS")
+        report = self.run_case("slide_lag", {"axis": [2, 0, 0]})
+        self.assertAlmostEqual(self.worst(report, "Pull"), .04, delta=2e-6)
+
     def test_working_scenes_pass(self):
         for scene in ("slide_good", "slide_good_mm_units", "slide_good_parented", "hinge_good"):
             with self.subTest(scene=scene):

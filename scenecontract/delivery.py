@@ -10,6 +10,8 @@ import math
 from pathlib import Path
 import struct
 
+from .scoring import direction
+
 WIDTH = {"SCALAR": 1, "VEC3": 3, "VEC4": 4}
 REST = {"translation": (0, 0, 0), "rotation": (0, 0, 0, 1), "scale": (1, 1, 1)}
 
@@ -83,6 +85,11 @@ class Delivery:
 
     def tracks(self, clip):
         found = self.clips.get(clip, [])
+        if isinstance(clip, int):
+            count = len(self.doc.get("animations", []))
+            if clip > count:
+                raise ValueError(f"No clip number {clip}: the file has {count} clip{'s' * (count != 1)}")
+            found = [self.doc["animations"][clip - 1]]
         if len(found) != 1:
             raise ValueError(f"Expected one clip named {clip!r}, found {len(found)}. "
                              f"The file has {sorted(map(str, self.clips))}")
@@ -147,15 +154,20 @@ class Delivery:
 
 def _progress(b, before, after):
     """How far the control has moved or turned, judged from its own measured points."""
-    axis = "XYZ".index(b["axis"])
+    axis = direction(b["axis"])
     if b["edit"] == "translate":
-        return after[0][axis] - before[0][axis]
-    j, k = (axis + 1) % 3, (axis + 2) % 3
-    far = max(range(len(before)), key=lambda n: math.hypot(
-        before[n][j] - before[0][j], before[n][k] - before[0][k]))
-    u = [before[far][m] - before[0][m] for m in (j, k)]
-    v = [after[far][m] - after[0][m] for m in (j, k)]
-    return math.degrees(math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]))
+        return sum((x - y) * d for x, y, d in zip(after[0], before[0], axis))
+
+    def arm(points, n):
+        """The part of an arm from the control's origin that is square to the axis."""
+        v = [x - y for x, y in zip(points[n], points[0])]
+        along = sum(a * d for a, d in zip(v, axis))
+        return [a - along * d for a, d in zip(v, axis)]
+    far = max(range(len(before)), key=lambda n: math.hypot(*arm(before, n)))
+    u, v = arm(before, far), arm(after, far)
+    cross = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    return math.degrees(math.atan2(sum(c * d for c, d in zip(cross, axis)),
+                                   sum(a * c for a, c in zip(u, v))))
 
 
 def _crossings(progress, times, goal):

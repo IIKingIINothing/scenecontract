@@ -16,17 +16,24 @@ def float32_step(size):
     return 2.0 ** (math.frexp(size)[1] - 24) if size > 2.0 ** -126 else 2.0 ** -149
 
 
+def direction(axis):
+    """A unit vector for X, Y, Z or a list of three numbers."""
+    if isinstance(axis, str):
+        return tuple(float(axis == letter) for letter in "XYZ")
+    size = math.hypot(*axis)
+    return tuple(c / size for c in axis)
+
+
 def expected(point, edit, axis, value, pivot):
     """Where a point belongs after the edit, if it moves rigidly with the control."""
-    i = "XYZ".index(axis)
+    u = direction(axis)
     if edit == "translate":
-        return [c + value if k == i else c for k, c in enumerate(point)]
-    j, k = (i + 1) % 3, (i + 2) % 3
+        return [p + value * d for p, d in zip(point, u)]
     c, s = math.cos(math.radians(value)), math.sin(math.radians(value))
-    a, b = point[j] - pivot[j], point[k] - pivot[k]
-    out = list(point)
-    out[j], out[k] = pivot[j] + c * a - s * b, pivot[k] + s * a + c * b
-    return out
+    v = [p - q for p, q in zip(point, pivot)]
+    along = sum(a * b for a, b in zip(u, v))
+    cross = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+    return [q + a * c + w * s + d * along * (1 - c) for q, a, w, d in zip(pivot, v, cross, u)]
 
 
 def verdict(error, noise, tolerance):

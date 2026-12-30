@@ -10,6 +10,9 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scenecontract.scoring import direction  # noqa: E402
+
 ARM = 0.1  # metres. Objects without geometry are measured at the origin and three arm tips
 
 
@@ -50,7 +53,7 @@ def measure(b, scale):
     keep = {k: getattr(control, k).copy() for k in
             ("location", "rotation_euler", "rotation_quaternion", "scale")}
     angle = tuple(control.rotation_axis_angle)
-    axis = "XYZ".index(b["axis"])
+    axis = Vector(direction(b["axis"]))
 
     def restore():
         for k, v in keep.items():
@@ -61,13 +64,13 @@ def measure(b, scale):
     for value in b["values"]:
         restore()
         if value and b["edit"] == "translate" and not control.parent:
-            control.location[axis] += value / scale
+            control.location += axis * (value / scale)
         elif value:
             if b["edit"] == "translate":
-                step = Matrix.Translation([value / scale if k == axis else 0 for k in range(3)])
+                step = Matrix.Translation(axis * (value / scale))
             else:
                 here = Matrix.Translation(start.translation)
-                step = here @ Matrix.Rotation(radians(value), 4, b["axis"]) @ here.inverted()
+                step = here @ Matrix.Rotation(radians(value), 4, axis) @ here.inverted()
             control.matrix_world = step @ start
         poses.append(snapshot())
     restore()

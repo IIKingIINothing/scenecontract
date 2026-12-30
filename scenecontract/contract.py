@@ -66,12 +66,15 @@ def _behaviour(item, number):
         raise ValueError(f"{where}: an object can have only one role")
     if b["edit"] not in ("translate", "rotate"):
         raise ValueError(f"{where}: edit is translate (metres) or rotate (degrees)")
-    if b["axis"] not in ("X", "Y", "Z"):
-        raise ValueError(f"{where}: axis is X, Y or Z, in world space")
+    free = (isinstance(b["axis"], list) and len(b["axis"]) == 3 and all(map(_number, b["axis"]))
+            and any(b["axis"]))
+    if not free and b["axis"] not in ("X", "Y", "Z"):
+        raise ValueError(f"{where}: axis is X, Y, Z or three numbers, in world space")
     if b["compare"] not in ("bounds", "origin"):
         raise ValueError(f"{where}: compare is bounds or origin")
-    if "clip" in b and (not isinstance(b["clip"], str) or not b["clip"].strip()):
-        raise ValueError(f"{where}: clip is the name of an animation in the delivered file")
+    if "clip" in b and not (isinstance(b["clip"], str) and b["clip"].strip()
+                            or type(b["clip"]) is int and b["clip"] > 0):
+        raise ValueError(f"{where}: clip is an animation's name, or its number starting at 1")
     if not _number(b["tolerance_m"]) or b["tolerance_m"] <= 0:
         raise ValueError(f"{where}: tolerance_m must be a positive number of metres")
     values = b["values"]

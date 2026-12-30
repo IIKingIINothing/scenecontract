@@ -34,8 +34,8 @@ def write_html(report, path):
         unit, factor = ("mm", 1000) if b["edit"] == "translate" else ("°", 1)
         verb = "Move" if b["edit"] == "translate" else "Turn"
         out.append(f"<h2>{escape(b['name'])} {badge(r['verdict'])}</h2><p>{verb} "
-                   f"<strong>{escape(b['control'])}</strong> on world {b['axis']}"
-                   + (f", clip {escape(b['clip'])}" if report["blender"] is None else "") +
+                   f"<strong>{escape(b['control'])}</strong> on world {escape(str(b['axis']))}"
+                   + (f", clip {escape(str(b['clip']))}" if report["blender"] is None else "") +
                    f". Allowed error "
                    f"{b['tolerance_m'] * 1000:g} mm.</p>")
         heads = [(b["control"], "control")] + [(n, "follows") for n in b["follow"]] + \

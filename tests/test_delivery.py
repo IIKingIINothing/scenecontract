@@ -98,6 +98,23 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(turn["verdict"], "PASS")
         self.assertTrue(any(abs(s["value"] - 37) < 1e-4 for s in turn["samples"]))
 
+    def test_unnamed_clip_is_chosen_by_number(self):
+        slide = [(0, "translation", [(0, 0, 0), (1, 0, 0)])]
+        self.assertEqual(self.score({**SLIDE, "clip": 1}, slide, parented=True, clip=None)["verdict"], "PASS")
+        with self.assertRaisesRegex(ValueError, "has 1 clip"):
+            self.score({**SLIDE, "clip": 2}, slide, clip=None)
+
+    def test_slanted_axis(self):
+        """The hinge lies between X and Y. A part 1 m along X ends (-.5, .5, -r) away after 90 degrees."""
+        axis = [HALF, HALF, 0]  # in Blender axes, so (HALF, 0, -HALF) in the file
+        turn = [(0, 0, 0, 1), (.5, 0, -.5, HALF)]
+        swing = {**SWING, "axis": axis}
+        good = self.score(swing, [(0, "rotation", turn)], parented=True)
+        self.assertEqual(good["verdict"], "PASS")
+        self.assertAlmostEqual(good["samples"][-1]["value"], 90, 4)
+        left = self.score(swing, [(0, "rotation", turn)])
+        self.assertAlmostEqual(left["samples"][-1]["objects"]["Pull"]["origin_error_m"], 1, 5)
+
     def test_every_crossing_is_measured(self):
         """The clip opens and closes, so 0.3 is passed twice. The pull is wrong only on the way back."""
         tracks = [(0, "translation", [(0, 0, 0), (1, 0, 0), (0, 0, 0)]),

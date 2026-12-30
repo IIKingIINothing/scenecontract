@@ -34,6 +34,13 @@ class ScoringTests(unittest.TestCase):
             for got, want in zip(expected((1, 2, 3), "rotate", axis, 90, (0, 0, 0)), goal):
                 self.assertAlmostEqual(got, want)
 
+    def test_free_axis_agrees_with_letters_and_needs_no_unit_length(self):
+        for letter, axis in (("X", [2, 0, 0]), ("Y", [0, .5, 0]), ("Z", [0, 0, 7])):
+            for edit in ("translate", "rotate"):
+                for a, b in zip(expected((1, 2, 3), edit, letter, .4, (3, 1, 2)),
+                                expected((1, 2, 3), edit, axis, .4, (3, 1, 2))):
+                    self.assertAlmostEqual(a, b)
+
     def test_turn_uses_the_hinge_line(self):
         for got, want in zip(expected((2, 0, 5), "rotate", "Z", 180 - 1e-9, (1, 0, 0)), (0, 0, 5)):
             self.assertAlmostEqual(got, want)
@@ -96,7 +103,8 @@ class ContractTests(unittest.TestCase):
                        {"values": [0, 180]}, {"values": [0, True]}, {"values": [0, 5, 5]},
                        {"follow": ["door"]}, {"follow": ["frame"]}, {"follow": [], "fixed": []},
                        {"tolerance_m": 0}, {"tolerance_mm": 1}, {"follow": "pull"}, {"name": " "},
-                       {"compare": "pixels"}, {"control": ["door"]}):
+                       {"compare": "pixels"}, {"axis": [0, 0, 0]}, {"axis": [1, 0]}, {"axis": [1, 0, True]},
+                       {"clip": 0}, {"clip": True}, {"control": ["door"]}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 normalize(contract(**change))
 
