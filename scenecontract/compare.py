@@ -72,13 +72,37 @@ def _pick_clip(file, clip):
 
 
 def compare(path, scene, tolerance=.001, clip=None):
-    """Score a delivered file against a snapshot of its scene."""
-    file, scale, frames = Delivery(path), scene["unit_scale"], scene["frames"]
-    clip, tracks = _pick_clip(file, clip)
+    """Score a delivered file against a snapshot of its scene.
+
+    A file with several clips is judged on its fullest one. If that fails, all clips are tried
+    together, because some players run them so, and the finding says whether that would match.
+    """
+    file = Delivery(path)
+    report = _compare(file, scene, tolerance, *_pick_clip(file, clip))
+    if clip is None and report["clips_in_file"] > 1 and report["verdict"] == FAIL:
+        together, clash = {}, False
+        for n in range(1, report["clips_in_file"] + 1):
+            tracks = file.tracks(n)
+            clash |= bool(set(tracks) & set(together))
+            together.update(tracks)
+        if not clash:
+            whole = _compare(file, scene, tolerance, "all", together)
+            report["all_clips_together"] = {k: whole[k] for k in ("verdict", "findings", "parts")}
+            lost = sum(r["problem"] == "out of place" for r in whole["parts"].values())
+            report["findings"].insert(1 if report["size"] == 1 else 2, (
+                "Played all together, the clips put every part in place" if not lost else
+                f"Played all together, {lost} parts are still out of place"))
+    return report
+
+
+def _compare(file, scene, tolerance, clip, tracks):
+    scale, frames = scene["unit_scale"], scene["frames"]
     index, unclear = {}, set()
-    for i, node in enumerate(file.nodes):
-        unclear |= {node.get("name")} & set(index)
-        index[node.get("name")] = i
+    for shaped in (False, True):  # a bone may share its name with a part, so parts with a mesh win
+        found = [(n.get("name"), i) for i, n in enumerate(file.nodes) if ("mesh" in n) == shaped]
+        names = [name for name, _ in found]
+        index.update(found)
+        unclear = {n for n in unclear if n not in names} | {n for n in names if names.count(n) > 1}
     parts = {n: p for n, p in scene["parts"].items() if any(p["boxes"])}
     rows = {n: {"verdict": PASS, "problem": None, "place_error_m": None, "shape_error_m": None,
                 "frame": None} for n in parts}

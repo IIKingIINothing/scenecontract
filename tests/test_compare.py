@@ -4,12 +4,14 @@ import io
 import json
 import os
 from pathlib import Path
+import struct
 import subprocess
 import tempfile
 import unittest
 
 from scenecontract.cli import CheckError, check_export, main
 from scenecontract.compare import compare
+from scenecontract.delivery import read_glb
 from scenecontract.report import write_comparison
 from tests.test_delivery import HALF, TURN, write
 
@@ -88,6 +90,23 @@ class CompareTests(unittest.TestCase):
         path.write_bytes(data.replace(b'"animations"', b'"animationz"'))
         report = compare(path, scene(*MOVED))
         self.assertEqual(report["findings"][0], "The file has no animation. 2 parts move in the scene")
+
+    def test_clips_that_only_work_together(self):
+        """Door and pull each get a clip of their own, as Blender's default export does."""
+        path = self.tmp / "a.glb"
+        write(path, SLIDE + [(1, "translation", [(1, 0, 0), (2, 0, 0)])])
+        doc, blob = read_glb(path)
+        clip = doc["animations"][0]
+        doc["animations"] = [{"name": str(i), "samplers": clip["samplers"], "channels": [c]}
+                             for i, c in enumerate(clip["channels"])]
+        text = json.dumps(doc).encode()
+        text += b" " * (-len(text) % 4)
+        path.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 28 + len(text) + len(blob), len(text),
+                                     0x4E4F534A) + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
+        report = compare(path, scene(*MOVED))
+        self.assertEqual(report["verdict"], "FAIL")
+        self.assertIn("split into 2 clips", report["findings"][0])
+        self.assertIn("Played all together, the clips put every part in place", report["findings"])
 
     def test_clip_that_starts_at_zero_seconds(self):
         seen = scene(*MOVED)
