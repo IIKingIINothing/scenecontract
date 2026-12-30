@@ -1,0 +1,29 @@
+{
+  "schema": "sceneproof/2",
+  "behaviours": [
+    {
+      "name": "Middle drawer pulls out",
+      "control": "Drawer 2", "edit": "translate", "axis": "Y",
+      "values": [0, -0.02, -0.15, -0.35],
+      "follow": ["Drawer pull 2"],
+      "fixed": ["Drawer 1", "Drawer 3", "Top"],
+      "tolerance_m": 0.0001
+    },
+    {
+      "name": "Panel slides across",
+      "control": "Sliding panel", "edit": "translate", "axis": "X",
+      "values": [0, 0.02, 0.35, 0.7, -0.7],
+      "follow": ["Sliding pull"],
+      "fixed": ["Hinged door", "Drawer 2", "Top"],
+      "tolerance_m": 0.0001
+    },
+    {
+      "name": "Door swings open",
+      "control": "Hinged door", "edit": "rotate", "axis": "Z",
+      "values": [0, 5, 45, 90],
+      "follow": ["Door pull"],
+      "fixed": ["Sliding panel", "Top"],
+      "tolerance_m": 0.0001
+    }
+  ]
+}

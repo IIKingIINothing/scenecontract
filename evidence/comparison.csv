@@ -1,0 +1,22 @@
+scene,broken_by_design,v1,v1_result,v2,v2_result,v2_with_option,design,note,v2_finding
+slide_good,False,PASS,correct,PASS,correct,,Pull is parented to the panel,,
+slide_lag,True,FAIL,correct,FAIL,correct,,A copy location constraint at 90 percent influence,,"Pull did not stay with the control: up to 40.00 mm off, first failing sample 100 mm"
+slide_turns,True,PASS,missed,FAIL,correct,,Pull keeps its place but turns as the panel slides,,"Pull is in the right place, but its direction, size or shape is wrong: up to 4.24 mm off, first failing sample 100 mm"
+slide_stretches,True,PASS,missed,FAIL,correct,,Pull keeps its place but grows as the panel slides,,"Pull is in the right place, but its direction, size or shape is wrong: up to 50.00 mm off, first failing sample 100 mm"
+slide_second_pull,True,PASS,missed,FAIL,correct,,A second pull was never attached,,"Pull B did not stay with the control: up to 400.00 mm off, first failing sample 100 mm"
+side_dragged,True,FAIL,correct,FAIL,correct,,The fixed side is parented to the panel,,"Side should have stayed still: up to 400.00 mm off, first failing sample 100 mm"
+panel_blocked,True,FAIL,correct,FAIL,correct,,A location limit stops the panel at 300 mm,,"Panel did not make the requested edit: up to 100.00 mm off, first failing sample 400 mm; Pull did not stay with the control: up to 100.00 mm off, first failing sample 400 mm"
+slide_good_mm_units,False,PASS,correct,PASS,correct,,"Working scene, unit scale 0.001",,
+slide_lag_mm_units,True,FAIL,correct,FAIL,correct,,"90 percent influence, unit scale 0.001",,"Pull did not stay with the control: up to 40.00 mm off, first failing sample 100 mm"
+slide_good_cm_units,False,PASS,correct,PASS,correct,,"Working scene, unit scale 0.01",,
+slide_lag_cm_units,True,FAIL,correct,FAIL,correct,,"90 percent influence, unit scale 0.01",,"Pull did not stay with the control: up to 40.00 mm off, first failing sample 100 mm"
+slide_good_parented,False,ERROR,no verdict,PASS,correct,,The whole cabinet is parented to a turned room,,
+hinge_good,False,CANNOT EXPRESS,no verdict,PASS,correct,,Pull is parented to the hinged door,,
+hinge_pull_not_turning,True,CANNOT EXPRESS,no verdict,FAIL,correct,,Pull copies the position of a door marker and ignores its turn,,"Pull is in the right place, but its direction, size or shape is wrong: up to 30.00 mm off, first failing sample -15 degrees"
+scripted_side,True,PASS,missed,INCONCLUSIVE,no verdict,FAIL,A scripted driver drags the fixed side,needs --trust-scripts,"Side should have stayed still: up to 200.00 mm off, first failing sample 100 mm"
+scripted_good,False,FAIL,false alarm,INCONCLUSIVE,no verdict,PASS,A scripted driver keeps the pull attached,needs --trust-scripts,
+far_good,False,FAIL,false alarm,INCONCLUSIVE,no verdict,,Working scene placed 2 km from the origin,,
+far_lag,True,FAIL,correct,FAIL,correct,,"90 percent influence, 2 km from the origin",,"Pull did not stay with the control: up to 39.89 mm off, first failing sample 100 mm"
+miss_narrow_dip,True,PASS,missed,PASS,missed,,Pull jumps 20 mm only between 305 and 315 mm,expected miss,
+miss_inner_shape,True,PASS,missed,PASS,missed,,An inner point moves without changing the bounds,expected miss,
+rest_shift,True,PASS,missed,PASS,missed,FAIL,The whole assembly sits 5 mm higher than approved,needs --baseline from slide_good,

@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'><title>SceneProof: revision_b.blend</title><style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;
+color:#1d2326;background:#fff}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.35rem .6rem;border-bottom:1px solid #d5dadd;text-align:right}
+th:first-child,td:first-child{text-align:left}.wrap{overflow-x:auto}
+.v{font-weight:600;padding:.1rem .5rem;border-radius:.3rem;font-size:.85em}
+.PASS{background:#d9f0e1;color:#0c5229}.FAIL{background:#fbdcd8;color:#8a1a0d}
+.INCONCLUSIVE{background:#fcebc5;color:#6b4700}td.FAIL,td.INCONCLUSIVE{font-weight:600}
+small{color:#55616a}
+</style><h1>revision_b.blend <span class="v FAIL">FAIL</span></h1>
+<h2>What broke</h2><ul><li>Door swings open: Door pull is in the right place, but its direction, size or shape is wrong: up to 212.36 mm off, first failing sample 5 degrees</ul>
+<h2>Middle drawer pulls out <span class="v PASS">PASS</span></h2><p>Move <strong>Drawer 2</strong> on world Y. Allowed error 0.1 mm.</p>
+<div class=wrap><table><tr><th>Edit<th>Drawer 2<br><small>control, error mm</small><th>Drawer pull 2<br><small>follows, error mm</small><th>Drawer 1<br><small>stays, error mm</small><th>Drawer 3<br><small>stays, error mm</small><th>Top<br><small>stays, error mm</small>
+<tr><td>0 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>-20 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>-150 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>-350 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>Back to start<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+</table></div><p><small>Only these positions were tested. The largest untested gap is 200 mm.</small></p>
+<h2>Panel slides across <span class="v PASS">PASS</span></h2><p>Move <strong>Sliding panel</strong> on world X. Allowed error 0.1 mm.</p>
+<div class=wrap><table><tr><th>Edit<th>Sliding panel<br><small>control, error mm</small><th>Sliding pull<br><small>follows, error mm</small><th>Hinged door<br><small>stays, error mm</small><th>Drawer 2<br><small>stays, error mm</small><th>Top<br><small>stays, error mm</small>
+<tr><td>0 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>20 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>350 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>700 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>-700 mm<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>Back to start<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+</table></div><p><small>Only these positions were tested. The largest untested gap is 700 mm.</small></p>
+<h2>Door swings open <span class="v FAIL">FAIL</span></h2><p>Turn <strong>Hinged door</strong> on world Z. Allowed error 0.1 mm.</p>
+<div class=wrap><table><tr><th>Edit<th>Hinged door<br><small>control, error mm</small><th>Door pull<br><small>follows, error mm</small><th>Sliding panel<br><small>stays, error mm</small><th>Top<br><small>stays, error mm</small>
+<tr><td>0 °<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>5 °<td class=PASS>0.000<td class=FAIL>13.100<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>45 °<td class=PASS>0.000<td class=FAIL>114.930<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>90 °<td class=PASS>0.000<td class=FAIL>212.363<td class=PASS>0.000<td class=PASS>0.000
+<tr><td>Back to start<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000<td class=PASS>0.000
+</table></div><p><small>Only these positions were tested. The largest untested gap is 45 °.</small></p>
+<h2>Starting pose against the approved revision</h2><div class=wrap><table><tr><th>Object<th>Difference mm<th>Result
+<tr><td>Door pull<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Drawer 1<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Drawer 2<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Drawer 3<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Drawer pull 2<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Hinged door<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Sliding panel<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Sliding pull<td>0.000<td><span class="v PASS">PASS</span>
+<tr><td>Top<td>0.000<td><span class="v PASS">PASS</span>
+</table></div>
+<p><small>sceneproof 2.0.0.dev0, Blender 5.2.6 LTS. Scene SHA-256 0ac8040dde4a44730949d627bac51b94b3a1c15227d65cbdf68fe246c7394210. A pass covers the listed parts and positions only.</small></p></html>

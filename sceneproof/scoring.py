@@ -1,0 +1,123 @@
+"""Turn measured points into verdicts. No Blender needed.
+
+A pose maps each object name to world points in metres. Point 0 is the object's origin. The
+others are the corners of its evaluated bounding box, so one distance in metres covers a part
+that has moved, turned, been resized, or changed shape enough to alter its bounds.
+"""
+import math
+
+PASS, FAIL, INCONCLUSIVE = "PASS", "FAIL", "INCONCLUSIVE"
+NOISE_STEPS = 8  # allowance in float32 steps, measured by experiments/precision.py
+
+
+def float32_step(size):
+    """Gap between neighbouring 32 bit floats near this size. Blender stores transforms so."""
+    size = abs(size)
+    return 2.0 ** (math.frexp(size)[1] - 24) if size > 2.0 ** -126 else 2.0 ** -149
+
+
+def expected(point, edit, axis, value, pivot):
+    """Where a point belongs after the edit, if it moves rigidly with the control."""
+    i = "XYZ".index(axis)
+    if edit == "translate":
+        return [c + value if k == i else c for k, c in enumerate(point)]
+    j, k = (i + 1) % 3, (i + 2) % 3
+    c, s = math.cos(math.radians(value)), math.sin(math.radians(value))
+    a, b = point[j] - pivot[j], point[k] - pivot[k]
+    out = list(point)
+    out[j], out[k] = pivot[j] + c * a - s * b, pivot[k] + s * a + c * b
+    return out
+
+
+def verdict(error, noise, tolerance):
+    """A close call inside the rounding noise is reported as undecided."""
+    if error - noise >= tolerance:
+        return FAIL
+    return PASS if error + noise < tolerance else INCONCLUSIVE
+
+
+def combine(verdicts):
+    verdicts = set(verdicts)
+    return FAIL if FAIL in verdicts else INCONCLUSIVE if INCONCLUSIVE in verdicts else PASS
+
+
+def _check(pose, names):
+    if set(pose) != set(names):
+        raise ValueError("A pose is missing an object or has an extra one")
+    for name, points in pose.items():
+        if not points or any(len(p) != 3 or not all(map(math.isfinite, p)) for p in points):
+            raise ValueError(f"Invalid coordinates for {name!r}")
+
+
+def _compare(goal, actual, tolerance, scale, origin_only):
+    if len(goal) != len(actual):
+        raise ValueError("The number of measured points changed between poses")
+    distances = [math.dist(g, a) for g, a in zip(goal, actual)]
+    size = max(abs(c) for p in [*goal, *actual] for c in p)
+    noise = NOISE_STEPS * float32_step(size / scale) * scale
+    error = distances[0] if origin_only else max(distances)
+    return {"error_m": error, "origin_error_m": distances[0], "noise_m": noise,
+            "verdict": verdict(error, noise, tolerance)}
+
+
+def score_behaviour(b, initial, poses, returned, scale=1.0):
+    """Score every requested edit, then the return to the starting pose."""
+    names = [b["control"], *b["follow"], *b["fixed"]]
+    if len(poses) != len(b["values"]):
+        raise ValueError("Missing or unexpected samples")
+    for pose in (initial, *poses, returned):
+        _check(pose, names)
+    pivot = initial[b["control"]][0]
+    samples = []
+    steps = [(v, p, False) for v, p in zip(b["values"], poses)] + [(0, returned, True)]
+    for value, pose, back in steps:
+        rows = {}
+        for name in names:
+            goal = initial[name] if name in b["fixed"] else [
+                expected(p, b["edit"], b["axis"], value, pivot) for p in initial[name]]
+            rows[name] = _compare(goal, pose[name], b["tolerance_m"], scale,
+                                  b["compare"] == "origin")
+        samples.append({"value": value, "return_to_start": back, "objects": rows,
+                        "verdict": combine(r["verdict"] for r in rows.values())})
+    tested = sorted(b["values"])
+    return {"name": b["name"], "verdict": combine(s["verdict"] for s in samples),
+            "largest_untested_gap": max(y - x for x, y in zip(tested, tested[1:])),
+            "findings": _findings(b, names, samples), "samples": samples}
+
+
+def _findings(b, names, samples):
+    """One plain sentence for each object that broke the contract."""
+    unit, factor = ("mm", 1000) if b["edit"] == "translate" else ("degrees", 1)
+    out = []
+    for name in names:
+        bad = [s for s in samples if s["objects"][name]["verdict"] == FAIL]
+        if not bad:
+            continue
+        worst = max(bad, key=lambda s: s["objects"][name]["error_m"])
+        row = worst["objects"][name]
+        if name == b["control"]:
+            kind = "did not make the requested edit"
+        elif name in b["fixed"]:
+            kind = "should have stayed still"
+        elif row["origin_error_m"] < b["tolerance_m"]:
+            kind = "is in the right place, but its direction, size or shape is wrong"
+        else:
+            kind = "did not stay with the control"
+        if all(s["return_to_start"] for s in bad):
+            when = "after returning to the start"
+        else:
+            when = f"first failing sample {[s for s in bad if not s['return_to_start']][0]['value'] * factor:g} {unit}"
+        out.append(f"{name} {kind}: up to {row['error_m'] * 1000:.2f} mm off, {when}")
+    return out
+
+
+def compare_rest(before, after, tolerance, scale=1.0):
+    """Compare two starting poses, to find parts that moved between revisions."""
+    rows = {}
+    for name in sorted(set(before) | set(after)):
+        if name not in before or name not in after:
+            rows[name] = {"verdict": INCONCLUSIVE, "error_m": None}
+        else:
+            r = _compare(before[name], after[name], tolerance, scale, False)
+            rows[name] = {"verdict": r["verdict"], "error_m": r["error_m"]}
+    return rows

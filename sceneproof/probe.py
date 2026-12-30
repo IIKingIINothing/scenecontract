@@ -1,0 +1,91 @@
+"""Runs inside Blender. Moves the controls, records world points, saves nothing to the scene.
+
+Usage: blender --background ... SCENE --python probe.py -- JOB.json MEASURED.json
+"""
+import json
+from math import radians
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Matrix, Vector
+
+ARM = 0.1  # metres. Objects without geometry are measured at the origin and three arm tips
+
+
+def points(obj, scale):
+    box = [Vector(c) for c in obj.bound_box]
+    if obj.type == "EMPTY" or all(c == box[0] for c in box):
+        box = [Vector(v) * ARM / scale for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
+    return [[c * scale for c in obj.matrix_world @ p] for p in [Vector(), *box]]
+
+
+def measure(b, scale):
+    scene, layer = bpy.context.scene, bpy.context.view_layer
+    names = [b["control"], *b["follow"], *b["fixed"]]
+    objects = {}
+    for name in names:
+        found = [o for o in scene.objects if o.name == name]
+        if len(found) != 1:
+            raise ValueError(f"{b['name']}: expected one object named {name!r}, found {len(found)}")
+        objects[name] = found[0]
+    control = objects[b["control"]]
+    if control.library:
+        raise ValueError(f"{b['name']}: control {control.name!r} is linked from another file")
+
+    def snapshot():
+        layer.update()
+        graph = bpy.context.evaluated_depsgraph_get()
+        result = {}
+        for name, obj in objects.items():
+            evaluated = obj.evaluated_get(graph)
+            if not evaluated.is_evaluated:
+                raise ValueError(f"{b['name']}: Blender does not evaluate {name!r}. "
+                                 "It may be disabled or in an excluded collection")
+            result[name] = points(evaluated, scale)
+        return result
+
+    initial = snapshot()
+    start = control.matrix_world.copy()
+    keep = {k: getattr(control, k).copy() for k in
+            ("location", "rotation_euler", "rotation_quaternion", "scale")}
+    angle = tuple(control.rotation_axis_angle)
+    axis = "XYZ".index(b["axis"])
+
+    def restore():
+        for k, v in keep.items():
+            setattr(control, k, v)
+        control.rotation_axis_angle = angle
+
+    poses = []
+    for value in b["values"]:
+        restore()
+        if value and b["edit"] == "translate" and not control.parent:
+            control.location[axis] += value / scale
+        elif value:
+            if b["edit"] == "translate":
+                step = Matrix.Translation([value / scale if k == axis else 0 for k in range(3)])
+            else:
+                here = Matrix.Translation(start.translation)
+                step = here @ Matrix.Rotation(radians(value), 4, b["axis"]) @ here.inverted()
+            control.matrix_world = step @ start
+        poses.append(snapshot())
+    restore()
+    return {"name": b["name"], "initial": initial, "poses": poses, "returned": snapshot()}
+
+
+def main():
+    job_path, out_path = sys.argv[sys.argv.index("--") + 1:]
+    if not bpy.app.background:
+        raise RuntimeError("Use a separate background process")
+    job = json.loads(Path(job_path).read_text(encoding="utf8"))
+    scale = bpy.context.scene.unit_settings.scale_length
+    result = {"token": job["token"], "blender": bpy.app.version_string, "unit_scale": scale,
+              "behaviours": [measure(b, scale) for b in job["contract"]["behaviours"]],
+              "scripts_blocked": bool(bpy.app.autoexec_fail)}
+    Path(out_path).write_text(json.dumps(result, allow_nan=False), encoding="utf8")
+
+
+if __name__ == "__main__":
+    sys.dont_write_bytecode = True
+    main()

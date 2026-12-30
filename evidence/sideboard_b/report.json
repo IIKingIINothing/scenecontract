@@ -1,0 +1,1134 @@
+{
+ "tool": "sceneproof 2.0.0.dev0",
+ "verdict": "FAIL",
+ "scene": "revision_b.blend",
+ "scene_sha256": "0ac8040dde4a44730949d627bac51b94b3a1c15227d65cbdf68fe246c7394210",
+ "blender": "5.2.6 LTS",
+ "unit_scale": 1.0,
+ "scripts_trusted": false,
+ "warnings": [],
+ "contract": {
+  "schema": "sceneproof/2",
+  "behaviours": [
+   {
+    "compare": "bounds",
+    "name": "Middle drawer pulls out",
+    "control": "Drawer 2",
+    "edit": "translate",
+    "axis": "Y",
+    "values": [
+     0,
+     -0.02,
+     -0.15,
+     -0.35
+    ],
+    "follow": [
+     "Drawer pull 2"
+    ],
+    "fixed": [
+     "Drawer 1",
+     "Drawer 3",
+     "Top"
+    ],
+    "tolerance_m": 0.0001
+   },
+   {
+    "compare": "bounds",
+    "name": "Panel slides across",
+    "control": "Sliding panel",
+    "edit": "translate",
+    "axis": "X",
+    "values": [
+     0,
+     0.02,
+     0.35,
+     0.7,
+     -0.7
+    ],
+    "follow": [
+     "Sliding pull"
+    ],
+    "fixed": [
+     "Hinged door",
+     "Drawer 2",
+     "Top"
+    ],
+    "tolerance_m": 0.0001
+   },
+   {
+    "compare": "bounds",
+    "name": "Door swings open",
+    "control": "Hinged door",
+    "edit": "rotate",
+    "axis": "Z",
+    "values": [
+     0,
+     5,
+     45,
+     90
+    ],
+    "follow": [
+     "Door pull"
+    ],
+    "fixed": [
+     "Sliding panel",
+     "Top"
+    ],
+    "tolerance_m": 0.0001
+   }
+  ]
+ },
+ "behaviours": [
+  {
+   "name": "Middle drawer pulls out",
+   "verdict": "PASS",
+   "largest_untested_gap": 0.19999999999999998,
+   "findings": [],
+   "samples": [
+    {
+     "value": 0,
+     "return_to_start": false,
+     "objects": {
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer pull 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 1": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 3": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.02,
+     "return_to_start": false,
+     "objects": {
+      "Drawer 2": {
+       "error_m": 4.172325138163124e-09,
+       "origin_error_m": 4.4703483970121027e-10,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer pull 2": {
+       "error_m": 3.2782554726384916e-09,
+       "origin_error_m": 3.2782554587607038e-09,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 1": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 3": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.15,
+     "return_to_start": false,
+     "objects": {
+      "Drawer 2": {
+       "error_m": 5.960464483090178e-09,
+       "origin_error_m": 2.2351741846282636e-09,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer pull 2": {
+       "error_m": 1.4901161415892261e-09,
+       "origin_error_m": 1.4901161415892261e-09,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 1": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 3": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.35,
+     "return_to_start": false,
+     "objects": {
+      "Drawer 2": {
+       "error_m": 1.6391277335436882e-08,
+       "origin_error_m": 5.21540644005114e-09,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer pull 2": {
+       "error_m": 1.341104505225843e-08,
+       "origin_error_m": 1.341104505225843e-08,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 1": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 3": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0,
+     "return_to_start": true,
+     "objects": {
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer pull 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 1": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 3": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  },
+  {
+   "name": "Panel slides across",
+   "verdict": "PASS",
+   "largest_untested_gap": 0.7,
+   "findings": [],
+   "samples": [
+    {
+     "value": 0,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.02,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 1.0728836041806744e-08,
+       "origin_error_m": 4.470348362317633e-10,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 4.1723251242853365e-09,
+       "origin_error_m": 4.470348362317633e-10,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.35,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 5.960464455334602e-09,
+       "origin_error_m": 5.960464455334602e-09,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 5.960464455334602e-09,
+       "origin_error_m": 5.960464455334602e-09,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.7,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 4.1723251298364517e-08,
+       "origin_error_m": 1.1920928910669204e-08,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 4.1723251298364517e-08,
+       "origin_error_m": 1.1920928910669204e-08,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.7,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 4.1723251298364517e-08,
+       "origin_error_m": 1.1920928910669204e-08,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 4.1723251298364517e-08,
+       "origin_error_m": 1.1920928910669204e-08,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0,
+     "return_to_start": true,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  },
+  {
+   "name": "Door swings open",
+   "verdict": "FAIL",
+   "largest_untested_gap": 45,
+   "findings": [
+    "Door pull is in the right place, but its direction, size or shape is wrong: up to 212.36 mm off, first failing sample 5 degrees"
+   ],
+   "samples": [
+    {
+     "value": 0,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 5,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 4.840660125146271e-08,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 0.013100070337065657,
+       "origin_error_m": 4.569895328885969e-08,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "FAIL"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "FAIL"
+    },
+    {
+     "value": 45,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.490575135253562e-08,
+       "origin_error_m": 1.862645149230957e-08,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 0.11493002496767414,
+       "origin_error_m": 5.147293635153618e-08,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "FAIL"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "FAIL"
+    },
+    {
+     "value": 90,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.3908859120752268e-07,
+       "origin_error_m": 4.470348358154297e-08,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 0.21236295366672403,
+       "origin_error_m": 6.84886288302028e-08,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "FAIL"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "FAIL"
+    },
+    {
+     "value": 0,
+     "return_to_start": true,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  }
+ ],
+ "changed_since_baseline": {
+  "Door pull": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Drawer 1": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Drawer 2": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Drawer 3": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Drawer pull 2": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Hinged door": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Sliding panel": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Sliding pull": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  },
+  "Top": {
+   "verdict": "PASS",
+   "error_m": 0.0
+  }
+ },
+ "rest_pose_m": {
+  "Drawer 2": [
+   [
+    -0.7099999785423279,
+    -0.05000000074505806,
+    0.4650000035762787
+   ],
+   [
+    -1.0475000143051147,
+    -0.06000000238418579,
+    0.35750001668930054
+   ],
+   [
+    -1.0475000143051147,
+    -0.06000000238418579,
+    0.5724999904632568
+   ],
+   [
+    -1.0475000143051147,
+    -0.03999999910593033,
+    0.5724999904632568
+   ],
+   [
+    -1.0475000143051147,
+    -0.03999999910593033,
+    0.35750001668930054
+   ],
+   [
+    -0.3724999725818634,
+    -0.06000000238418579,
+    0.35750001668930054
+   ],
+   [
+    -0.3724999725818634,
+    -0.06000000238418579,
+    0.5724999904632568
+   ],
+   [
+    -0.3724999725818634,
+    -0.03999999910593033,
+    0.5724999904632568
+   ],
+   [
+    -0.3724999725818634,
+    -0.03999999910593033,
+    0.35750001668930054
+   ]
+  ],
+  "Drawer pull 2": [
+   [
+    -0.7099999785423279,
+    -0.10000000149011612,
+    0.5149999856948853
+   ],
+   [
+    -0.8600000143051147,
+    -0.10700000077486038,
+    0.5079999566078186
+   ],
+   [
+    -0.8600000143051147,
+    -0.10700000077486038,
+    0.5220000147819519
+   ],
+   [
+    -0.8600000143051147,
+    -0.09300000220537186,
+    0.5220000147819519
+   ],
+   [
+    -0.8600000143051147,
+    -0.09300000220537186,
+    0.5079999566078186
+   ],
+   [
+    -0.559999942779541,
+    -0.10700000077486038,
+    0.5079999566078186
+   ],
+   [
+    -0.559999942779541,
+    -0.10700000077486038,
+    0.5220000147819519
+   ],
+   [
+    -0.559999942779541,
+    -0.09300000220537186,
+    0.5220000147819519
+   ],
+   [
+    -0.559999942779541,
+    -0.09300000220537186,
+    0.5079999566078186
+   ]
+  ],
+  "Drawer 1": [
+   [
+    -0.7099999785423279,
+    -0.05000000074505806,
+    0.23999999463558197
+   ],
+   [
+    -1.0475000143051147,
+    -0.06000000238418579,
+    0.13249999284744263
+   ],
+   [
+    -1.0475000143051147,
+    -0.06000000238418579,
+    0.3474999964237213
+   ],
+   [
+    -1.0475000143051147,
+    -0.03999999910593033,
+    0.3474999964237213
+   ],
+   [
+    -1.0475000143051147,
+    -0.03999999910593033,
+    0.13249999284744263
+   ],
+   [
+    -0.3724999725818634,
+    -0.06000000238418579,
+    0.13249999284744263
+   ],
+   [
+    -0.3724999725818634,
+    -0.06000000238418579,
+    0.3474999964237213
+   ],
+   [
+    -0.3724999725818634,
+    -0.03999999910593033,
+    0.3474999964237213
+   ],
+   [
+    -0.3724999725818634,
+    -0.03999999910593033,
+    0.13249999284744263
+   ]
+  ],
+  "Drawer 3": [
+   [
+    -0.7099999785423279,
+    -0.05000000074505806,
+    0.6899999976158142
+   ],
+   [
+    -1.0475000143051147,
+    -0.06000000238418579,
+    0.5824999809265137
+   ],
+   [
+    -1.0475000143051147,
+    -0.06000000238418579,
+    0.7975000143051147
+   ],
+   [
+    -1.0475000143051147,
+    -0.03999999910593033,
+    0.7975000143051147
+   ],
+   [
+    -1.0475000143051147,
+    -0.03999999910593033,
+    0.5824999809265137
+   ],
+   [
+    -0.3724999725818634,
+    -0.06000000238418579,
+    0.5824999809265137
+   ],
+   [
+    -0.3724999725818634,
+    -0.06000000238418579,
+    0.7975000143051147
+   ],
+   [
+    -0.3724999725818634,
+    -0.03999999910593033,
+    0.7975000143051147
+   ],
+   [
+    -0.3724999725818634,
+    -0.03999999910593033,
+    0.5824999809265137
+   ]
+  ],
+  "Top": [
+   [
+    0.0,
+    0.20000000298023224,
+    0.8149999976158142
+   ],
+   [
+    -1.0800000429153442,
+    -0.04999999701976776,
+    0.800000011920929
+   ],
+   [
+    -1.0800000429153442,
+    -0.04999999701976776,
+    0.8299999833106995
+   ],
+   [
+    -1.0800000429153442,
+    0.44999998807907104,
+    0.8299999833106995
+   ],
+   [
+    -1.0800000429153442,
+    0.44999998807907104,
+    0.800000011920929
+   ],
+   [
+    1.0800000429153442,
+    -0.04999999701976776,
+    0.800000011920929
+   ],
+   [
+    1.0800000429153442,
+    -0.04999999701976776,
+    0.8299999833106995
+   ],
+   [
+    1.0800000429153442,
+    0.44999998807907104,
+    0.8299999833106995
+   ],
+   [
+    1.0800000429153442,
+    0.44999998807907104,
+    0.800000011920929
+   ]
+  ],
+  "Sliding panel": [
+   [
+    0.0,
+    -0.08500000089406967,
+    0.4650000035762787
+   ],
+   [
+    -0.3499999940395355,
+    -0.0949999988079071,
+    0.125
+   ],
+   [
+    -0.3499999940395355,
+    -0.0949999988079071,
+    0.8050000071525574
+   ],
+   [
+    -0.3499999940395355,
+    -0.07500000298023224,
+    0.8050000071525574
+   ],
+   [
+    -0.3499999940395355,
+    -0.07500000298023224,
+    0.125
+   ],
+   [
+    0.3499999940395355,
+    -0.0949999988079071,
+    0.125
+   ],
+   [
+    0.3499999940395355,
+    -0.0949999988079071,
+    0.8050000071525574
+   ],
+   [
+    0.3499999940395355,
+    -0.07500000298023224,
+    0.8050000071525574
+   ],
+   [
+    0.3499999940395355,
+    -0.07500000298023224,
+    0.125
+   ]
+  ],
+  "Sliding pull": [
+   [
+    0.0,
+    -0.13500000536441803,
+    0.5649999976158142
+   ],
+   [
+    -0.15000000596046448,
+    -0.1420000046491623,
+    0.5579999685287476
+   ],
+   [
+    -0.15000000596046448,
+    -0.1420000046491623,
+    0.5720000267028809
+   ],
+   [
+    -0.15000000596046448,
+    -0.12800000607967377,
+    0.5720000267028809
+   ],
+   [
+    -0.15000000596046448,
+    -0.12800000607967377,
+    0.5579999685287476
+   ],
+   [
+    0.15000000596046448,
+    -0.1420000046491623,
+    0.5579999685287476
+   ],
+   [
+    0.15000000596046448,
+    -0.1420000046491623,
+    0.5720000267028809
+   ],
+   [
+    0.15000000596046448,
+    -0.12800000607967377,
+    0.5720000267028809
+   ],
+   [
+    0.15000000596046448,
+    -0.12800000607967377,
+    0.5579999685287476
+   ]
+  ],
+  "Hinged door": [
+   [
+    1.0499999523162842,
+    -0.05000000074505806,
+    0.4650000035762787
+   ],
+   [
+    0.3749999403953552,
+    -0.06000000238418579,
+    0.12999999523162842
+   ],
+   [
+    0.3749999403953552,
+    -0.06000000238418579,
+    0.800000011920929
+   ],
+   [
+    0.3749999403953552,
+    -0.03999999910593033,
+    0.800000011920929
+   ],
+   [
+    0.3749999403953552,
+    -0.03999999910593033,
+    0.12999999523162842
+   ],
+   [
+    1.0499999523162842,
+    -0.06000000238418579,
+    0.12999999523162842
+   ],
+   [
+    1.0499999523162842,
+    -0.06000000238418579,
+    0.800000011920929
+   ],
+   [
+    1.0499999523162842,
+    -0.03999999910593033,
+    0.800000011920929
+   ],
+   [
+    1.0499999523162842,
+    -0.03999999910593033,
+    0.12999999523162842
+   ]
+  ],
+  "Door pull": [
+   [
+    0.6200000047683716,
+    -0.10000000149011612,
+    0.5649999976158142
+   ],
+   [
+    0.4699999988079071,
+    -0.10700000077486038,
+    0.5579999685287476
+   ],
+   [
+    0.4699999988079071,
+    -0.10700000077486038,
+    0.5720000267028809
+   ],
+   [
+    0.4699999988079071,
+    -0.09300000220537186,
+    0.5720000267028809
+   ],
+   [
+    0.4699999988079071,
+    -0.09300000220537186,
+    0.5579999685287476
+   ],
+   [
+    0.7699999809265137,
+    -0.10700000077486038,
+    0.5579999685287476
+   ],
+   [
+    0.7699999809265137,
+    -0.10700000077486038,
+    0.5720000267028809
+   ],
+   [
+    0.7699999809265137,
+    -0.09300000220537186,
+    0.5720000267028809
+   ],
+   [
+    0.7699999809265137,
+    -0.09300000220537186,
+    0.5579999685287476
+   ]
+  ]
+ }
+}

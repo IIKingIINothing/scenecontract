@@ -1,0 +1,69 @@
+"""Read and check contracts. Version 1 contracts are accepted and converted."""
+import math
+
+from . import v1
+
+SCHEMA = "sceneproof/2"
+FIELDS = {"name", "control", "edit", "axis", "values", "follow", "fixed", "tolerance_m"}
+
+
+def _number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def _names(value):
+    return (isinstance(value, list) and all(isinstance(n, str) and n.strip() for n in value)
+            and len(set(value)) == len(value))
+
+
+def normalize(data):
+    """Return a version 2 contract, or raise ValueError saying what is wrong."""
+    if isinstance(data, dict) and "schema" not in data:
+        v1.validate(data)
+        return {"schema": SCHEMA, "behaviours": [{
+            "name": f"{data['moving']} along {data['axis']}", "control": data["moving"],
+            "edit": "translate", "axis": data["axis"], "values": data["edits_m"],
+            "follow": [data["follower"]], "fixed": [data["stationary"]],
+            "tolerance_m": data["tolerance_m"], "compare": "origin"}]}
+    if not isinstance(data, dict) or set(data) != {"schema", "behaviours"}:
+        raise ValueError("A contract has exactly two fields: schema and behaviours")
+    if data["schema"] != SCHEMA:
+        raise ValueError(f"Unknown schema {data['schema']!r}. Expected {SCHEMA!r}")
+    if not isinstance(data["behaviours"], list) or not data["behaviours"]:
+        raise ValueError("List at least one behaviour")
+    result = [_behaviour(item, i) for i, item in enumerate(data["behaviours"], 1)]
+    if len({b["name"] for b in result}) != len(result):
+        raise ValueError("Give each behaviour a different name")
+    return {"schema": SCHEMA, "behaviours": result}
+
+
+def _behaviour(item, number):
+    where = f"Behaviour {number}"
+    if not isinstance(item, dict) or not FIELDS <= set(item) <= FIELDS | {"compare"}:
+        raise ValueError(f"{where}: required fields are {sorted(FIELDS)}, optional is compare")
+    b = {"compare": "bounds", **item}
+    if not isinstance(b["name"], str) or not b["name"].strip():
+        raise ValueError(f"{where}: name is empty")
+    where = f"Behaviour {b['name']!r}"
+    if not _names(b["follow"]) or not _names(b["fixed"]) or not _names([b["control"]]):
+        raise ValueError(f"{where}: control, follow and fixed need distinct object names")
+    if not b["follow"] and not b["fixed"]:
+        raise ValueError(f"{where}: name at least one object to follow or stay fixed")
+    everyone = [b["control"], *b["follow"], *b["fixed"]]
+    if len(set(everyone)) != len(everyone):
+        raise ValueError(f"{where}: an object can have only one role")
+    if b["edit"] not in ("translate", "rotate"):
+        raise ValueError(f"{where}: edit is translate (metres) or rotate (degrees)")
+    if b["axis"] not in ("X", "Y", "Z"):
+        raise ValueError(f"{where}: axis is X, Y or Z, in world space")
+    if b["compare"] not in ("bounds", "origin"):
+        raise ValueError(f"{where}: compare is bounds or origin")
+    if not _number(b["tolerance_m"]) or b["tolerance_m"] <= 0:
+        raise ValueError(f"{where}: tolerance_m must be a positive number of metres")
+    values = b["values"]
+    if (not isinstance(values, list) or len(values) < 2 or not all(map(_number, values))
+            or values[0] != 0 or len(set(values)) != len(values)):
+        raise ValueError(f"{where}: values start with 0, then distinct finite numbers")
+    if b["edit"] == "rotate" and max(map(abs, values)) >= 180:
+        raise ValueError(f"{where}: rotations must stay within 180 degrees either way")
+    return b
