@@ -141,8 +141,28 @@ No earlier result was affected. All 14 exported files behind section 5 were chec
 
 **Checking continuously between keyframes was considered and left out.** A baked part that is right at two keyframes drifts most near the middle. In 400 random cases for each step size, the halfway point saw at least 99.9 percent of the worst drift for turns up to 15 degrees between keyframes, 99.5 percent at 45 and 96.7 percent at 90 ([script](../experiments/between_keyframes.py)). Exporters usually write a key on every frame, where turns are far smaller. The remaining risk is a close call in a clip with very few keys. These cases assume that both parts have keys at the same times.
 
+## 10. Scenes and models made by other people
+
+Plans, expected results and the selection rule were written before the checks.
+
+**Three finished product models** from the Khronos sample collection (a refrigerator, a covered dish and a watch) had no motion faults. Two of them could not be described by version 2.4, one for a clip without a name and one for a slanted hinge. Version 2.5 handles both.
+
+**One mechanical bike rig**, chosen because it is driven by expressions, lost all its animation and its chain in a default export and came out 1,000 times too large. The glTF validator reported 0 errors.
+
+**A search with a fixed rule** covered eight GitHub queries. Of 305 repositories, 39 owners had an openly licensed `.blend` of suitable size. Five of those files showed a part that moves without a skeleton. One of the five had nothing with a surface that moves, which leaves four real tests:
+
+| | Default export | Scene mode, modifiers applied |
+|---|---:|---:|
+| Matches when one clip is played | 0 of 4 | 2 of 4 |
+| Fails with one clip, matches with all clips together | 2 of 4 | |
+| Fails | 2 of 4 | 1 of 4 |
+| Not fully checked, because of a skeleton | | 1 of 4 |
+
+One of the two that match only together also has four parts bent by a skeleton, which were not checked. One of the failures is a scene with alternative actions, which its maker may have meant to export separately. The single failure in the last column is one part of 243 that loses a constant rotation. **Four files are too few for a rate.** They show that the default export and the scene's own playback often differ. They do not show how often a client would be affected.
+
 ## Mistakes found on the way
 
+* The first comparison of the bike looked only at positions. It called a file perfect while the chain was missing, and called a repair complete while 38 parts had lost their smoothing and bevels. The comparison in version 2.5 checks shape and found both.
 * The first build of the demo saved revision B with its door pull 669 mm out of place, because the script read a position before Blender had updated it. The baseline comparison caught it. It was a real mistake, outside the designed set.
 * The first error messages quoted a line of source code. A test caught this.
 * A malformed baseline made the command exit with 1, the code for a broken contract. A final review by another AI reviewer caught it. It now exits with 2 and has a test.

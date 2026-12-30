@@ -13,7 +13,15 @@ FAIL constrained_nla.glb
     Door pull did not stay with the control: up to 824.20 mm off, first failing sample 0.227865 degrees
 ```
 
-You write down once which parts must follow and which must stay still. SceneContract then moves the controls and measures every listed part, on each new revision and each export.
+There are two ways to use it.
+
+**Compare an export with its scene.** No setup. SceneContract plays the Blender scene, finds every visible part, and checks that the `.glb` has it, in the same place, at the same size and shape:
+
+```sh
+python -m scenecontract scene.blend export.glb --output out
+```
+
+**Check an agreed behaviour.** You write down once which parts must follow and which must stay still. SceneContract then moves the controls and measures every listed part, on each new revision and each export.
 
 | Input | What it does | Needs Blender |
 |---|---|---|
@@ -50,6 +58,16 @@ Each run writes `report.json` and a one page `report.html`.
 | 2 | The check could not run, so there is no result |
 | 3 | Inconclusive: rounding is too large for this tolerance, or the scene's scripts were blocked |
 
+## Compare an export with its scene
+
+The report lists parts that are missing, empty, out of place or a different shape, lost animation, and files exported at the wrong size. It samples up to 60 frames of the scene's own frame range and allows 1 mm.
+
+* `--tolerance 0.0005` changes the allowed error, in metres.
+* `--clip NAME` picks a clip. Without it, the clip with the most motion is checked. If that fails, all clips are tried together and the report says whether that would match.
+* `--ignore PART` leaves a part out. The report says so.
+
+A scene exported as several separate actions will fail against the scene's timeline, even if that was intended. Parts bent by a skeleton, reshaped by morph targets or made by instancing are listed as not checked, and the verdict is then INCONCLUSIVE at best. A change of shape that stays inside a part's bounds is missed.
+
 ## Write a contract
 
 ```json
@@ -66,8 +84,8 @@ Each run writes `report.json` and a one page `report.html`.
 }
 ```
 
-* `translate` values are metres and `rotate` values are degrees, along Blender's world axes. A turn is about the control's own origin, so a door needs its origin on the hinge line. Values start at 0.
-* For a `.glb`, add `"clip": "Door opens"` with the name of the animation.
+* `translate` values are metres and `rotate` values are degrees, along Blender's world axes. `axis` can also be a direction such as `[0.57, 0.82, 0]`. A turn is about the control's own origin, so a door needs its origin on the hinge line. Values start at 0.
+* For a `.glb`, add `"clip": "Door opens"` with the name of the animation, or its number if it has no name.
 * `--baseline report.json` compares the starting pose with an approved revision.
 * `--positions 41` adds evenly spaced positions. It costs almost nothing in a small scene and added 65 percent, about 2 seconds, in one with 13,861 objects.
 * `--trust-scripts` lets scripts stored in the scene run. They are blocked by default. Review them first.
