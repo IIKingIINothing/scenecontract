@@ -1,0 +1,93 @@
+{
+  "scene": "tracking.blend",
+  "blender": "4.3.2",
+  "contract": {
+    "moving": "Slide",
+    "follower": "Pull",
+    "stationary": "Fixed",
+    "axis": "X",
+    "tolerance_m": 1e-05,
+    "edits_m": [
+      0,
+      0.02,
+      0.05,
+      0.06,
+      0.1,
+      0.2
+    ]
+  },
+  "initial_m": {
+    "moving": [
+      0.5,
+      -0.05000000074505806,
+      0.6600000262260437
+    ],
+    "follower": [
+      0.07500000298023224,
+      -0.13699999451637268,
+      0.6600000262260437
+    ],
+    "stationary": [
+      -0.49399998784065247,
+      0.013000000268220901,
+      0.6600000262260437
+    ]
+  },
+  "passed": true,
+  "samples": [
+    {
+      "edit_m": 0,
+      "error_m": {
+        "moving": 0.0,
+        "follower": 0.0,
+        "stationary": 0.0
+      },
+      "passed": true
+    },
+    {
+      "edit_m": 0.02,
+      "error_m": {
+        "moving": 1.907348634588857e-08,
+        "follower": 1.907348633201078e-08,
+        "stationary": 0.0
+      },
+      "passed": true
+    },
+    {
+      "edit_m": 0.05,
+      "error_m": {
+        "moving": 1.1920928910669204e-08,
+        "follower": 1.1920928966180355e-08,
+        "stationary": 0.0
+      },
+      "passed": true
+    },
+    {
+      "edit_m": 0.06,
+      "error_m": {
+        "moving": 2.38418573772492e-09,
+        "follower": 2.384185793236071e-09,
+        "stationary": 0.0
+      },
+      "passed": true
+    },
+    {
+      "edit_m": 0.1,
+      "error_m": {
+        "moving": 2.384185793236071e-08,
+        "follower": 2.3841857904605135e-08,
+        "stationary": 0.0
+      },
+      "passed": true
+    },
+    {
+      "edit_m": 0.2,
+      "error_m": {
+        "moving": 1.1920928910669204e-08,
+        "follower": 2.682209016002801e-08,
+        "stationary": 0.0
+      },
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "moving": "Slide",
+  "follower": "Pull",
+  "stationary": "Fixed",
+  "axis": "X",
+  "tolerance_m": 0.00001,
+  "edits_m": [0, 0.02, 0.05, 0.06, 0.1, 0.2]
+}
