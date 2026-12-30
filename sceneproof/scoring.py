@@ -85,6 +85,36 @@ def score_behaviour(b, initial, poses, returned, scale=1.0):
             "findings": _findings(b, names, samples), "samples": samples}
 
 
+def score_clip(b, initial, values, poses):
+    """Score a delivered clip. Its own control motion supplies the edits."""
+    names = [b["control"], *b["follow"], *b["fixed"]]
+    pivot, samples = initial[b["control"]][0], []
+    for pose in (initial, *poses):
+        _check(pose, names)
+    for value, pose in zip(values, poses, strict=True):
+        rows = {}
+        for name in names:
+            goal = initial[name] if name in b["fixed"] else [
+                expected(p, b["edit"], b["axis"], value, pivot) for p in initial[name]]
+            rows[name] = _compare(goal, pose[name], b["tolerance_m"], 1.0, b["compare"] == "origin")
+        samples.append({"value": value, "return_to_start": False, "objects": rows,
+                        "verdict": combine(r["verdict"] for r in rows.values())})
+    findings = _findings(b, names, samples)
+    unit, factor = ("mm", 1000) if b["edit"] == "translate" else ("degrees", 1)
+    reach = max(math.dist(p, pivot) for p in initial[b["control"]])
+    for goal in {min(b["values"]), max(b["values"])} - {0}:
+        near = min(values, key=lambda v: abs(v - goal))
+        short = abs(near - goal) if b["edit"] == "translate" else reach * math.radians(abs(near - goal))
+        if short >= b["tolerance_m"]:
+            findings.append(f"{b['control']} never reaches {goal * factor:g} {unit}: the closest it "
+                            f"gets is {near * factor:.2f} {unit}")
+    tested = sorted(values)
+    verdicts = [s["verdict"] for s in samples] + ([FAIL] if findings else [])
+    return {"name": b["name"], "verdict": combine(verdicts), "findings": findings,
+            "largest_untested_gap": max((y - x for x, y in zip(tested, tested[1:])), default=0),
+            "samples": samples}
+
+
 def _findings(b, names, samples):
     """One plain sentence for each object that broke the contract."""
     unit, factor = ("mm", 1000) if b["edit"] == "translate" else ("degrees", 1)

@@ -1,8 +1,8 @@
 {
- "tool": "sceneproof 2.0.0.dev0",
+ "tool": "sceneproof 2.1.0.dev0",
  "verdict": "FAIL",
  "scene": "revision_b.blend",
- "scene_sha256": "0ac8040dde4a44730949d627bac51b94b3a1c15227d65cbdf68fe246c7394210",
+ "scene_sha256": "5d70887e231ed13e66df2a92669a283ae9022d403373a98fadcfda01eb5ddc11",
  "blender": "5.2.6 LTS",
  "unit_scale": 1.0,
  "scripts_trusted": false,

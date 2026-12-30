@@ -1,0 +1,7 @@
+file,Panel slides left,"Panel slides left, worst pull error mm",Panel slides right,"Panel slides right, worst pull error mm",Door opens,"Door opens, worst pull error mm",validator,validator_errors,validator_warnings
+constrained_default.glb,FAIL,700.0,FAIL,700.0,FAIL,824.195,2.0.0-dev.3.10,0,0
+constrained_default_bake_all.glb,FAIL,700.0,FAIL,700.0,FAIL,824.195,2.0.0-dev.3.10,0,0
+constrained_nla.glb,FAIL,700.0,FAIL,700.0,FAIL,824.195,2.0.0-dev.3.10,0,0
+constrained_nla_bake_all.glb,FAIL,700.0,FAIL,700.0,FAIL,824.195,2.0.0-dev.3.10,0,0
+constrained_nla_placeholders.glb,FAIL,1400.0,PASS,0.0,PASS,0.519,2.0.0-dev.3.10,0,0
+parented_nla.glb,PASS,0.0,PASS,0.0,PASS,0.0,2.0.0-dev.3.10,0,0

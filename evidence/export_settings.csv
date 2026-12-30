@@ -1,0 +1,9 @@
+animation_mode,bake_all_objects,clips_in_file,clip_checked,pull_in_that_clip,verdict,worst_pull_error_mm
+ACTIONS,False,1,Door opens,False,FAIL,824.195
+ACTIONS,True,2,Door opens,False,FAIL,824.195
+ACTIVE_ACTIONS,False,1,Animation,False,FAIL,824.195
+ACTIVE_ACTIONS,True,1,Animation,True,PASS,0.519
+NLA_TRACKS,False,1,Door opens,False,FAIL,824.195
+NLA_TRACKS,True,1,Door opens,False,FAIL,824.195
+SCENE,False,1,Scene,True,PASS,0.519
+SCENE,True,1,Scene,True,PASS,0.519

@@ -1,4 +1,4 @@
-"""Command line: python -m sceneproof SCENE.blend CONTRACT.json --output REPORT_FOLDER"""
+"""Command line: python -m sceneproof SCENE.blend|FILE.glb CONTRACT.json --output REPORT_FOLDER"""
 import argparse
 import hashlib
 import json
@@ -9,10 +9,10 @@ import subprocess
 import sys
 import tempfile
 
-from . import __version__
-from .contract import normalize
+from . import __version__, delivery
+from .contract import add_positions, normalize
 from .report import write_html
-from .scoring import INCONCLUSIVE, compare_rest, combine, score_behaviour
+from .scoring import INCONCLUSIVE, compare_rest, combine, score_behaviour, score_clip
 
 EXIT = {"PASS": 0, "FAIL": 1, INCONCLUSIVE: 3}  # 2 means the check could not run
 
@@ -52,13 +52,18 @@ def run_blender(blender, scene, contract, folder, trust_scripts, timeout):
     return measured
 
 
-def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=False, timeout=300):
+def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=False, timeout=300,
+          positions=None):
     """Measure and score one scene. Returns the report dictionary."""
     scene, folder = Path(scene).resolve(), Path(folder)
     if not scene.is_file():
         raise CheckError(f"No scene file named {scene.name}")
+    if scene.suffix.lower() not in (".blend", ".glb"):
+        raise CheckError("Only .blend and .glb files can be checked")
     try:
         contract = normalize(json.loads(Path(contract_path).read_text(encoding="utf8")))
+        if positions is not None:
+            add_positions(contract, positions)
         approved = json.loads(Path(baseline).read_text(encoding="utf8")) if baseline else None
     except (OSError, ValueError) as error:
         raise CheckError(f"{type(error).__name__}: {error}") from None
@@ -68,6 +73,16 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
         raise CheckError("The output folder already exists. Use a new one for every run")
     folder.mkdir(parents=True)
     before = digest(scene)
+    if scene.suffix.lower() == ".glb":
+        if approved or trust_scripts or positions:
+            raise CheckError("--baseline, --positions and --trust-scripts apply to .blend scenes only")
+        measured = delivery.measure(scene, contract["behaviours"])
+        results = [score_clip(b, m["initial"], m["values"], m["poses"])
+                   for b, m in zip(contract["behaviours"], measured, strict=True)]
+        return {"tool": f"sceneproof {__version__}", "scene": scene.name, "scene_sha256": before,
+                "verdict": combine(r["verdict"] for r in results), "blender": None,
+                "warnings": [], "contract": contract, "behaviours": results,
+                "changed_since_baseline": None}
     measured = run_blender(blender, scene, contract, folder.resolve(), trust_scripts, timeout)
     if digest(scene) != before:
         raise CheckError("The scene file changed during the check")
@@ -96,7 +111,8 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="sceneproof", description=(
-        "Move controls in a Blender scene and check that agreed parts follow or stay still."),
+        "Check that agreed parts follow or stay still when a control moves, in a Blender scene "
+        "or in the clips of an exported .glb file."),
         epilog="Exit codes: 0 pass, 1 contract broken, 2 could not run, 3 inconclusive.")
     parser.add_argument("scene", type=Path)
     parser.add_argument("contract", type=Path)
@@ -105,11 +121,13 @@ def main(argv=None):
     parser.add_argument("--baseline", type=Path, help="report.json of the approved revision")
     parser.add_argument("--trust-scripts", action="store_true",
                         help="Let scripts stored in the scene run. Review them first")
+    parser.add_argument("--positions", type=int, metavar="N",
+                        help="Also test N evenly spaced positions across each range")
     parser.add_argument("--timeout", type=float, default=300, help="Seconds to wait for Blender")
     args = parser.parse_args(argv)
     try:
         report = check(args.blender, args.scene, args.contract, args.output, args.baseline,
-                       args.trust_scripts, args.timeout)
+                       args.trust_scripts, args.timeout, args.positions)
         with (args.output / "report.json").open("x", encoding="utf8") as file:
             json.dump(report, file, indent=1, allow_nan=False)
         write_html(report, args.output / "report.html")

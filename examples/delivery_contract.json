@@ -1,0 +1,23 @@
+{
+  "schema": "sceneproof/2",
+  "behaviours": [
+    {
+      "name": "Panel slides left", "clip": "Panel slides left",
+      "control": "Sliding panel", "edit": "translate", "axis": "X", "values": [0, -0.7],
+      "follow": ["Sliding pull"], "fixed": ["Hinged door", "Drawer 2", "Top"],
+      "tolerance_m": 0.001
+    },
+    {
+      "name": "Panel slides right", "clip": "Panel slides right",
+      "control": "Sliding panel", "edit": "translate", "axis": "X", "values": [0, 0.7],
+      "follow": ["Sliding pull"], "fixed": ["Hinged door", "Drawer 2", "Top"],
+      "tolerance_m": 0.001
+    },
+    {
+      "name": "Door opens", "clip": "Door opens",
+      "control": "Hinged door", "edit": "rotate", "axis": "Z", "values": [0, 90],
+      "follow": ["Door pull"], "fixed": ["Sliding panel", "Top"],
+      "tolerance_m": 0.001
+    }
+  ]
+}

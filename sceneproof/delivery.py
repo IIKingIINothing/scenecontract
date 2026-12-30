@@ -1,0 +1,176 @@
+"""Measure the clips inside a delivered .glb file. Needs neither Blender nor any package.
+
+The file is read directly, so no importer can hide or add a fault. Positions are converted from
+glTF's Y up axes to the Z up axes used in contracts. Parts are measured at every keyframe and
+halfway between keyframes, because players interpolate there.
+"""
+import json
+import math
+from pathlib import Path
+import struct
+
+WIDTH = {"SCALAR": 1, "VEC3": 3, "VEC4": 4}
+REST = {"translation": (0, 0, 0), "rotation": (0, 0, 0, 1), "scale": (1, 1, 1)}
+
+
+def read_glb(path):
+    data = Path(path).read_bytes()
+    if len(data) < 20 or data[:4] != b"glTF" or struct.unpack_from("<I", data, 4)[0] != 2:
+        raise ValueError("Not a glTF 2.0 binary file")
+    chunks, at = {}, 12
+    while at + 8 <= len(data):
+        size, kind = struct.unpack_from("<I4s", data, at)
+        chunks.setdefault(kind, data[at + 8:at + 8 + size])
+        at += 8 + size
+    return json.loads(chunks[b"JSON"]), chunks.get(b"BIN\0", b"")
+
+
+def _floats(doc, blob, index):
+    acc = doc["accessors"][index]
+    if acc["componentType"] != 5126 or "sparse" in acc or "bufferView" not in acc:
+        raise ValueError("Animation data must be plain 32 bit floats")
+    view = doc["bufferViews"][acc["bufferView"]]
+    if view.get("extensions") or view["buffer"] != 0 or "uri" in doc["buffers"][0]:
+        raise ValueError("Compressed or external animation data is not supported")
+    n = WIDTH[acc["type"]]
+    step = view.get("byteStride", 4 * n)
+    start = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
+    return [struct.unpack_from(f"<{n}f", blob, start + i * step) for i in range(acc["count"])]
+
+
+def _matrix(t, q, s):
+    size = math.sqrt(sum(c * c for c in q))
+    x, y, z, w = (c / size for c in q)
+    r = ((1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)),
+         (2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)),
+         (2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)))
+    return [[r[i][k] * s[k] for k in range(3)] + [t[i]] for i in range(3)]
+
+
+def _join(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(3)) + (a[i][3] if j == 3 else 0)
+             for j in range(4)] for i in range(3)]
+
+
+def _slerp(a, b, u):
+    dot = sum(x * y for x, y in zip(a, b))
+    if dot < 0:
+        b, dot = [-x for x in b], -dot
+    if dot > .999999:
+        return [x + (y - x) * u for x, y in zip(a, b)]
+    angle = math.acos(dot)
+    p, q = math.sin((1 - u) * angle) / math.sin(angle), math.sin(u * angle) / math.sin(angle)
+    return [p * x + q * y for x, y in zip(a, b)]
+
+
+class Delivery:
+    def __init__(self, path):
+        self.doc, self.blob = read_glb(path)
+        self.nodes = self.doc.get("nodes", [])
+        self.parent = {c: i for i, n in enumerate(self.nodes) for c in n.get("children", [])}
+        self.clips = {}
+        for clip in self.doc.get("animations", []):
+            self.clips.setdefault(clip.get("name"), []).append(clip)
+
+    def node(self, name):
+        found = [i for i, n in enumerate(self.nodes) if n.get("name") == name]
+        if len(found) != 1:
+            raise ValueError(f"Expected one part named {name!r} in the file, found {len(found)}")
+        if "skin" in self.nodes[found[0]]:
+            raise ValueError(f"{name!r} is a skinned mesh, which is not supported")
+        return found[0]
+
+    def tracks(self, clip):
+        found = self.clips.get(clip, [])
+        if len(found) != 1:
+            raise ValueError(f"Expected one clip named {clip!r}, found {len(found)}. "
+                             f"The file has {sorted(map(str, self.clips))}")
+        tracks = {}
+        for ch in found[0]["channels"]:
+            path, node = ch["target"]["path"], ch["target"].get("node")
+            if path not in REST or node is None:
+                continue
+            sampler = found[0]["samplers"][ch["sampler"]]
+            mode = sampler.get("interpolation", "LINEAR")
+            if mode == "CUBICSPLINE":
+                raise ValueError("Cubic spline clips are not supported yet. Export sampled clips")
+            times = [t[0] for t in _floats(self.doc, self.blob, sampler["input"])]
+            tracks[node, path] = times, _floats(self.doc, self.blob, sampler["output"]), mode
+        return tracks
+
+    def _local(self, i, tracks, time):
+        node = self.nodes[i]
+        if "matrix" in node:
+            m = node["matrix"]
+            return [[m[c * 4 + r] for c in range(4)] for r in range(3)]
+        out = {}
+        for path, rest in REST.items():
+            out[path] = node.get(path, rest)
+            if time is None or (i, path) not in tracks:
+                continue
+            times, values, mode = tracks[i, path]
+            after = next((k for k, t in enumerate(times) if t >= time), len(times) - 1)
+            if times[after] <= time or after == 0:
+                out[path] = values[after]
+            elif mode == "STEP":
+                out[path] = values[after - 1]
+            else:
+                a, b = values[after - 1], values[after]
+                u = (time - times[after - 1]) / (times[after] - times[after - 1])
+                out[path] = _slerp(a, b, u) if path == "rotation" else \
+                    [x + (y - x) * u for x, y in zip(a, b)]
+        return _matrix(out["translation"], out["rotation"], out["scale"])
+
+    def corners(self, i):
+        mesh = self.nodes[i].get("mesh")
+        if mesh is None:
+            return [(.1, 0, 0), (0, .1, 0), (0, 0, .1)]
+        boxes = [self.doc["accessors"][p["attributes"]["POSITION"]]
+                 for p in self.doc["meshes"][mesh]["primitives"]]
+        low = [min(b["min"][k] for b in boxes) for k in range(3)]
+        high = [max(b["max"][k] for b in boxes) for k in range(3)]
+        return [(x, y, z) for x in (low[0], high[0]) for y in (low[1], high[1])
+                for z in (low[2], high[2])]
+
+    def points(self, i, tracks=None, time=None):
+        world, up = self._local(i, tracks or {}, time), i
+        while up in self.parent:
+            up = self.parent[up]
+            world = _join(self._local(up, tracks or {}, time), world)
+        out = []
+        for p in [(0, 0, 0), *self.corners(i)]:
+            x, y, z = (sum(world[r][k] * p[k] for k in range(3)) + world[r][3] for r in range(3))
+            out.append((x, -z, y))
+        return out
+
+
+def _progress(b, before, after):
+    """How far the control has moved or turned, judged from its own measured points."""
+    axis = "XYZ".index(b["axis"])
+    if b["edit"] == "translate":
+        return after[0][axis] - before[0][axis]
+    j, k = (axis + 1) % 3, (axis + 2) % 3
+    far = max(range(len(before)), key=lambda n: math.hypot(
+        before[n][j] - before[0][j], before[n][k] - before[0][k]))
+    u = [before[far][m] - before[0][m] for m in (j, k)]
+    v = [after[far][m] - after[0][m] for m in (j, k)]
+    return math.degrees(math.atan2(u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]))
+
+
+def measure(path, behaviours):
+    """Return, for each behaviour, the rest pose, the edits found in its clip and the poses."""
+    file, result = Delivery(path), []
+    for b in behaviours:
+        if not b.get("clip"):
+            raise ValueError(f"{b['name']}: name the clip to check with a clip field")
+        nodes = {n: file.node(n) for n in [b["control"], *b["follow"], *b["fixed"]]}
+        tracks = file.tracks(b["clip"])
+        keys = sorted({t for times, _, _ in tracks.values() for t in times})
+        if not keys:
+            raise ValueError(f"{b['name']}: clip {b['clip']!r} moves nothing")
+        times = sorted({*keys, *((a + c) / 2 for a, c in zip(keys, keys[1:]))})
+        initial = {n: file.points(i) for n, i in nodes.items()}
+        poses = [{n: file.points(i, tracks, t) for n, i in nodes.items()} for t in times]
+        values = [_progress(b, initial[b["control"]], p[b["control"]]) for p in poses]
+        result.append({"initial": initial, "values": values, "poses": poses})
+    return result

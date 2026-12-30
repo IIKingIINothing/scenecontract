@@ -1,0 +1,5247 @@
+{
+ "tool": "sceneproof 2.1.0.dev0",
+ "scene": "parented_nla.glb",
+ "scene_sha256": "0d122d5baf89d2ddad795e4bacead47ac26e6e4fb0f22f3119a58548f5018f1c",
+ "verdict": "PASS",
+ "blender": null,
+ "warnings": [],
+ "contract": {
+  "schema": "sceneproof/2",
+  "behaviours": [
+   {
+    "compare": "bounds",
+    "name": "Panel slides left",
+    "clip": "Panel slides left",
+    "control": "Sliding panel",
+    "edit": "translate",
+    "axis": "X",
+    "values": [
+     0,
+     -0.7
+    ],
+    "follow": [
+     "Sliding pull"
+    ],
+    "fixed": [
+     "Hinged door",
+     "Drawer 2",
+     "Top"
+    ],
+    "tolerance_m": 0.001
+   },
+   {
+    "compare": "bounds",
+    "name": "Panel slides right",
+    "clip": "Panel slides right",
+    "control": "Sliding panel",
+    "edit": "translate",
+    "axis": "X",
+    "values": [
+     0,
+     0.7
+    ],
+    "follow": [
+     "Sliding pull"
+    ],
+    "fixed": [
+     "Hinged door",
+     "Drawer 2",
+     "Top"
+    ],
+    "tolerance_m": 0.001
+   },
+   {
+    "compare": "bounds",
+    "name": "Door opens",
+    "clip": "Door opens",
+    "control": "Hinged door",
+    "edit": "rotate",
+    "axis": "Z",
+    "values": [
+     0,
+     90
+    ],
+    "follow": [
+     "Door pull"
+    ],
+    "fixed": [
+     "Sliding panel",
+     "Top"
+    ],
+    "tolerance_m": 0.001
+   }
+  ]
+ },
+ "behaviours": [
+  {
+   "name": "Panel slides left",
+   "verdict": "PASS",
+   "findings": [],
+   "largest_untested_gap": 0.021824374794960022,
+   "samples": [
+    {
+     "value": 0.0,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.0017722800839692354,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.003544560167938471,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.008658854058012366,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.013773147948086262,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.0219256361015141,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.03007812425494194,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.040964988991618156,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.05185185372829437,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.06516927108168602,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.07848668843507767,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.09393084421753883,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.109375,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.12664206326007843,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.14390912652015686,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.16269530355930328,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.1814814805984497,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.20148292928934097,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.22148437798023224,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.24239728599786758,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.26331019401550293,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.2848307192325592,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.3063512444496155,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.3281756192445755,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.3499999940395355,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.37182436883449554,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.39364874362945557,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.41516926884651184,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.4366897940635681,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.45760269463062286,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.4785155951976776,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.4985170513391495,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.5185185074806213,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.5373046696186066,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.5560908317565918,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.5733579397201538,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.5906250476837158,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6060692071914673,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6215133666992188,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6348308026790619,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.648148238658905,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6590350568294525,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.669921875,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6780743598937988,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6862268447875977,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6913411021232605,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6964553594589233,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.6982276737689972,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": -0.699999988079071,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  },
+  {
+   "name": "Panel slides right",
+   "verdict": "PASS",
+   "findings": [],
+   "largest_untested_gap": 0.021824374794960022,
+   "samples": [
+    {
+     "value": 0.0,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.0017722800839692354,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.003544560167938471,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.008658854058012366,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.013773147948086262,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.0219256361015141,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.03007812425494194,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.040964988991618156,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.05185185372829437,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.06516927108168602,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.07848668843507767,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.09393084421753883,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.109375,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.12664206326007843,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.14390912652015686,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.16269530355930328,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.1814814805984497,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.20148292928934097,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.22148437798023224,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.24239728599786758,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.26331019401550293,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.2848307192325592,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.3063512444496155,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.3281756192445755,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.3499999940395355,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.37182436883449554,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.39364874362945557,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.41516926884651184,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.4366897940635681,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.45760269463062286,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.4785155951976776,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.4985170513391495,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.5185185074806213,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.5373046696186066,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.5560908317565918,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.5733579397201538,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.5906250476837158,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6060692071914673,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6215133666992188,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6348308026790619,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.648148238658905,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6590350568294525,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.669921875,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6780743598937988,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6862268447875977,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6913411021232605,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6964553594589233,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.6982276737689972,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.699999988079071,
+     "return_to_start": false,
+     "objects": {
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Drawer 2": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  },
+  {
+   "name": "Door opens",
+   "verdict": "PASS",
+   "findings": [],
+   "largest_untested_gap": 2.8059922563350312,
+   "samples": [
+    {
+     "value": 0.0,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.22786461803910527,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 1.3877787807814457e-17,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 0.4557292268741586,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1188630228279524e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 1.1132813534558514,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.3877787807814457e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1188630228279524e-16,
+       "origin_error_m": 1.1188630228279524e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 1.770833497466198,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 2.819011174111439,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.721958498152797e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.6711069443220838e-16,
+       "origin_error_m": 1.1188630228279524e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 3.867188872993774,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 6.206335383118183e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 5.2669284247530594,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 2.7755575615628914e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 6.666667932416289,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 8.37890682310469,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1443916996305594e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 10.09114578461511,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 6.206335383118183e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1443916996305594e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 12.076822863513579,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 14.062499852254028,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 6.206335383118183e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 16.282550908965312,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 2.7755575615628914e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 2.7755575615628914e-17,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 18.50260202728768,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 7.850462293418876e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 20.917968141566107,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 23.333334274770554,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 7.850462293418876e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 25.904947277643508,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1443916996305594e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 28.476560219249027,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.7554167342883506e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.2412670766236366e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 31.165366889013466,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 33.85417354896359,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.2412670766236366e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 36.621097847991514,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 5.551115123125783e-17,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 39.38802215931974,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.5700924586837752e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.2412670766236366e-16,
+       "origin_error_m": 1.2412670766236366e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 42.19401167283874,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 45.000001123825356,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 47.80599338016039,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.2412670766236366e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 50.611985596449024,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 5.551115123125783e-17,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 53.37891193528014,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 56.14583829237235,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 1.1102230246251565e-16,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 58.83464003856755,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.5700924586837752e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 61.5234418863942,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 64.09505384326758,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.5700924586837752e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.2412670766236366e-16,
+       "origin_error_m": 5.551115123125783e-17,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 66.66666573807049,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 5.551115123125783e-17,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 69.08203387608836,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 71.49740212890246,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.5700924586837752e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 73.71744886626392,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 75.93749551915144,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 3.3306690738754696e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.482534153247273e-16,
+       "origin_error_m": 2.220446049250313e-16,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 77.92318697084212,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.2887833992611187e-16,
+       "origin_error_m": 2.2887833992611187e-16,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 79.90887853583014,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 5.551115123125783e-17,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 81.62111116244888,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 83.33334372523817,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 6.938893903907228e-18,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.482534153247273e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 84.73307611469151,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 5.551115123125783e-17,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 86.13280848308263,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 2.220446049250313e-16,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 87.18099100187027,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 2.482534153247273e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.482534153247273e-16,
+       "origin_error_m": 2.2887833992611187e-16,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 88.22917346985248,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 88.8867293862727,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 2.482534153247273e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 3.1401849173675503e-16,
+       "origin_error_m": 2.482534153247273e-16,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 89.54428534023343,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 1.1102230246251565e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.482534153247273e-16,
+       "origin_error_m": 5.551115123125783e-17,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 89.77214749680044,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.482534153247273e-16,
+       "origin_error_m": 2.2887833992611187e-16,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 90.00000965934633,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 2.220446049250313e-16,
+       "origin_error_m": 2.220446049250313e-16,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    }
+   ]
+  }
+ ],
+ "changed_since_baseline": null
+}

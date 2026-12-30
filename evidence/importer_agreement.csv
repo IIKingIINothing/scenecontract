@@ -1,0 +1,19 @@
+file,clip,comparisons,worst_difference_mm
+constrained_default.glb,Panel slides left,35,0
+constrained_default.glb,Panel slides right,35,0
+constrained_default.glb,Door opens,28,0
+constrained_default_bake_all.glb,Panel slides left,35,0
+constrained_default_bake_all.glb,Panel slides right,35,0
+constrained_default_bake_all.glb,Door opens,28,0
+constrained_nla.glb,Panel slides left,35,0
+constrained_nla.glb,Panel slides right,35,0
+constrained_nla.glb,Door opens,28,0
+constrained_nla_bake_all.glb,Panel slides left,35,0
+constrained_nla_bake_all.glb,Panel slides right,35,0
+constrained_nla_bake_all.glb,Door opens,28,0
+constrained_nla_placeholders.glb,Panel slides left,35,0
+constrained_nla_placeholders.glb,Panel slides right,35,0
+constrained_nla_placeholders.glb,Door opens,28,0
+parented_nla.glb,Panel slides left,35,0
+parented_nla.glb,Panel slides right,35,0
+parented_nla.glb,Door opens,28,5.7e-05

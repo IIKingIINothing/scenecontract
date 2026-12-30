@@ -37,10 +37,22 @@ def normalize(data):
     return {"schema": SCHEMA, "behaviours": result}
 
 
+def add_positions(contract, count):
+    """Add evenly spaced positions across each tested range, ends included."""
+    if type(count) is not int or count < 2:
+        raise ValueError("positions must be a whole number of at least 2")
+    for b in contract["behaviours"]:
+        low, high = min(b["values"]), max(b["values"])
+        even = (low + (high - low) * i / (count - 1) for i in range(count))
+        b["values"] = b["values"] + [v for v in even
+                                     if all(abs(v - w) > 1e-9 for w in b["values"])]
+    return contract
+
+
 def _behaviour(item, number):
     where = f"Behaviour {number}"
-    if not isinstance(item, dict) or not FIELDS <= set(item) <= FIELDS | {"compare"}:
-        raise ValueError(f"{where}: required fields are {sorted(FIELDS)}, optional is compare")
+    if not isinstance(item, dict) or not FIELDS <= set(item) <= FIELDS | {"compare", "clip"}:
+        raise ValueError(f"{where}: required fields are {sorted(FIELDS)}, optional are compare and clip")
     b = {"compare": "bounds", **item}
     if not isinstance(b["name"], str) or not b["name"].strip():
         raise ValueError(f"{where}: name is empty")
@@ -58,6 +70,8 @@ def _behaviour(item, number):
         raise ValueError(f"{where}: axis is X, Y or Z, in world space")
     if b["compare"] not in ("bounds", "origin"):
         raise ValueError(f"{where}: compare is bounds or origin")
+    if "clip" in b and (not isinstance(b["clip"], str) or not b["clip"].strip()):
+        raise ValueError(f"{where}: clip is the name of an animation in the delivered file")
     if not _number(b["tolerance_m"]) or b["tolerance_m"] <= 0:
         raise ValueError(f"{where}: tolerance_m must be a positive number of metres")
     values = b["values"]

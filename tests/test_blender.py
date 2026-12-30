@@ -80,6 +80,28 @@ class BlenderTests(unittest.TestCase):
         self.assertEqual(report["verdict"], "FAIL")
         self.assertAlmostEqual(self.worst(report, "Pull"), .02, delta=2e-6)
 
+    def test_even_positions_find_the_narrow_dip(self):
+        report = self.run_case("miss_narrow_dip", positions=41)
+        self.assertEqual(report["verdict"], "FAIL")
+        self.assertAlmostEqual(report["behaviours"][0]["largest_untested_gap"], .01)
+
+    def test_exported_clips(self):
+        """The constrained scene is right in Blender. Separate NLA clips lose the pulls."""
+        self.blender("examples/sideboard.py", "--", str(self.tmp / "board"))
+        self.blender("examples/delivery.py", "--", str(self.tmp / "board/revision_a.blend"),
+                     str(self.tmp / "glb"))
+        contract = ROOT / "examples/delivery_contract.json"
+
+        def verdicts(name):
+            report = check(BLENDER, self.tmp / "glb" / name, contract, self.tmp / f"out_{name}")
+            return [b["verdict"] for b in report["behaviours"]], report
+        self.assertEqual(verdicts("constrained.blend")[0], ["PASS"] * 3)
+        self.assertEqual(verdicts("parented_nla.glb")[0], ["PASS"] * 3)
+        got, report = verdicts("constrained_nla.glb")
+        self.assertEqual(got, ["FAIL"] * 3)
+        worst = max(s["objects"]["Door pull"]["error_m"] for s in report["behaviours"][2]["samples"])
+        self.assertAlmostEqual(worst, math.hypot(.43 + .15, .05 + .007) * math.sqrt(2), delta=1e-5)
+
     def test_baseline_catches_a_shifted_assembly(self):
         approved = self.tmp / "approved.json"
         approved.write_text(json.dumps(self.run_case("slide_good")))

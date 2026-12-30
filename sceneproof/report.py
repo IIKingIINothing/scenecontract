@@ -34,14 +34,16 @@ def write_html(report, path):
         unit, factor = ("mm", 1000) if b["edit"] == "translate" else ("°", 1)
         verb = "Move" if b["edit"] == "translate" else "Turn"
         out.append(f"<h2>{escape(b['name'])} {badge(r['verdict'])}</h2><p>{verb} "
-                   f"<strong>{escape(b['control'])}</strong> on world {b['axis']}. Allowed error "
+                   f"<strong>{escape(b['control'])}</strong> on world {b['axis']}"
+                   + (f", clip {escape(b['clip'])}" if report["blender"] is None else "") +
+                   f". Allowed error "
                    f"{b['tolerance_m'] * 1000:g} mm.</p>")
         heads = [(b["control"], "control")] + [(n, "follows") for n in b["follow"]] + \
                 [(n, "stays") for n in b["fixed"]]
         out.append("<div class=wrap><table><tr><th>Edit" + "".join(
             f"<th>{escape(n)}<br><small>{role}, error mm</small>" for n, role in heads))
         for s in r["samples"]:
-            label = "Back to start" if s["return_to_start"] else f"{s['value'] * factor:g} {unit}"
+            label = "Back to start" if s["return_to_start"] else f"{s['value'] * factor:.4g} {unit}"
             out.append(f"<tr><td>{label}" + "".join(
                 f"<td class={s['objects'][n]['verdict']}>{s['objects'][n]['error_m'] * 1000:.3f}"
                 for n, _ in heads))
@@ -54,7 +56,9 @@ def write_html(report, path):
             size = "missing" if c["error_m"] is None else f"{c['error_m'] * 1000:.3f}"
             out.append(f"<tr><td>{escape(name)}<td>{size}<td>{badge(c['verdict'])}")
         out.append("</table></div>")
-    out.append(f"<p><small>{escape(report['tool'])}, Blender {escape(report['blender'])}. Scene "
+    out.append(f"<p><small>{escape(report['tool'])}, "
+               + (f"Blender {escape(report['blender'])}" if report["blender"] else "read without Blender") +
+               f". Scene "
                f"SHA-256 {report['scene_sha256']}. A pass covers the listed parts and positions "
                f"only.</small></p></html>")
     with open(path, "x", encoding="utf8") as file:
