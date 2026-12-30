@@ -1,0 +1,10 @@
+scene,objects,parented_objects,constraints,drivers,behaviour,predicted,found,worst_error_mm,after_parenting
+Apartment,13861,1188,0,0,Dining chair pulls out,PASS,PASS,0,not needed
+Apartment,13861,1188,0,0,Lounge chair turns,PASS,PASS,0,not needed
+Apartment,13861,1188,0,0,Low table slides,PASS,PASS,0,not needed
+Aircraft cabin,1137,14,0,0,Shade rail lowers with its pull,PASS,PASS,0,not needed
+Aircraft cabin,1137,14,0,0,Shade fabric follows the rail,FAIL,FAIL,300.00,PASS
+Bedroom,6482,0,0,0,Armchair slides,FAIL,FAIL,500.00,PASS
+Bedroom,6482,0,0,0,Bedroom door swings,FAIL,FAIL,413.53,PASS
+Bedroom,6482,0,0,0,Nightstand slides,FAIL,FAIL,100.00,PASS
+Kitchen,6454,0,0,0,Stool pulls out,FAIL,FAIL,400.00,PASS
