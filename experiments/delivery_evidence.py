@@ -1,4 +1,4 @@
-"""Check every exported sideboard with SceneProof and with the Khronos glTF validator.
+"""Check every exported sideboard with SceneContract and with the Khronos glTF validator.
 
 Usage: python experiments/delivery_evidence.py EXPORT_FOLDER NEW_FOLDER [VALIDATOR]
 """
@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sceneproof.cli import main  # noqa: E402
+from scenecontract.cli import main  # noqa: E402
 
 exports, out, *validator = sys.argv[1:]
 out = Path(out)

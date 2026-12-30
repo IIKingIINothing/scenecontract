@@ -1,12 +1,12 @@
 {
- "tool": "sceneproof 2.1.0.dev0",
+ "tool": "scenecontract 2.4.0",
  "scene": "constrained_nla_placeholders.glb",
  "scene_sha256": "2c11cd7ef60ff9e7b8be6aeb0f43cb8ababe0687eb59f6541620a0174df1f057",
  "verdict": "FAIL",
  "blender": null,
  "warnings": [],
  "contract": {
-  "schema": "sceneproof/2",
+  "schema": "scenecontract/2",
   "behaviours": [
    {
     "compare": "bounds",
@@ -5193,6 +5193,37 @@
       "Door pull": {
        "error_m": 3.4950959595319266e-06,
        "origin_error_m": 3.495095959476811e-06,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Sliding panel": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 4.76837158203125e-07,
+       "verdict": "PASS"
+      },
+      "Top": {
+       "error_m": 0.0,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      }
+     },
+     "verdict": "PASS"
+    },
+    {
+     "value": 90.00000000000003,
+     "return_to_start": false,
+     "objects": {
+      "Hinged door": {
+       "error_m": 6.938893903907228e-18,
+       "origin_error_m": 0.0,
+       "noise_m": 9.5367431640625e-07,
+       "verdict": "PASS"
+      },
+      "Door pull": {
+       "error_m": 4.032679775867579e-08,
+       "origin_error_m": 4.032679775867579e-08,
        "noise_m": 9.5367431640625e-07,
        "verdict": "PASS"
       },

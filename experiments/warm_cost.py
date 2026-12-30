@@ -14,9 +14,9 @@ import bpy
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
-from sceneproof.contract import normalize  # noqa: E402
-from sceneproof.probe import measure  # noqa: E402
-from sceneproof.scoring import score_behaviour  # noqa: E402
+from scenecontract.contract import normalize  # noqa: E402
+from scenecontract.probe import measure  # noqa: E402
+from scenecontract.scoring import score_behaviour  # noqa: E402
 
 contract, out = sys.argv[sys.argv.index("--") + 1:]
 behaviours = normalize(json.loads(Path(contract).read_text()))["behaviours"]

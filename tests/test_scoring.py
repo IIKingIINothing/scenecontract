@@ -4,16 +4,16 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from sceneproof.contract import normalize
-from sceneproof.report import write_html
-from sceneproof.scoring import compare_rest, expected, float32_step, score_behaviour, verdict
+from scenecontract.contract import normalize
+from scenecontract.report import write_html
+from scenecontract.scoring import compare_rest, expected, float32_step, score_behaviour, verdict
 
 DOOR = {"name": "Door", "control": "door", "edit": "rotate", "axis": "Z", "values": [0, 90],
         "follow": ["pull"], "fixed": ["frame"], "tolerance_m": 1e-4}
 
 
 def contract(**changes):
-    return {"schema": "sceneproof/2", "behaviours": [{**DOOR, **changes}]}
+    return {"schema": "scenecontract/2", "behaviours": [{**DOOR, **changes}]}
 
 
 def pose(door, pull, frame=((0, 1, 0), (0, 2, 0))):
@@ -101,9 +101,9 @@ class ContractTests(unittest.TestCase):
                 normalize(contract(**change))
 
     def test_wrong_wrappers(self):
-        for data in ([], {"schema": "sceneproof/3", "behaviours": [DOOR]},
-                     {"schema": "sceneproof/2", "behaviours": []},
-                     {"schema": "sceneproof/2", "behaviours": [DOOR, DOOR]}):
+        for data in ([], {"schema": "scenecontract/3", "behaviours": [DOOR]},
+                     {"schema": "scenecontract/2", "behaviours": []},
+                     {"schema": "scenecontract/2", "behaviours": [DOOR, DOOR]}):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 normalize(data)
 

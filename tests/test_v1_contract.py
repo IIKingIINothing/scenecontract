@@ -1,5 +1,5 @@
 import unittest
-from sceneproof import score, validate
+from scenecontract import score, validate
 
 SPEC = dict(moving="door", follower="pull", stationary="side",
             axis="X", edits_m=[0, .25], tolerance_m=1e-5)

@@ -1,4 +1,4 @@
-"""End to end checks. Set SCENEPROOF_BLENDER to a Blender executable to run them."""
+"""End to end checks. Set SCENECONTRACT_BLENDER to a Blender executable to run them."""
 import json
 import math
 import os
@@ -7,14 +7,14 @@ import subprocess
 import tempfile
 import unittest
 
-from sceneproof import v1
-from sceneproof.cli import CheckError, check, digest, main
+from scenecontract import v1
+from scenecontract.cli import CheckError, check, digest, main
 
 ROOT = Path(__file__).resolve().parents[1]
-BLENDER = os.environ.get("SCENEPROOF_BLENDER")
+BLENDER = os.environ.get("SCENECONTRACT_BLENDER")
 
 
-@unittest.skipUnless(BLENDER, "SCENEPROOF_BLENDER is not set")
+@unittest.skipUnless(BLENDER, "SCENECONTRACT_BLENDER is not set")
 class BlenderTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

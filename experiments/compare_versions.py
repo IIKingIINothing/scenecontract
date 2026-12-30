@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sceneproof.cli import CheckError, check  # noqa: E402
+from scenecontract.cli import CheckError, check  # noqa: E402
 
 WORD = {0: "PASS", 1: "FAIL"}
 

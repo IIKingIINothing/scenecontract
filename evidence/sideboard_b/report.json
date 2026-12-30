@@ -1,14 +1,14 @@
 {
- "tool": "sceneproof 2.1.0.dev0",
+ "tool": "scenecontract 2.4.0",
  "verdict": "FAIL",
  "scene": "revision_b.blend",
- "scene_sha256": "5d70887e231ed13e66df2a92669a283ae9022d403373a98fadcfda01eb5ddc11",
+ "scene_sha256": "b28aad52299748d8843285a9355ab70e842e470358a2957244892bda20fd317c",
  "blender": "5.2.6 LTS",
  "unit_scale": 1.0,
  "scripts_trusted": false,
  "warnings": [],
  "contract": {
-  "schema": "sceneproof/2",
+  "schema": "scenecontract/2",
   "behaviours": [
    {
     "compare": "bounds",

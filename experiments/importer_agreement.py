@@ -14,7 +14,7 @@ import bpy
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT))
-from sceneproof.delivery import Delivery  # noqa: E402
+from scenecontract.delivery import Delivery  # noqa: E402
 
 out, *files = sys.argv[sys.argv.index("--") + 1:]
 behaviours = json.loads((ROOT / "examples/delivery_contract.json").read_text())["behaviours"]

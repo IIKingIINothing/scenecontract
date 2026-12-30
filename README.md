@@ -1,10 +1,10 @@
-# SceneProof
+# SceneContract
 
 **The door opens. In the exported file, its handle stays behind.**
 
 ![In Blender the handle turns with the door. In the exported file the door opens without it](docs/delivery.gif)
 
-Left: a Blender scene that works. Right: the same clip after a normal glTF export, loaded back for the picture. Blender gives no warning and the standard glTF validator reports 0 errors, because the file is valid glTF. SceneProof reads the file and says what broke:
+Left: a Blender scene that works. Right: the same clip after a normal glTF export, loaded back for the picture. Blender gives no warning and the standard glTF validator reports 0 errors, because the file is valid glTF. SceneContract reads the file and says what broke:
 
 ```
 FAIL constrained_nla.glb
@@ -13,14 +13,14 @@ FAIL constrained_nla.glb
     Door pull did not stay with the control: up to 824.20 mm off, first failing sample 0.227865 degrees
 ```
 
-You write down once which parts must follow and which must stay still. SceneProof then moves the controls and measures every listed part, on each new revision and each export.
+You write down once which parts must follow and which must stay still. SceneContract then moves the controls and measures every listed part, on each new revision and each export.
 
 | Input | What it does | Needs Blender |
 |---|---|---|
 | `.blend` | Moves each control and measures the parts | Yes |
 | `.glb` | Plays each named clip and measures the parts | No |
 
-**Status:** early and experimental. It has been used by its author only. See [what is untested](#what-is-untested).
+**Status:** early and experimental. It was called SceneProof until version 2.4. It has been used by its author only. See [what is untested](#what-is-untested).
 
 ## Try it
 
@@ -28,8 +28,8 @@ You need Python 3.10 or newer, and Blender for `.blend` scenes. There is nothing
 
 ```sh
 blender --background --factory-startup --python examples/sideboard.py -- demo
-python -m sceneproof demo/revision_a.blend examples/sideboard_contract.json --output out_a
-python -m sceneproof demo/revision_b.blend examples/sideboard_contract.json --output out_b
+python -m scenecontract demo/revision_a.blend examples/sideboard_contract.json --output out_a
+python -m scenecontract demo/revision_b.blend examples/sideboard_contract.json --output out_b
 ```
 
 Revision A passes. Revision B renders identically with its doors closed and fails as soon as the hinged door turns.
@@ -38,7 +38,7 @@ Then export the scene and check a delivered file:
 
 ```sh
 blender --background --factory-startup --python examples/delivery.py -- demo/revision_a.blend exports
-python -m sceneproof exports/constrained_nla.glb examples/delivery_contract.json --output out_glb
+python -m scenecontract exports/constrained_nla.glb examples/delivery_contract.json --output out_glb
 ```
 
 Each run writes `report.json` and a one page `report.html`.
@@ -54,7 +54,7 @@ Each run writes `report.json` and a one page `report.html`.
 
 ```json
 {
-  "schema": "sceneproof/2",
+  "schema": "scenecontract/2",
   "behaviours": [{
     "name": "Door swings open",
     "control": "Hinged door", "edit": "rotate", "axis": "Z",
@@ -72,7 +72,7 @@ Each run writes `report.json` and a one page `report.html`.
 * `--positions 41` adds evenly spaced positions. It costs almost nothing in a small scene and added 65 percent, about 2 seconds, in one with 13,861 objects.
 * `--trust-scripts` lets scripts stored in the scene run. They are blocked by default. Review them first.
 
-Only open scenes you trust. SceneProof never saves the scene and confirms that its checksum is unchanged.
+Only open scenes you trust. SceneContract never saves the scene and confirms that its checksum is unchanged.
 
 ## How it measures
 
@@ -112,4 +112,4 @@ Nearly all of this code and text was written by AI. OpenAI Codex wrote the first
 python -m unittest discover -s tests -t .
 ```
 
-Set `SCENEPROOF_BLENDER` to a Blender executable to add the end to end tests.
+Set `SCENECONTRACT_BLENDER` to a Blender executable to add the end to end tests.

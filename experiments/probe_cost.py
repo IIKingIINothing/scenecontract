@@ -15,7 +15,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sceneproof.cli import check  # noqa: E402
+from scenecontract.cli import check  # noqa: E402
 
 COUNTS = (5, 41, 201)
 

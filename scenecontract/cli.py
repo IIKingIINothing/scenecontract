@@ -1,4 +1,4 @@
-"""Command line: python -m sceneproof SCENE.blend|FILE.glb CONTRACT.json --output REPORT_FOLDER"""
+"""Command line: python -m scenecontract SCENE.blend|FILE.glb CONTRACT.json --output REPORT_FOLDER"""
 import argparse
 import hashlib
 import json
@@ -68,7 +68,7 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
     except (OSError, ValueError) as error:
         raise CheckError(f"{type(error).__name__}: {error}") from None
     if approved is not None and "rest_pose_m" not in approved:
-        raise CheckError("The baseline is not a SceneProof 2 report")
+        raise CheckError("The baseline is not a SceneContract 2 report")
     if folder.exists():
         raise CheckError("The output folder already exists. Use a new one for every run")
     folder.mkdir(parents=True)
@@ -79,7 +79,7 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
         measured = delivery.measure(scene, contract["behaviours"])
         results = [score_clip(b, m["initial"], m["values"], m["poses"])
                    for b, m in zip(contract["behaviours"], measured, strict=True)]
-        return {"tool": f"sceneproof {__version__}", "scene": scene.name, "scene_sha256": before,
+        return {"tool": f"scenecontract {__version__}", "scene": scene.name, "scene_sha256": before,
                 "verdict": combine(r["verdict"] for r in results), "blender": None,
                 "warnings": [], "contract": contract, "behaviours": results,
                 "changed_since_baseline": None}
@@ -103,14 +103,14 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
         warnings.append("This scene contains scripts or scripted drivers that were blocked, so the "
                         "measured motion may differ from what an artist sees. Review them, then "
                         "use --trust-scripts to let them run.")
-    return {"tool": f"sceneproof {__version__}", "verdict": verdict, "scene": scene.name,
+    return {"tool": f"scenecontract {__version__}", "verdict": verdict, "scene": scene.name,
             "scene_sha256": before, "blender": measured["blender"], "unit_scale": scale,
             "scripts_trusted": trust_scripts, "warnings": warnings, "contract": contract,
             "behaviours": results, "changed_since_baseline": changes, "rest_pose_m": rest}
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="sceneproof", description=(
+    parser = argparse.ArgumentParser(prog="scenecontract", description=(
         "Check that agreed parts follow or stay still when a control moves, in a Blender scene "
         "or in the clips of an exported .glb file."),
         epilog="Exit codes: 0 pass, 1 contract broken, 2 could not run, 3 inconclusive.")

@@ -10,7 +10,7 @@ import random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sceneproof.delivery import _join, _matrix, _slerp  # noqa: E402
+from scenecontract.delivery import _join, _matrix, _slerp  # noqa: E402
 
 ONE = (1, 1, 1)
 CORNERS = ((0, 0, 0), (.2, 0, 0), (0, .2, 0), (0, 0, .2))

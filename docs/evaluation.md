@@ -1,5 +1,7 @@
 # Evaluation, December 30, 2026
 
+The measurements were made while the tool was called SceneProof. The rename in version 2.4 changed no logic.
+
 All runs used Blender 5.2.6 LTS and Python 3.13 on a Windows 11 desktop, on the processor. Claude wrote the code, chose the tests and ran them, so nothing here is independent evidence unless it says so.
 
 ## 1. The original reproduces
@@ -44,7 +46,7 @@ The allowance is measured on one simple assembly. Long parent chains could accum
 
 ## 4. The three behaviour demonstration
 
-Revision B replaces one parent link with a copy location constraint. The closed renders of A and B are identical in every pixel at 1280 by 720. SceneProof fails B at 5 degrees and reports 212.36 mm at 90 degrees. By hand, the end of a 300 mm bar that does not turn is off by 150 x √2 = 212.13 mm, and the bar's 14 mm thickness accounts for the rest.
+Revision B replaces one parent link with a copy location constraint. The closed renders of A and B are identical in every pixel at 1280 by 720. SceneContract fails B at 5 degrees and reports 212.36 mm at 90 degrees. By hand, the end of a 300 mm bar that does not turn is off by 150 x √2 = 212.13 mm, and the bar's 14 mm thickness accounts for the rest.
 
 Three timed runs of the whole check took 0.81, 0.76 and 0.79 seconds.
 
@@ -52,7 +54,7 @@ Three timed runs of the whole check took 0.81, 0.76 and 0.79 seconds.
 
 The scene, clips and contract were made for this test. The behaviour is that of Blender 5.2.6 with its bundled glTF exporter 5.2.42. The constrained version of the sideboard follows the descriptions in public issues 2588 and 2750. The reporters' own files were not downloaded, so their exact cases are not confirmed here.
 
-The two pulls are held by Child Of constraints. SceneProof passes this scene in Blender. Three clips are then exported in one file: panel left, panel right, door opens.
+The two pulls are held by Child Of constraints. SceneContract passes this scene in Blender. Three clips are then exported in one file: panel left, panel right, door opens.
 
 | Export | Left | Right | Door | Validator errors |
 |---|---|---|---|---:|

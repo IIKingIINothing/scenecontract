@@ -14,7 +14,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sceneproof.contract import normalize  # noqa: E402
+from scenecontract.contract import normalize  # noqa: E402
 
 COUNTS = (5, 41, 201)
 scene, contract, out, *rest = sys.argv[1:]
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
         for i in range(3):
             count = COUNTS[(repeat + i) % 3]
             start = time.perf_counter()
-            done = subprocess.run([sys.executable, "-m", "sceneproof", str(Path(scene).resolve()),
+            done = subprocess.run([sys.executable, "-m", "scenecontract", str(Path(scene).resolve()),
                                    str(Path(tmp, f"{count}.json")), "--blender", blender, "--output",
                                    str(Path(tmp, f"{repeat}_{count}"))], cwd=ROOT, capture_output=True)
             seconds = time.perf_counter() - start

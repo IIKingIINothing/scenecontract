@@ -62,7 +62,7 @@ def save(folder, name, broken, reason, follow=("Pull",), fixed=("Side",), contro
     bpy.context.view_layer.update()
     bpy.ops.wm.save_as_mainfile(filepath=str(folder / f"{name}.blend"), check_existing=False)
     CASES.append({"name": name, "broken": broken, "reason": reason, "note": note, "contract": {
-        "schema": "sceneproof/2", "behaviours": [{
+        "schema": "scenecontract/2", "behaviours": [{
             "name": name, "control": control, "edit": edit, "axis": axis, "values": list(values),
             "follow": list(follow), "fixed": list(fixed), "tolerance_m": 1e-5}]}})
 

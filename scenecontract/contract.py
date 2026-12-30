@@ -3,7 +3,7 @@ import math
 
 from . import v1
 
-SCHEMA = "sceneproof/2"
+SCHEMA = "scenecontract/2"
 FIELDS = {"name", "control", "edit", "axis", "values", "follow", "fixed", "tolerance_m"}
 
 

@@ -20,7 +20,7 @@ def badge(verdict):
 
 def write_html(report, path):
     out = [f"<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport "
-           f"content='width=device-width'><title>SceneProof: {escape(report['scene'])}</title>"
+           f"content='width=device-width'><title>SceneContract: {escape(report['scene'])}</title>"
            f"<style>{STYLE}</style><h1>{escape(report['scene'])} {badge(report['verdict'])}</h1>"]
     out += [f"<p><strong>Note.</strong> {escape(w)}</p>" for w in report["warnings"]]
     broken = [f"{r['name']}: {f}" for r in report["behaviours"] for f in r["findings"]]

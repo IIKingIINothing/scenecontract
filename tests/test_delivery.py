@@ -8,10 +8,10 @@ import struct
 import tempfile
 import unittest
 
-from sceneproof.cli import main
-from sceneproof.contract import add_positions, normalize
-from sceneproof.delivery import Delivery, measure
-from sceneproof.scoring import score_clip
+from scenecontract.cli import main
+from scenecontract.contract import add_positions, normalize
+from scenecontract.delivery import Delivery, measure
+from scenecontract.scoring import score_clip
 
 HALF = math.sqrt(.5)
 TURN = [(0, 0, 0, 1), (0, HALF, 0, HALF)]  # a quarter turn about glTF's Y, which is Z up here
@@ -59,7 +59,7 @@ class DeliveryTests(unittest.TestCase):
 
     def score(self, behaviour, tracks, **options):
         write(self.tmp / "a.glb", tracks, **options)
-        b = normalize({"schema": "sceneproof/2", "behaviours": [behaviour]})["behaviours"][0]
+        b = normalize({"schema": "scenecontract/2", "behaviours": [behaviour]})["behaviours"][0]
         m = measure(self.tmp / "a.glb", [b])[0]
         return score_clip(b, m["initial"], m["values"], m["poses"])
 
@@ -142,7 +142,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_command_line(self):
         contract = self.tmp / "c.json"
-        contract.write_text(json.dumps({"schema": "sceneproof/2", "behaviours": [SLIDE]}))
+        contract.write_text(json.dumps({"schema": "scenecontract/2", "behaviours": [SLIDE]}))
         slide = [(0, "translation", [(0, 0, 0), (1, 0, 0)])]
         write(self.tmp / "good.glb", slide, parented=True)
         write(self.tmp / "bad.glb", slide)
@@ -160,7 +160,7 @@ class DeliveryTests(unittest.TestCase):
 
 class PositionTests(unittest.TestCase):
     def test_even_positions_keep_the_listed_ones(self):
-        contract = normalize({"schema": "sceneproof/2", "behaviours": [{**SLIDE, "values": [0, .3, 1]}]})
+        contract = normalize({"schema": "scenecontract/2", "behaviours": [{**SLIDE, "values": [0, .3, 1]}]})
         self.assertEqual(add_positions(contract, 5)["behaviours"][0]["values"],
                          [0, .3, 1, .25, .5, .75])
         for bad in (1, 2.5, True):
