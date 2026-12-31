@@ -30,13 +30,13 @@ class UsdDelivery:
         self.metres = UsdGeom.GetStageMetersPerUnit(self.stage)
         self.y_up = UsdGeom.GetStageUpAxis(self.stage) == "Y"
         self.first = Usd.TimeCode.EarliestTime()
-        self.nodes, self.shapes, self.times, self.odd, self.groups, self.last = [], [], set(), {}, {}, (None, None)
+        self.nodes, self.shapes, self.times, self.odd, self.groups, self.last = [], [], set(), {}, [], (None, None)
         found = {}
         for prim in self.stage.Traverse(Usd.TraverseInstanceProxies()):
             if not prim.IsA(UsdGeom.Xformable):
                 continue
-            if prim.IsA(UsdGeom.Xform):
-                self.groups.setdefault(prim.GetName(), []).append(prim)
+            if prim.IsA(UsdGeom.Xform) and self._blender_name(prim) is None:
+                self.groups.append(prim)
             self.times.update(UsdGeom.Xformable(prim).GetTimeSamples())
             for prototype in (p for p in (prim, *self._above(prim)) if p.IsInstanceProxy()):
                 self.times.update(UsdGeom.Xformable(prototype).GetTimeSamples() if
@@ -45,8 +45,7 @@ class UsdDelivery:
             if owner is None:
                 continue
             if owner.GetPath() not in found:
-                found[owner.GetPath()] = self._add(owner, self._blender_name(owner) or owner.GetDisplayName()
-                                                   or owner.GetName(), [])
+                found[owner.GetPath()] = self._add(owner, self._blender_name(owner), [])
             if prim.IsA(UsdGeom.Gprim):
                 i = found[owner.GetPath()]
                 self.nodes[i]["mesh"] = i
@@ -79,24 +78,29 @@ class UsdDelivery:
         return next((p for p in self._above(prim) if self._blender_name(p)), prim)
 
     def find(self, name):
-        """Match a part whose original name was not kept: 'Door pull' is written as Door_pull.
+        """Match a part that Blender did not label, first by its exact name and then as 'Door_pull' for 'Door pull'.
 
-        Other programs often put the shapes of a part in a group that carries its name.
+        glTF converters put the shapes of a part in a group with the part's name. A shape carries the name
+        of its mesh, which may be the name of another part, so groups go first.
         """
         wanted = re.sub(r"\W", "_", name)
         wanted = wanted if not wanted[:1].isdigit() else "_" + wanted
-        shapes = [i for i, n in enumerate(self.nodes) if n["prim"].GetName() == wanted
-                  and self._blender_name(n["prim"]) is None and "mesh" in n]
-        inside = []
-        for group in self.groups.get(wanted, ()):
-            own = [c for c in group.GetFilteredChildren(self.usd.TraverseInstanceProxies())
-                   if c.IsA(self.geom.Gprim)]
-            if own and self._blender_name(group) is None:
-                inside.append((group, own))
-        if inside:  # a shape may share its group's name, and then it is the same part
-            paths = {c.GetPath() for _, own in inside for c in own}
-            shapes = [i for i in shapes if self.nodes[i]["prim"].GetPath() not in paths]
-        return shapes + [self._add(group, name, own) for group, own in inside]
+        for fits in (lambda p: (p.GetDisplayName() or p.GetName()) == name, lambda p: p.GetName() == wanted):
+            found = [(g, own) for g in self.groups if fits(g) and (own := self._held(g))]
+            if found:
+                return [self._add(group, name, own) for group, own in found]
+            shapes = [i for i, n in enumerate(self.nodes) if n["name"] is None and fits(n["prim"])]
+            if shapes:
+                return shapes
+        return []
+
+    def _held(self, group):
+        """The shapes right inside a group. Shared shapes sit one level lower, in an instance that does not move."""
+        inside = group.GetFilteredChildren(self.usd.TraverseInstanceProxies())
+        for child in list(inside):
+            if child.IsInstance() and not self.geom.Xformable(child).GetOrderedXformOps():
+                inside += child.GetFilteredChildren(self.usd.TraverseInstanceProxies())
+        return [p for p in inside if p.IsA(self.geom.Gprim)]
 
     @property
     def clips_in_file(self):

@@ -114,7 +114,7 @@ class UsdTests(unittest.TestCase):
         report = self.write(change=twin)
         self.assertIn("twice", report["parts"]["Pull"]["problem"])
 
-    def write_y_up(self, pull=(1, 2), wrong=False):
+    def write_y_up(self, pull=(1, 2), wrong=False, path="/World/{}/mesh".format, shared=False):
         """As glTF converters write: Y up stage, Y up parts, shapes in a group that has the part's name."""
         stage = Usd.Stage.CreateNew(str(self.path))
         stage.SetTimeCodesPerSecond(1)
@@ -122,11 +122,19 @@ class UsdTests(unittest.TestCase):
         UsdGeom.SetStageMetersPerUnit(stage, 1)
         for name, xs in (("Door", (0, 1)), ("Pull", pull)):
             group = UsdGeom.Xform.Define(stage, f"/World/{name}")
-            mesh = UsdGeom.Mesh.Define(stage, f"/World/{name}/mesh")
+            mesh = UsdGeom.Mesh.Define(stage, path(name))
             mesh.CreatePointsAttr([Gf.Vec3f(x, z, -y) for x, y, z in POINTS])
             mesh.CreateFaceVertexCountsAttr([4] * 6)
             mesh.CreateFaceVertexIndicesAttr(FACES)
             mesh.CreateSubdivisionSchemeAttr("none")
+            if shared:  # only prims that refer to something can be instances
+                holder = UsdGeom.Xform.Define(stage, f"/Shapes/of_{name}")
+                Sdf.CopySpec(stage.GetRootLayer(), mesh.GetPath(), stage.GetRootLayer(),
+                             holder.GetPath().AppendChild(mesh.GetPrim().GetName()))
+                stage.RemovePrim(f"/World/{name}/Shared")
+                place = UsdGeom.Xform.Define(stage, f"/World/{name}/Shared").GetPrim()
+                place.GetReferences().AddInternalReference(holder.GetPath())
+                place.SetInstanceable(True)
             move = group.AddTranslateOp()
             for t, x in enumerate(xs):
                 move.Set(Gf.Vec3d(x, 0, 0), t)
@@ -141,6 +149,12 @@ class UsdTests(unittest.TestCase):
         self.assertEqual(self.write_y_up(pull=(1, 1))["parts"]["Pull"]["problem"], "out of place")
         report = self.write_y_up(wrong=True)
         self.assertEqual((report["parts"]["Door"]["problem"], report["parts"]["Pull"]["problem"]), (None, "out of place"))
+
+    def test_shared_shapes_and_mesh_names_that_belong_to_other_parts(self):
+        def path(name):  # each mesh carries the name of the other part, inside a holder that may be shared
+            return f"/World/{name}/Shared/{'Pull' if name == 'Door' else 'Door'}"
+        self.assertEqual(self.write_y_up(path=path, shared=True)["verdict"], "PASS")
+        self.assertEqual(self.write_y_up(path=path, shared=True, pull=(1, 1))["parts"]["Pull"]["problem"], "out of place")
 
     def test_missing_reference_is_an_error(self):
         with self.assertRaisesRegex(ValueError, "could not be loaded"):

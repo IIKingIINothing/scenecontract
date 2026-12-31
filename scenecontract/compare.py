@@ -94,10 +94,10 @@ def _compare(file, scene, tolerance, clip, tracks):
         box = None if node is None or why else file.box(index[name])
         if box is None and not why:
             row.update(verdict=FAIL, problem="missing" if node is None else "no shape")
-        elif name in unclear:
-            row.update(verdict=INCONCLUSIVE, problem="its name is used twice in the file")
         elif why:
             row.update(verdict=INCONCLUSIVE, problem=why)
+        elif name in unclear:
+            row.update(verdict=INCONCLUSIVE, problem="its name is used twice in the file")
         elif broken(index[name]) or parts[name].get("surface_gap", 0) is None \
                 or not all(math.isfinite(c) for p in box for c in p):
             row.update(verdict=FAIL, problem="not numbers")
