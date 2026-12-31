@@ -178,6 +178,17 @@ class CompareTests(unittest.TestCase):
         door = compare(self.tmp / "a.glb", seen)["parts"]["Door"]
         self.assertEqual((door["problem"], round(door["shape_error_m"], 6)), ("different shape", .0015))
 
+    def test_late_change_of_shape(self):
+        for late, verdict in (([.0009, 1, True], "PASS"), ([.004, 1, True], "FAIL"),
+                              ([0.0, 1, False], "INCONCLUSIVE")):
+            seen = scene(*MOVED)
+            seen["parts"]["Pull"]["late_gap"] = late
+            report = self.run_compare(seen, parented=True)
+            self.assertEqual(report["verdict"], verdict)
+            if verdict == "FAIL":
+                self.assertEqual(report["findings"], ["1 of 2 parts change shape in the scene and stay rigid in "
+                                                      "the file. First seen: Pull, 4.00 mm at frame 1"])
+
     def test_unit_mistakes(self):
         for ratio, scale, found in ((1000, .001, 1000), (7, 1 / 7, 7), (39.37, 1, 1 / .0254), (.0254, 1, .0254),
                                     (3.28, 1, 1 / .3048), (100, 1, 100), (1.5, 1, 1), (18, 1, 1), (1.03, 1, 1)):
@@ -322,6 +333,68 @@ for count in (1, 2):  # every corner point stays, because the neighbours still u
     bmesh.ops.delete(cut, geom=inner, context="FACES_ONLY")
     cut.to_mesh(grid.data)
     bpy.ops.export_scene.gltf(filepath=folder + f"/hole{count}.glb")
+
+# Plates that change after the first frame while their rim keeps the bounds the same
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.frame_start, scene.frame_end = 1, 11
+def plate(name, x, change=None):
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=16, y_subdivisions=16, size=1, location=(x, 0, 0))
+    obj = bpy.context.object
+    obj.name = name
+    for v in obj.data.vertices:
+        v.co.z = -.03 if max(map(abs, v.co)) > .499 else 0
+    if change:
+        obj.shape_key_add(name="Basis")
+        key = obj.shape_key_add(name="Late")
+        for v, k in zip(obj.data.vertices, key.data):
+            weight = max(0, 1 - (v.co.x ** 2 + v.co.y ** 2) / .09)
+            k.co = [c + weight * d for c, d in zip(v.co, change)]
+        for frame, value in ((1, 0), (6, 0), (11, 1)):
+            key.value = value
+            key.keyframe_insert("value", frame=frame)
+    return obj
+plate("Dented", 0, (0, 0, -.005))
+plate("Shallow", 2, (0, 0, -.0008))
+plate("Slid", 4, (.03, .01, 0))  # corners slide inside a flat face, so nothing looks different
+plate("Squashed", 6, (0, 0, -.005)).scale.z = .1
+plate("Stretched", 8, (0, 0, -.0005)).scale.z = 10
+finer = plate("Finer", 10)
+for v in finer.data.vertices:
+    v.co.z = 0
+finer = finer.modifiers.new("Finer", "SUBSURF")  # more corners on the same surface
+finer.subdivision_type = "SIMPLE"
+for frame, levels in ((1, 1), (11, 2)):
+    finer.levels = levels
+    finer.keyframe_insert("levels", frame=frame)
+emptied = plate("Emptied", 12)  # one face goes and every corner stays
+nodes = bpy.data.node_groups.new("Lose a face", "GeometryNodeTree")
+nodes.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+nodes.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+start, end = nodes.nodes.new("NodeGroupInput"), nodes.nodes.new("NodeGroupOutput")
+lose, index = nodes.nodes.new("GeometryNodeDeleteGeometry"), nodes.nodes.new("GeometryNodeInputIndex")
+lose.domain, lose.mode = "FACE", "ONLY_FACE"
+same = nodes.nodes.new("FunctionNodeCompare")
+same.data_type, same.operation = "INT", "EQUAL"
+nodes.links.new(index.outputs[0], next(s for s in same.inputs if s.enabled and s.name == "A"))
+number = next(s for s in same.inputs if s.enabled and s.name == "B")
+for frame, value in ((1, -1), (6, 120)):
+    number.default_value = value
+    number.keyframe_insert("default_value", frame=frame)
+for curve in nodes.animation_data.action.layers[0].strips[0].channelbags[0].fcurves:
+    for key in curve.keyframe_points:
+        key.interpolation = "CONSTANT"
+nodes.links.new(same.outputs[0], lose.inputs["Selection"])
+nodes.links.new(start.outputs[0], lose.inputs["Geometry"])
+nodes.links.new(lose.outputs[0], end.inputs[0])
+emptied.modifiers.new("Lose", "NODES").node_group = nodes
+growing = plate("Growing", 14)
+for frame, size in ((1, 1), (6, 3), (11, 0)):
+    growing.scale = (size, size, size)
+    growing.keyframe_insert("scale", frame=frame)
+scene.frame_set(1)
+bpy.ops.wm.save_as_mainfile(filepath=folder + "/late.blend")
+bpy.ops.export_scene.gltf(filepath=folder + "/late.glb", export_apply=True, export_morph=False, **scene_mode)
 """
 
 
@@ -367,6 +440,10 @@ class BlenderCompareTests(unittest.TestCase):
         self.assertEqual(self.problems("grid", "grid"), ("PASS", {}))
         for name in ("hole1", "hole2"):
             self.assertEqual(self.problems(name, "grid"), ("FAIL", {"Grid": "different shape"}))
+
+    def test_changes_of_shape_after_the_first_frame(self):
+        self.assertEqual(self.problems("late", "late"), (
+            "FAIL", dict.fromkeys(("Dented", "Emptied", "Stretched"), "changes shape")))
 
     def test_compressed_surface_gives_no_pass(self):
         self.assertEqual(self.problems("packed", "grid"), (

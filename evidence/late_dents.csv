@@ -1,0 +1,42 @@
+model,export_setting,dent_mm,first_dented_frame,verdict_2.6.0,verdict_new,problem_new,measured_mm,frame_named
+runs3_016_1,C,4.999,208,PASS,FAIL,changes shape,4.999,210
+runs3_031_0,D,4.997,244,PASS,FAIL,changes shape,4.997,247
+runs3_039_0,D,3.156,155,PASS,FAIL,changes shape,3.156,157
+runs3_064_0,D,4.659,55,PASS,FAIL,changes shape,4.659,55
+runs3_101_1,D,3.146,174,PASS,FAIL,changes shape,2.314,176
+runs3_106_1,A,2.192,101,FAIL,FAIL,different shape,2.192,
+runs3_134_0,A,4.983,801,PASS,FAIL,changes shape,4.983,814
+runs3_143_0,D,5.462,102,PASS,FAIL,changes shape,5.000,103
+runs3_150_0,D,5.000,2161,PASS,FAIL,changes shape,5.000,4668
+runs3_170_0,A,0.085,193,PASS,PASS,,0.085,
+runs3_202_0,B,4.153,49,PASS,FAIL,changes shape,4.153,49
+runs3_221_0,D,4.619,101,PASS,FAIL,changes shape,4.619,102
+runs3_229_0,C,1.766,37,PASS,FAIL,changes shape,1.766,37
+runs3_282_0,C,5.000,97,PASS,FAIL,changes shape,5.000,98
+runs3_306_4,A,5.000,49,FAIL,FAIL,different shape,5.000,
+runs3_317_0,D,4.550,16,PASS,FAIL,changes shape,4.550,16
+runs3_376_4,B,5.000,5,FAIL,FAIL,different shape,5.000,
+runs3_381_0,D,5.000,73,PASS,FAIL,changes shape,5.000,74
+runs_030_1,D,4.999,672,PASS,FAIL,changes shape,4.999,683
+runs_041_0,B,4.319,21,PASS,FAIL,changes shape,2.500,21
+runs_059_0,A,5.000,17,FAIL,FAIL,different shape,5.000,
+runs_068_0,B,3.556,161,FAIL,FAIL,different shape,3.556,
+runs_095_0,B,4.997,53,PASS,FAIL,changes shape,4.997,53
+runs_097_1,C,4.634,37,PASS,FAIL,changes shape,2.488,37
+runs_118_0,A,4.991,13,PASS,FAIL,changes shape,4.991,13
+runs_137_1,C,3.341,64,PASS,FAIL,changes shape,3.341,64
+runs_140_2,B,1.325,101,PASS,PASS,,0.000,
+runs_153_0,D,4.980,7,PASS,FAIL,changes shape,4.980,7
+runs_158_0,D,4.500,102,PASS,FAIL,changes shape,2.500,103
+runs_168_0,D,5.000,41,PASS,FAIL,changes shape,5.000,41
+runs_180_1,D,4.936,49,FAIL,FAIL,different shape,4.589,
+runs_182_1,C,5.000,101,PASS,FAIL,changes shape,5.000,102
+runs_183_0,A,2.877,49,PASS,FAIL,changes shape,2.868,49
+runs_227_0,B,3.691,97,PASS,FAIL,changes shape,2.079,98
+runs_243_0,C,1.837,101,PASS,FAIL,changes shape,1.837,102
+runs_295_0,D,4.266,17,PASS,FAIL,changes shape,4.235,17
+runs_318_0,B,4.719,101,PASS,FAIL,changes shape,4.719,102
+runs_327_1,A,4.999,9,PASS,FAIL,changes shape,4.999,9
+runs_340_0,B,5.000,68,FAIL,FAIL,different shape,5.000,
+runs_349_0,B,4.966,78,PASS,FAIL,changes shape,4.966,79
+runs_395_0,B,2.485,193,PASS,FAIL,changes shape,1.792,196

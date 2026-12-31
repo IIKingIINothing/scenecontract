@@ -60,7 +60,7 @@ Each run writes `report.json` and a one page `report.html`.
 
 ## Compare an export with its scene
 
-The report lists parts that are missing, empty, out of place or a different shape, lost animation, and files exported at the wrong size. It samples up to 60 frames of the scene's own frame range and allows 1 mm.
+The report lists parts that are missing, empty, out of place, a different shape or changing shape only in the scene, lost animation, and files exported at the wrong size. It samples up to 60 frames of the scene's own frame range and allows 1 mm.
 
 * `--tolerance 0.0005` changes the allowed error, in metres.
 * `--clip NAME` picks a clip. Without it, the clip with the most motion is checked. If that fails, all clips are tried together and the report says whether that would match.
@@ -76,17 +76,16 @@ A PASS in this check means that, for one clip, every visible part with a surface
 
 * is in the file, under its own name and at its real size,
 * has its origin and the corners of its bounding box within the allowed error at every sampled frame,
-* has the same surface at the first frame, within the allowed error, with no faces missing or added.
+* has the same surface at every sampled frame, within the allowed error, with no faces missing or added.
 
 A PASS says nothing about
 
 * frames between the sampled ones, or other clips in the file,
-* a part that changes shape inside its bounds after the first frame,
 * a hole or detail smaller than about four times the allowed error, or one with another surface right behind it,
 * which way faces point, smoothing, materials, textures, lights, cameras and collisions,
 * hidden parts, or extra parts that only the file has.
 
-**Two known gaps.** A part that changes shape inside its bounds after the first frame can still get a PASS. A round part that is only just inside the allowed error can get a FAIL, because the corners of its bounding box travel further than its rim. On one outside model, wheels that were 0.7 to 0.9 mm off were failed at the 1 mm limit.
+**Two known gaps.** The search looks at five points on each triangle, so a dent only a little deeper than the allowed error can get a PASS. In a test on outside models, one of 1.33 mm passed at the 1 mm limit. A round part that is only just inside the allowed error can get a FAIL, because the corners of its bounding box travel further than its rim. On one outside model, wheels that were 0.7 to 0.9 mm off were failed at the 1 mm limit.
 
 The result is INCONCLUSIVE at best when a part is bent by a skeleton, reshaped by morph targets, made by instancing, named twice, stored compressed, changed in too many places to search (over 20,000 triangles), or so far from the scene's origin that 32 bit rounding could change the answer. The report names the part and the reason.
 

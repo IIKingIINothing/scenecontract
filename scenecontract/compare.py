@@ -184,12 +184,17 @@ def _compare(file, scene, tolerance, clip, tracks):
             row["problem"] = "out of place"
         elif shape >= tolerance:
             row.update(verdict=FAIL, problem="different shape")
+        elif part.get("late_gap", (0,))[0] >= tolerance:
+            row.update(verdict=FAIL, problem="changes shape", shape_error_m=part["late_gap"][0],
+                       frame=part["late_gap"][1])
         elif row["verdict"] == INCONCLUSIVE:
             row["problem"] = "too close to call at 32 bit precision"
         elif "surface_gap" not in part:
             row.update(verdict=INCONCLUSIVE, problem="its surface is stored in a form that is not read")
         elif not part.get("surface_whole", True):
             row.update(verdict=INCONCLUSIVE, problem="its surface differs in too many places to search whole")
+        elif "late_gap" in part and not part["late_gap"][2]:
+            row.update(verdict=INCONCLUSIVE, problem="its surface changes in too many places to search whole")
     moving = [n for n, p in parts.items() if any(
         max(math.dist(_apply(m, c), _apply(p["matrices"][0], c)) for c in _corners(next(filter(None, p["boxes"]))))
         * scale >= tolerance for m in p["matrices"][1:])]
@@ -235,6 +240,11 @@ def _findings(rows, moving, clips, size):
             when = f" at frame {rows[names[0]]['frame']}" if problem == "out of place" else ""
             out.append(f"{len(names)} of {len(rows)} parts are {text}. Worst: {names[0]}, "
                        f"{rows[names[0]][field] * 1000:.2f} mm{when}")
+    if "changes shape" in groups:
+        names = sorted(groups["changes shape"], key=lambda n: (rows[n]["frame"], -rows[n]["shape_error_m"]))
+        out.append(f"{len(names)} of {len(rows)} parts change shape in the scene and stay rigid in the file. "
+                   f"First seen: {names[0]}, {rows[names[0]]['shape_error_m'] * 1000:.2f} mm at frame "
+                   f"{rows[names[0]]['frame']}")
     for problem, names in groups.items():
         if rows[names[0]]["verdict"] == INCONCLUSIVE:
             out.append(f"{len(names)} of {len(rows)} parts were not judged, {problem}: {_names(names)}")
