@@ -61,6 +61,18 @@ def _unit_mistake(ratio, scale):
     return best if abs(ratio / best - 1) < .02 else 1.0
 
 
+def _broken(file, tracks):
+    """Nodes placed by a value that is not a finite number, on their own or through a parent."""
+    own = {i for (i, _), (times, values, _) in tracks.items()
+           if not all(map(math.isfinite, (*times, *(c for v in values for c in v))))}
+
+    def broken(i):
+        node = file.nodes[i]
+        placed = [c for k in ("translation", "rotation", "scale", "matrix") for c in node.get(k, ())]
+        return i in own or not all(map(math.isfinite, placed)) or i in file.parent and broken(file.parent[i])
+    return broken
+
+
 def _pick_clip(file, clip):
     if clip is not None:
         return clip, file.tracks(clip)
@@ -106,7 +118,7 @@ def _compare(file, scene, tolerance, clip, tracks):
     parts = {n: p for n, p in scene["parts"].items() if any(p["boxes"])}
     rows = {n: {"verdict": PASS, "problem": None, "place_error_m": None, "shape_error_m": None,
                 "frame": None} for n in parts}
-    boxes = {}
+    boxes, broken = {}, _broken(file, tracks)
     for name, row in rows.items():
         node = file.nodes[index[name]] if name in index else None
         if node is None or _box(file, index[name]) is None:
@@ -117,6 +129,9 @@ def _compare(file, scene, tolerance, clip, tracks):
             row.update(verdict=INCONCLUSIVE, problem="bent by a skeleton, which is not measured")
         elif any("targets" in p for p in file.doc["meshes"][node["mesh"]]["primitives"]):
             row.update(verdict=INCONCLUSIVE, problem="reshaped by morph targets, which are not measured")
+        elif broken(index[name]) or parts[name].get("surface_gap", 0) is None \
+                or not all(math.isfinite(c) for p in _box(file, index[name]) for c in p):
+            row.update(verdict=FAIL, problem="not numbers")
         else:
             boxes[name] = _box(file, index[name])
     keys = sorted({t for times, _, _ in tracks.values() for t in times})
@@ -129,6 +144,10 @@ def _compare(file, scene, tolerance, clip, tracks):
         ratios = [_size(boxes[n], at(index[n])) / (_size(parts[n]["boxes"][0], parts[n]["matrices"][0]) * scale)
                   for n in checked if _size(parts[n]["boxes"][0], parts[n]["matrices"][0]) > 0]
         size = _unit_mistake(statistics.median(ratios), scale) if ratios else 1.0
+
+    def rank(seen):
+        """The most serious verdict first, then the largest error. Far frames carry more noise."""
+        return (PASS, INCONCLUSIVE, FAIL).index(verdict(*seen[:2], tolerance)), seen[0]
 
     def measure(shift):
         place = {n: (0.0, 0.0, frames[0]) for n in boxes}
@@ -143,9 +162,8 @@ def _compare(file, scene, tolerance, clip, tracks):
                     a = [c * scale for c in _apply(here, p)]
                     b = [c / size for c in _apply(there, p)]
                     error, far = max(error, math.dist(a, b)), max(far, *map(abs, a))
-                if error > place[name][0]:
-                    noise = NOISE_STEPS * float32_step(far / scale) * scale
-                    place[name] = error, noise, frame
+                noise = NOISE_STEPS * float32_step(far / scale) * scale
+                place[name] = max(place[name], (error, noise, frame), key=rank)
         return place
     best = min((measure(s) for s in sorted(shifts)), key=lambda p: sum(v[0] for v in p.values()))
     for name, (error, noise, frame) in best.items():
@@ -162,6 +180,12 @@ def _compare(file, scene, tolerance, clip, tracks):
             row["problem"] = "out of place"
         elif shape >= tolerance:
             row.update(verdict=FAIL, problem="different shape")
+        elif row["verdict"] == INCONCLUSIVE:
+            row["problem"] = "too close to call at 32 bit precision"
+        elif "surface_gap" not in part:
+            row.update(verdict=INCONCLUSIVE, problem="its surface is stored in a form that is not read")
+        elif not part.get("surface_whole", True):
+            row.update(verdict=INCONCLUSIVE, problem="its surface differs in too many places to search whole")
     moving = [n for n, p in parts.items() if any(
         max(math.dist(_apply(m, c), _apply(p["matrices"][0], c)) for c in _corners(next(filter(None, p["boxes"]))))
         * scale >= tolerance for m in p["matrices"][1:])]
@@ -196,9 +220,9 @@ def _findings(rows, moving, clips, size):
     for name, row in rows.items():
         if row["problem"]:
             groups.setdefault(row["problem"], []).append(name)
-    for problem in ("missing", "no shape"):
+    for problem, text in (("missing", "not in the file"), ("no shape", "in the file without any shape"),
+                          ("not numbers", "stored with positions that are not numbers")):
         if problem in groups:
-            text = "not in the file" if problem == "missing" else "in the file without any shape"
             out.append(f"{len(groups[problem])} of {len(rows)} parts are {text}: {_names(groups[problem])}")
     for problem, field in (("out of place", "place_error_m"), ("different shape", "shape_error_m")):
         if problem in groups:
@@ -209,5 +233,5 @@ def _findings(rows, moving, clips, size):
                        f"{rows[names[0]][field] * 1000:.2f} mm{when}")
     for problem, names in groups.items():
         if rows[names[0]]["verdict"] == INCONCLUSIVE:
-            out.append(f"{len(names)} of {len(rows)} parts were not checked, {problem}: {_names(names)}")
+            out.append(f"{len(names)} of {len(rows)} parts were not judged, {problem}: {_names(names)}")
     return out

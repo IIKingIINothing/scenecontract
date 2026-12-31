@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from scenecontract.cli import CheckError, check_export, main
-from scenecontract.compare import compare
+from scenecontract.compare import _unit_mistake, compare
 from scenecontract.delivery import read_glb
 from scenecontract.report import write_comparison
 from tests.test_delivery import HALF, TURN, write
@@ -26,8 +26,18 @@ def place(x=0, y=0, z=0):
 def scene(door, pull, scale=1.0, box=BOX, **extra):
     """A door and a pull, one pose per second, like the files made by write()."""
     return {"unit_scale": scale, "fps": 1, "frames": list(range(len(door))), "instanced_copies": 0,
-            "parts": {"Door": {"matrices": door, "boxes": [box] * len(door)},
-                      "Pull": {"matrices": pull, "boxes": [box] * len(pull)}, **extra}}
+            "parts": {"Door": {"matrices": door, "boxes": [box] * len(door), "surface_gap": 0},
+                      "Pull": {"matrices": pull, "boxes": [box] * len(pull), "surface_gap": 0}, **extra}}
+
+
+def rewrite(path, change):
+    """Change the description inside a .glb file."""
+    doc, blob = read_glb(path)
+    change(doc)
+    text = json.dumps(doc).encode()
+    text += b" " * (-len(text) % 4)
+    path.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 28 + len(text) + len(blob), len(text),
+                                 0x4E4F534A) + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
 
 
 SLIDE = [(0, "translation", [(0, 0, 0), (1, 0, 0)])]
@@ -62,11 +72,114 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(report["parts"]["Door"]["verdict"], "PASS")
         self.assertIn("1 of 2 parts are out of place. Worst: Pull, 1000.00 mm at frame 1", report["findings"])
 
+    def test_positions_that_are_not_numbers_never_pass(self):
+        for bad in ((float("nan"), 0, 0), (0, float("inf"), 0)):
+            report = self.run_compare(scene(*MOVED), [(0, "translation", [(0, 0, 0), bad])], parented=True)
+            self.assertEqual(report["verdict"], "FAIL")
+            self.assertEqual(report["findings"][0],
+                             "2 of 2 parts are stored with positions that are not numbers: Door, Pull")
+            json.dumps(report, allow_nan=False)
+        report = self.run_compare(scene(*MOVED, Pull={**scene(*MOVED)["parts"]["Pull"], "surface_gap": None}),
+                                  parented=True)
+        self.assertEqual(report["parts"]["Pull"]["problem"], "not numbers")
+
+    def test_surface_that_was_not_compared_gives_no_pass(self):
+        for change in ({"surface_gap": None}, {"surface_whole": False}):
+            seen = scene(*MOVED)
+            seen["parts"]["Door"].update(change)
+            if change.get("surface_gap", 0) is None:
+                del seen["parts"]["Door"]["surface_gap"]
+            report = self.run_compare(seen, parented=True)
+            self.assertEqual((report["verdict"], report["parts"]["Door"]["verdict"]), ("INCONCLUSIVE",) * 2)
+
+    def test_a_far_frame_too_noisy_to_judge_gives_no_pass(self):
+        moves = [(0, "translation", [(.0008, 0, 0), (5000.0005, 0, 0)])]
+        report = self.run_compare(scene([place(), place(5000)], [place(1)] * 2), moves)
+        self.assertEqual(report["parts"]["Door"]["verdict"], "INCONCLUSIVE")
+
     def test_missing_part_and_part_without_shape(self):
         extra = {"matrices": [place()] * 2, "boxes": [BOX] * 2}
         report = self.run_compare(scene(*MOVED, Knob=extra, Frame=extra), parented=True)
         self.assertIn("1 of 4 parts are not in the file: Knob", report["findings"])
         self.assertIn("1 of 4 parts are in the file without any shape: Frame", report["findings"])
+
+    def test_one_missing_or_empty_part_is_enough_to_fail(self):
+        for name, problem in (("Knob", "missing"), ("Frame", "no shape")):
+            extra = {name: {"matrices": [place()] * 2, "boxes": [BOX] * 2}}
+            report = self.run_compare(scene(*MOVED, **extra), parented=True)
+            self.assertEqual((report["verdict"], report["parts"][name]["problem"]), ("FAIL", problem))
+
+    def test_parts_that_cannot_be_measured_give_no_pass(self):
+        def twice(doc):
+            doc["nodes"][2].update(name="Pull", mesh=0)
+
+        def skeleton(doc):
+            doc["nodes"][1]["skin"] = 0
+
+        def morph(doc):
+            primitive = doc["meshes"][0]["primitives"][0]
+            doc["meshes"].append({"primitives": [{**primitive, "targets": [{}]}]})
+            doc["nodes"][1]["mesh"] = 1
+        for change, words in ((twice, "used twice"), (skeleton, "by a skeleton"), (morph, "morph targets")):
+            write(self.tmp / "a.glb", SLIDE, parented=True)
+            rewrite(self.tmp / "a.glb", change)
+            report = compare(self.tmp / "a.glb", scene(*MOVED))
+            self.assertEqual((report["verdict"], report["parts"]["Door"]["verdict"],
+                              report["parts"]["Pull"]["verdict"]), ("INCONCLUSIVE", "PASS", "INCONCLUSIVE"))
+            self.assertIn(words, report["parts"]["Pull"]["problem"])
+
+    def test_part_wins_over_a_bone_of_the_same_name(self):
+        write(self.tmp / "a.glb", SLIDE, parented=True)
+        rewrite(self.tmp / "a.glb", lambda doc: doc["nodes"][2].update(name="Pull"))
+        self.assertEqual(compare(self.tmp / "a.glb", scene(*MOVED))["verdict"], "PASS")
+
+    def test_origin_is_measured_where_it_is(self):
+        """A turn too small to matter at the part itself, though it would 1 m away."""
+        turn = [[1, -.0005, 0, 0], [.0005, 1, 0, 0], [0, 0, 1, 0]]
+        write(self.tmp / "a.glb", SLIDE)
+        report = compare(self.tmp / "a.glb", scene([turn, place(1)], [place(1)] * 2), tolerance=.0003)
+        self.assertEqual(report["parts"]["Door"]["verdict"], "PASS")
+
+    def test_scene_in_other_units(self):
+        """A scene in millimetres, exported at its real size, with errors below and above 1 mm."""
+        def mm(x):
+            return place(1000 * x)
+        big = [[1000 * c for c in p] for p in BOX]
+        write(self.tmp / "a.glb", SLIDE, parented=True)
+
+        def run(tolerance=.001, box=big, gap=0, slide=1):
+            seen = scene([mm(0), mm(slide)], [mm(1), mm(1 + slide)], scale=.001, box=box)
+            seen["parts"]["Pull"]["surface_gap"] = gap
+            return compare(self.tmp / "a.glb", seen, tolerance)["parts"]["Pull"]
+
+        def metres(doc):
+            doc["nodes"][0]["scale"] = [.001] * 3
+            doc["nodes"][1]["translation"] = [1000, 0, 0]
+            for a in doc["accessors"]:
+                if "max" in a:
+                    a["max"] = [1000 * c for c in a["max"]]
+        rewrite(self.tmp / "a.glb", metres)
+        self.assertEqual((run()["verdict"], run(gap=.5)["verdict"]), ("PASS", "PASS"))
+        self.assertEqual(run(gap=2)["problem"], "different shape")
+        self.assertAlmostEqual(run(gap=2)["shape_error_m"], .002)
+        self.assertAlmostEqual(run(box=[big[0], [200, 0, 102]])["shape_error_m"], .002)
+        self.assertEqual(run(tolerance=1e-7)["verdict"], "INCONCLUSIVE")
+        still = scene([mm(0), mm(.0005)], [mm(1), mm(1.0005)], scale=.001, box=big)
+        self.assertEqual(compare(self.tmp / "a.glb", still)["moving_parts"], 0)
+
+    def test_surface_gap_grows_with_the_part(self):
+        """The gap is measured in the part's own units, and this part is shown at three times its size."""
+        large = [[3, 0, 0, 0], [0, 3, 0, 0], [0, 0, 3, 0]]
+        seen = scene([large] * 2, [place(1)] * 2)
+        seen["parts"]["Door"]["surface_gap"] = .0005
+        write(self.tmp / "a.glb", [(0, "scale", [(3, 3, 3)] * 2)])
+        door = compare(self.tmp / "a.glb", seen)["parts"]["Door"]
+        self.assertEqual((door["problem"], round(door["shape_error_m"], 6)), ("different shape", .0015))
+
+    def test_unit_mistakes(self):
+        for ratio, scale, found in ((1000, .001, 1000), (7, 1 / 7, 7), (39.37, 1, 1 / .0254), (.0254, 1, .0254),
+                                    (3.28, 1, 1 / .3048), (100, 1, 100), (1.5, 1, 1), (18, 1, 1), (1.03, 1, 1)):
+            self.assertAlmostEqual(_unit_mistake(ratio, scale), found, msg=str(ratio))
 
     def test_scene_part_without_faces_is_not_expected(self):
         extra = {"matrices": [place()] * 2, "boxes": [None] * 2}
@@ -128,7 +241,7 @@ class CompareTests(unittest.TestCase):
 
 
 SCRIPT = r"""
-import bpy, sys
+import bmesh, bpy, sys
 from math import radians
 folder = sys.argv[-1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -183,6 +296,30 @@ box("Still", (3, 0, 0))
 bpy.ops.wm.save_as_mainfile(filepath=folder + "/physics.blend")
 bpy.ops.export_scene.gltf(filepath=folder + "/physics.glb", **scene_mode)
 bpy.ops.export_scene.gltf(filepath=folder + "/no_physics.glb", export_animations=False)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+grid = box("Grid", (0, 0, 0))
+bpy.ops.object.mode_set(mode="EDIT")
+bpy.ops.mesh.subdivide(number_cuts=3)
+bpy.ops.object.mode_set(mode="OBJECT")
+grid.data.vertices[8].co *= 1.1  # bends the squares around it
+bpy.ops.wm.save_as_mainfile(filepath=folder + "/grid.blend")
+bpy.ops.export_scene.gltf(filepath=folder + "/grid.glb")
+bpy.ops.export_scene.gltf(filepath=folder + "/packed.glb", export_draco_mesh_compression_enable=True)
+whole = grid.data.copy()
+tidy = bmesh.new()
+tidy.from_mesh(whole)
+bmesh.ops.triangulate(tidy, faces=tidy.faces, quad_method="SHORT_EDGE")
+tidy.to_mesh(grid.data)
+bpy.ops.export_scene.gltf(filepath=folder + "/triangles.glb")
+for count in (1, 2):  # every corner point stays, because the neighbours still use it
+    cut = bmesh.new()
+    cut.from_mesh(whole)
+    inner = [f for f in cut.faces if max(abs(c) for c in f.calc_center_median()) > .09
+             and sorted(abs(c) for c in f.calc_center_median())[1] < .06][:count]
+    bmesh.ops.delete(cut, geom=inner, context="FACES_ONLY")
+    cut.to_mesh(grid.data)
+    bpy.ops.export_scene.gltf(filepath=folder + f"/hole{count}.glb")
 """
 
 
@@ -223,6 +360,15 @@ class BlenderCompareTests(unittest.TestCase):
     def test_physics_is_played_in_turn(self):
         self.assertEqual(self.problems("physics", "physics"), ("PASS", {}))
         self.assertEqual(self.problems("no_physics", "physics"), ("FAIL", {"Falling": "out of place"}))
+
+    def test_missing_faces_are_seen_when_every_corner_is_there(self):
+        self.assertEqual(self.problems("grid", "grid"), ("PASS", {}))
+        for name in ("hole1", "hole2"):
+            self.assertEqual(self.problems(name, "grid"), ("FAIL", {"Grid": "different shape"}))
+
+    def test_compressed_surface_gives_no_pass(self):
+        self.assertEqual(self.problems("packed", "grid"), (
+            "INCONCLUSIVE", {"Grid": "its surface is stored in a form that is not read"}))
 
     def test_command_line(self):
         with contextlib.redirect_stdout(io.StringIO()) as shown, contextlib.redirect_stderr(io.StringIO()):

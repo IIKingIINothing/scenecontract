@@ -53,10 +53,10 @@ Each run writes `report.json` and a one page `report.html`.
 
 | Exit code | Meaning |
 |---:|---|
-| 0 | Every tested position met the contract |
-| 1 | The contract is broken |
+| 0 | PASS: every tested position met the contract, or every part matched ([what that covers](#what-a-pass-covers)) |
+| 1 | FAIL: the contract is broken, or a part does not match |
 | 2 | The check could not run, so there is no result |
-| 3 | Inconclusive: rounding is too large for this tolerance, or the scene's scripts were blocked |
+| 3 | INCONCLUSIVE: something could not be judged. The report says what |
 
 ## Compare an export with its scene
 
@@ -68,7 +68,25 @@ The report lists parts that are missing, empty, out of place or a different shap
 
 **To export a scene that plays as one clip**, set Animation mode to Scene and switch off "Split Animation by Object", which Blender 5.2.6 leaves on. With it on, every object gets its own clip, and a player that runs one clip moves one object. For parts shaped by modifiers, also switch on Apply Modifiers, which drops shape keys on the parts it applies to.
 
-A scene exported as several separate actions will fail against the scene's timeline, even if that was intended. Parts bent by a skeleton, reshaped by morph targets or made by instancing are listed as not checked, and the verdict is then INCONCLUSIVE at best. The surface of each rigid part is also compared at the first frame, at up to 200 points from each side, so a change smaller than the spacing of those points can be missed.
+A scene exported as several separate actions will fail against the scene's timeline, even if that was intended.
+
+### What a PASS covers
+
+A PASS in this check means that, for one clip, every visible part with a surface
+
+* is in the file, under its own name and at its real size,
+* has its origin and the corners of its bounding box within the allowed error at every sampled frame,
+* has the same surface at the first frame, within the allowed error, with no faces missing or added.
+
+A PASS says nothing about
+
+* frames between the sampled ones, or other clips in the file,
+* a part that changes shape inside its bounds after the first frame,
+* a hole or detail smaller than about four times the allowed error, or one with another surface right behind it,
+* which way faces point, smoothing, materials, textures, lights, cameras and collisions,
+* hidden parts, or extra parts that only the file has.
+
+The result is INCONCLUSIVE at best when a part is bent by a skeleton, reshaped by morph targets, made by instancing, named twice, stored compressed, changed in too many places to search (over 20,000 triangles), or so far from the scene's origin that 32 bit rounding could change the answer. The report names the part and the reason.
 
 ## Write a contract
 
@@ -104,10 +122,11 @@ Blender stores positions as 32 bit floats. When that rounding could change the a
 
 * Anything between the tested positions of a `.blend`. The report states the largest gap.
 * In a contract, a change inside a part's bounding box. In both checks, shape changes from morph targets.
+* Everything listed under [what a PASS covers](#what-a-pass-covers).
 * Parts you did not list.
 * Materials, collisions and image quality.
 * Several `.glb` clips played together. Each is judged alone.
-* `.gltf`, FBX and USD files, compressed or cubic spline animation, and skinned parts. These stop with an error.
+* `.gltf`, FBX and USD files, compressed or cubic spline animation, and skinned parts. A contract stops with an error on these.
 
 ## What is untested
 

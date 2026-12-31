@@ -4,6 +4,7 @@ Given an exported .glb it also compares surfaces, so a change inside a part's bo
 
 Usage: blender --background ... SCENE --python snapshot.py -- JOB.json MEASURED.json
 """
+import itertools
 import json
 from pathlib import Path
 import sys
@@ -16,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scenecontract.delivery import read_glb  # noqa: E402
 
 HISTORY = {"CLOTH", "DYNAMIC_PAINT", "FLUID", "NODES", "PARTICLE_SYSTEM", "SOFT_BODY"}
-SAMPLES = 200  # points taken from each side when two surfaces are compared
+DENSE = 20000  # most triangles searched one by one on each side when two surfaces differ
 
 def shape(evaluated, graph):
     """Bounds of the faces a viewer would see, in the part's own space. None if it has no faces."""
@@ -83,22 +84,48 @@ def file_surfaces(path):
                 if node["mesh"] not in known:
                     known[node["mesh"]] = surface(doc["meshes"][node["mesh"]])
                 result[node["name"]] = known[node["mesh"]]
-            except (KeyError, ValueError):  # compare() still judges it by its bounds
+            except (KeyError, ValueError):  # compare() then gives the part no PASS
                 continue
     return result
 
 
-def gap(a, b):
-    """Largest distance from sampled corners of either surface to the other one."""
-    worst = 0.0
-    for (points, faces), (others, triangles) in ((a, b), (b, a)):
+def gap(a, b, enough):
+    """Largest distance found from either surface to the other, and whether every triangle was looked at.
+
+    Triangles that both sides store exactly alike need no search, which is nearly all of a good export.
+    Every other one is searched from its corners, its centre and the middle of its longest edge, so a
+    missing face is found even when its corner points are still there. The search stops once a gap of
+    `enough` is found, because the part has then failed. None if a position is no number.
+    """
+    if not all(numpy.isfinite(points).all() for points, _ in (a, b)):
+        return None, True
+    corners = numpy.concatenate([points[faces].reshape(-1, 3) for points, faces in (a, b)]) + 0.0
+    ids = numpy.unique(numpy.ascontiguousarray(corners).view("V12").ravel(), return_inverse=True)[1]
+    keys = numpy.sort(ids.reshape(-1, 3).astype(numpy.int64), 1)
+    keys = numpy.unique(numpy.ascontiguousarray(keys).view("V24").ravel(), return_inverse=True)[1]
+    sides, worst, whole = (keys[:len(a[1])], keys[len(a[1]):]), 0.0, True
+    for (points, faces), (others, triangles), mine, theirs in ((a, b, *sides), (b, a, *sides[::-1])):
+        alone = faces[~numpy.isin(mine, theirs)]
+        if len(alone) > DENSE:
+            alone, whole = alone[numpy.linspace(0, len(alone) - 1, DENSE).astype(int)], False
+        if not len(alone):
+            continue
+        at = points[alone].astype(float)
+        edges = numpy.linalg.norm(at[:, [1, 2, 0]] - at[:, [2, 0, 1]], axis=2)  # each faces its corner
+        around = numpy.maximum(edges.sum(1), 1e-300)[:, None]
+        centre = (at * edges[:, :, None]).sum(1) / around
+        middle = (at.sum(1) - at[numpy.arange(len(at)), edges.argmax(1)]) / 2
         tree = BVHTree.FromPolygons(others.tolist(), triangles.tolist())
-        used = numpy.unique(faces)
-        for i in used[numpy.linspace(0, len(used) - 1, min(SAMPLES, len(used))).astype(int)]:
-            found = tree.find_nearest(points[i].tolist())
-            if found[3] is not None:
-                worst = max(worst, found[3])
-    return worst
+        search = numpy.stack([*at.transpose(1, 0, 2), centre, middle], 1)
+        first = numpy.linspace(0, len(search) - 1, min(100, len(search))).astype(int)  # finds most faults
+        for point in itertools.chain(search[first].reshape(-1, 3).tolist(), search.reshape(-1, 3).tolist()):
+            distance = tree.find_nearest(point)[3]
+            distance = enough if distance is None else distance  # nothing there to find
+            if distance > worst:
+                worst = distance
+                if worst >= enough:
+                    return worst, True
+    return worst, whole
 
 
 def main():
@@ -139,8 +166,10 @@ def main():
                 bounds[obj.name] = outline
             else:
                 part["boxes"].append(part["boxes"][-1])
-            if frame == frames[0] and obj.name in surfaces and part["boxes"][0]:
-                part["surface_gap"] = gap(scene_surface(evaluated, graph), surfaces[obj.name])
+            if obj.name in surfaces and "surface_gap" not in part and part["boxes"][-1]:
+                unit = max(evaluated.matrix_world.to_scale().to_tuple(), key=abs) * scene.unit_settings.scale_length
+                part["surface_gap"], part["surface_whole"] = gap(
+                    scene_surface(evaluated, graph), surfaces[obj.name], 10 * job["tolerance"] / (abs(unit) or 1))
             part["matrices"].append([list(row) for row in evaluated.matrix_world][:3])
     result = {"token": job["token"], "blender": bpy.app.version_string,
               "unit_scale": scene.unit_settings.scale_length,
