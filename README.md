@@ -21,6 +21,8 @@ There are two ways to use it.
 python -m scenecontract scene.blend export.glb --output out
 ```
 
+The export can also be an OpenUSD file (`.usd`, `.usda`, `.usdc` or `.usdz`). For these, first run `pip install usd-core`. Turn on Animation in Blender's USD export, because it is off by default.
+
 **Check an agreed behaviour.** You write down once which parts must follow and which must stay still. SceneContract then moves the controls and measures every listed part, on each new revision and each export.
 
 | Input | What it does | Needs Blender |
@@ -32,7 +34,7 @@ python -m scenecontract scene.blend export.glb --output out
 
 ## Try it
 
-You need Python 3.12 or newer, and Blender for `.blend` scenes. There is nothing else to install. If Blender is not on your path, pass its location with `--blender`.
+You need Python 3.12 or newer, and Blender for `.blend` scenes. There is nothing else to install, except `usd-core` for OpenUSD files. If Blender is not on your path, pass its location with `--blender`.
 
 ```sh
 blender --background --factory-startup --python examples/sideboard.py -- demo
@@ -129,12 +131,13 @@ Blender stores positions as 32 bit floats. When that rounding could change the a
 * Parts you did not list.
 * Materials, collisions and image quality.
 * Several `.glb` clips played together. Each is judged alone.
-* `.gltf`, FBX and USD files, compressed or cubic spline animation, and skinned parts. A contract stops with an error on these.
+* `.gltf` and FBX files, compressed or cubic spline animation, and skinned parts. A contract stops with an error on these, and on USD files.
+* In USD files: curves, instancers, skeletons, blend shapes, and surfaces that viewers smooth (subdivision) or that change shape over time. The report lists these parts as not judged, so a file that contains one is INCONCLUSIVE at best.
 
 ## What is untested
 
 * Blender on macOS, and any Blender version except 5.2.6 on Windows and Linux.
-* Exported files made by tools other than Blender.
+* `.glb` files made by tools other than Blender. For USD, one other tool was tried: Adobe's glTF converter.
 * How often it is wrong on new files. It was run on 176 exports of 44 outside models, passed no faulty export and failed no correct one, after faults that some of these files revealed were fixed ([sections 11 and 12](docs/evaluation.md)).
 * Contracts on many outside scenes. Twelve were tried, and most animated controls could not be described ([section 11](docs/evaluation.md)).
 * Contracts written by anyone but the author.
