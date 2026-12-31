@@ -86,6 +86,8 @@ A PASS says nothing about
 * which way faces point, smoothing, materials, textures, lights, cameras and collisions,
 * hidden parts, or extra parts that only the file has.
 
+**Two known gaps.** A part that changes shape inside its bounds after the first frame can still get a PASS. A round part that is only just inside the allowed error can get a FAIL, because the corners of its bounding box travel further than its rim. On one outside model, wheels that were 0.7 to 0.9 mm off were failed at the 1 mm limit.
+
 The result is INCONCLUSIVE at best when a part is bent by a skeleton, reshaped by morph targets, made by instancing, named twice, stored compressed, changed in too many places to search (over 20,000 triangles), or so far from the scene's origin that 32 bit rounding could change the answer. The report names the part and the reason.
 
 ## Write a contract
