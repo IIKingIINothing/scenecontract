@@ -179,13 +179,43 @@ By part, version 2.5.0 was less good. It passed 95 faulty parts in 5 files and f
 * **Changes inside a part's bounds**, such as bevels left out by the default export.
 * **Physics.** The checker skipped frames. Blender's physics is only right when each frame is played in turn, so falling parts seemed to stand still.
 
-Version 2.6 fixes these. It gives the right answer for every part it can judge in the same 96 exports. **Those are the files that revealed the faults, so this is no estimate for new files.**
+Version 2.6 fixes these. It gives the right answer for every part it can judge in the same 96 exports. **Those are the files that revealed the faults, so this is no estimate for new files.** Section 12 has the test on new ones.
 
 A short script that compares part origins at three frames flagged 54 of the 71 faulty exports (three of those because Blender could not import the file) and 3 of the 25 correct ones. In the one clip exports it flagged 2 of 8. The glTF validator flagged 3 of 71.
 
 **Contracts.** Twelve were written by Claude from object names and parenting. On the `.blend` files 4 passed at the first try and 9 after corrections. Every correction was an error in the contract. Three could not be described, because the control is a bone, sits on a path or is driven by a constraint. On the exported files only 3 of the 12 controls slide or turn on one axis, which is all a contract can describe.
 
 **No person was timed.** Whether this is faster than looking is still unknown.
+
+## 12. Twenty more models, and what the first three fixes missed
+
+**The three fixes in section 11 were made after seeing those 24 models.** So the plan for a second set was frozen, and the code was fixed at commit d6d0a24, before any new file was searched for. The rules were the same with 24 new search words, and owners from the first set were left out. The search ran out of owners at 20 files, short of the 24 planned. Version 2.5.0 and that commit checked the same 80 exports.
+
+| Export | Exports with a fault | Caught | No verdict | Passed | False alarms | Correct, no verdict |
+|---|---:|---:|---:|---:|---:|---:|
+| Scene mode, modifiers applied, one clip | 6 of 20 | 3 | 3 | 0 | 0 of 14 | 2 |
+| Default | 20 of 20 | 19 | 1 | 0 | 0 of 0 | 0 |
+| Scene mode, modifiers applied | 19 of 20 | 18 | 1 | 0 | 0 of 1 | 0 |
+| Default, modifiers applied, Bake All Objects | 19 of 20 | 18 | 1 | 0 | 0 of 1 | 0 |
+
+A simple script that compares part origins at three frames flagged 2 of the 6 faulty exports in the first row, 17 in each of the others, and no correct one. By export, both versions gave the same verdicts. By part they differed: version 2.5.0 passed 201 faulty parts in the default exports of three files, and the new commit passed none. Both failed the same 23 correct parts:
+
+* **Stepped keys, 11 parts in one file.** Files store times as 32 bit floats, so a frame could seem to fall just before its own key and the part was read one frame late. This is fixed.
+* **Turning wheels, 12 parts in one file.** The check follows the corners of a part's bounding box, and the corners of a round wheel travel further than its rim. Errors of 0.7 to 0.9 mm on the surface were measured as 1.0 to 1.3 mm at the corners. This is a known limit: close to the allowed error, the check is stricter than the surface itself.
+
+Both files also had real faults, so no correct export was failed.
+
+**Three wrong passes were then found by other tests**, with made up files. All three were also in version 2.5.0, and neither set of models had shown them:
+
+* A position stored as "not a number" passed. It now fails.
+* A part was judged on its worst frame only. If another frame was too far from the origin to judge, the part still passed. It now gets no verdict.
+* A mesh with missing faces passed when its corner points were still there. Every triangle that differs between the two sides is now searched, up to 20,000 for each part. Beyond that, or when the surface is stored compressed, the part gets no verdict.
+
+**The final code was run again on all 176 exports from both sets.** No verdict on an export changed and no correct part was newly failed. The 11 stepped parts are now right. One correct part went from PASS to no verdict, because its surface differs in more than 20,000 triangles.
+
+**One face was then removed from a part that had passed**, in one export of each model where that was possible and the check takes under 30 seconds. The face was picked at random among those more than 8 mm across, by inscribed circle. Of 39 files, the final code failed 37, passed 2 and gave no verdict on 0. In the two that passed, another surface of the same part lies within 0.5 mm of the removed face, which is inside the allowed 1 mm. The code before this fix failed 3 and passed 36.
+
+These last fixes came after seeing both sets, so the clean result on them is again no estimate for new files.
 
 ## Mistakes found on the way
 
