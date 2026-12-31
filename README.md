@@ -21,7 +21,7 @@ There are two ways to use it.
 python -m scenecontract scene.blend export.glb --output out
 ```
 
-The export can also be an OpenUSD file (`.usd`, `.usda`, `.usdc` or `.usdz`). For these, first run `pip install usd-core`. Turn on Animation in Blender's USD export, because it is off by default.
+The export can also be an OpenUSD file (`.usd`, `.usda`, `.usdc` or `.usdz`). For these, first run `pip install usd-core`. Turn on Animation in Blender's USD export, because it is off by default. Blender also writes the render version of each surface by default. If a surface is smoothed by a different amount for rendering than on screen, choose the viewport settings in the export, or the part fails with a different shape.
 
 **Check an agreed behaviour.** You write down once which parts must follow and which must stay still. SceneContract then moves the controls and measures every listed part, on each new revision and each export.
 
