@@ -15,6 +15,7 @@ from .compare import compare
 from .contract import add_positions, normalize
 from .report import write_comparison, write_html
 from .scoring import INCONCLUSIVE, compare_rest, combine, score_behaviour, score_clip
+from .usd import ENDINGS
 
 EXIT = {"PASS": 0, "FAIL": 1, INCONCLUSIVE: 3}  # 2 means the check could not run
 
@@ -114,11 +115,11 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
 
 def check_export(blender, scene, export, folder, tolerance=.001, clip=None, frames=60,
                  trust_scripts=False, timeout=300, ignore=()):
-    """Compare a delivered .glb with the .blend it came from. Returns the report dictionary."""
+    """Compare a delivered .glb or USD file with the .blend it came from. Returns the report dictionary."""
     scene, export, folder = Path(scene).resolve(), Path(export).resolve(), Path(folder)
-    for path, kind in ((scene, ".blend"), (export, ".glb")):
-        if not path.is_file() or path.suffix.lower() != kind:
-            raise CheckError(f"Expected a {kind} file, got {path.name}")
+    for path, kinds in ((scene, (".blend",)), (export, (".glb", *ENDINGS))):
+        if not path.is_file() or path.suffix.lower() not in kinds:
+            raise CheckError(f"Expected a {' or '.join(kinds[:2])} file, got {path.name}")
     if folder.exists():
         raise CheckError("The output folder already exists. Use a new one for every run")
     if frames < 1 or not 0 < tolerance < float("inf"):
@@ -161,7 +162,7 @@ def main(argv=None):
         "or in the clips of an exported .glb file."),
         epilog="Exit codes: 0 pass, 1 contract broken, 2 could not run, 3 inconclusive.")
     parser.add_argument("scene", type=Path)
-    parser.add_argument("contract", type=Path, help="A contract, or the .glb exported from the scene")
+    parser.add_argument("contract", type=Path, help="A contract, or the .glb or USD file exported from the scene")
     parser.add_argument("--output", type=Path, required=True, help="A new folder for the report")
     parser.add_argument("--blender", default="blender", help="Path to the Blender executable")
     parser.add_argument("--baseline", type=Path, help="report.json of the approved revision")
@@ -180,7 +181,7 @@ def main(argv=None):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")
     try:
-        if args.contract.suffix.lower() == ".glb":
+        if args.contract.suffix.lower() in (".glb", *ENDINGS):
             if args.baseline or args.positions:
                 raise CheckError("--baseline and --positions need a contract")
             clip = int(args.clip) if (args.clip or "").isdigit() else args.clip

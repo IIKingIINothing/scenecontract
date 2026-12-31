@@ -76,6 +76,73 @@ class Delivery:
         for clip in self.doc.get("animations", []):
             self.clips.setdefault(clip.get("name"), []).append(clip)
 
+    readings = (False,)  # worlds() and box() already turn every part to Z up
+
+    @property
+    def clips_in_file(self):
+        return len(self.doc.get("animations", []))
+
+    def find(self, _):
+        return []
+
+    def pick(self, clip):
+        """The clip to compare and its tracks. Default: the one that moves most."""
+        if clip is None and self.clips_in_file:
+            clip = max(range(1, self.clips_in_file + 1),
+                       key=lambda n: len(self.doc["animations"][n - 1]["channels"]))
+        return clip, {} if clip is None else self.tracks(clip)
+
+    def unmeasured(self, i):
+        if "skin" in self.nodes[i]:
+            return "bent by a skeleton, which is not measured"
+        if any("targets" in p for p in self.doc["meshes"][self.nodes[i]["mesh"]]["primitives"]):
+            return "reshaped by morph targets, which are not measured"
+        return None
+
+    def broken(self, tracks):
+        """Nodes placed by a value that is not a finite number, on their own or through a parent."""
+        own = {i for (i, _), (times, values, _) in tracks.items()
+               if not all(map(math.isfinite, (*times, *(c for v in values for c in v))))}
+
+        def bad(i):
+            placed = [c for k in ("translation", "rotation", "scale", "matrix") for c in self.nodes[i].get(k, ())]
+            return i in own or not all(map(math.isfinite, placed)) or i in self.parent and bad(self.parent[i])
+        return bad
+
+    def above(self, i):
+        found = []
+        while i in self.parent:
+            i = self.parent[i]
+            found.append(i)
+        return found
+
+    def worlds(self, tracks, time):
+        """World matrices of the parts, turned from glTF's axes to Blender's on both sides."""
+        known = {}
+
+        def world(i):
+            if i not in known:
+                local = self._local(i, tracks, time)
+                known[i] = _join(world(self.parent[i]), local) if i in self.parent else local
+            return known[i]
+
+        def blender(i):
+            x, y, z = world(i)
+            return [[r[0], -r[2], r[1], r[3]] for r in (x, [-c for c in z], y)]
+        return blender
+
+    def box(self, i):
+        """The part's bounds in its own Blender axes, or None if it has no faces."""
+        mesh = self.nodes[i].get("mesh")
+        faces = [p for p in self.doc["meshes"][mesh]["primitives"] if p.get("mode", 4) >= 4] \
+            if mesh is not None else []
+        if not faces:
+            return None
+        boxes = [self.doc["accessors"][p["attributes"]["POSITION"]] for p in faces]
+        low = [min(b["min"][k] for b in boxes) for k in range(3)]
+        high = [max(b["max"][k] for b in boxes) for k in range(3)]
+        return [[low[0], -high[2], low[1]], [high[0], -low[2], high[1]]]
+
     def node(self, name):
         found = [i for i, n in enumerate(self.nodes) if n.get("name") == name]
         if len(found) != 1:

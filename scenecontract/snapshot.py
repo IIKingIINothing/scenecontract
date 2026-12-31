@@ -1,6 +1,6 @@
 """Runs inside Blender. Records where every visible part is while the scene plays. Saves nothing to it.
 
-Given an exported .glb it also compares surfaces, so a change inside a part's bounds is seen.
+Given an exported .glb or USD file it also compares surfaces, so a change inside a part's bounds is seen.
 
 Usage: blender --background ... SCENE --python snapshot.py -- JOB.json MEASURED.json
 """
@@ -14,7 +14,9 @@ import numpy
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scenecontract.compare import find_parts  # noqa: E402
 from scenecontract.delivery import read_glb  # noqa: E402
+from scenecontract.usd import ENDINGS, UsdDelivery  # noqa: E402
 
 HISTORY = {"CLOTH", "DYNAMIC_PAINT", "FLUID", "NODES", "PARTICLE_SYSTEM", "SOFT_BODY"}
 DENSE = 20000  # most triangles searched one by one on each side when two surfaces differ
@@ -89,6 +91,31 @@ def file_surfaces(path):
     return result
 
 
+def usd_surfaces(path, names):
+    """The same for a USD file, read with the library Blender brings along."""
+    file, result = UsdDelivery(path), {}
+    index, _ = find_parts(file, names)
+    for name in names:
+        try:
+            if name not in index or file.unmeasured(index[name]):
+                continue
+            points, faces = file.surface(index[name])
+            points = numpy.array(points, numpy.float32).reshape(-1, 3)
+            if not numpy.isfinite(points).all():
+                result[name] = points, numpy.empty((0, 3), numpy.int64)
+                continue
+            mesh = bpy.data.meshes.new("")  # Blender cuts the faces into triangles as it does for the scene
+            mesh.from_pydata(points.tolist(), [], faces)
+            mesh.calc_loop_triangles()
+            cut = numpy.empty(3 * len(mesh.loop_triangles), numpy.int32)
+            mesh.loop_triangles.foreach_get("vertices", cut)
+            bpy.data.meshes.remove(mesh)
+            result[name] = points, cut.reshape(-1, 3).astype(numpy.int64)
+        except ValueError:  # compare() then gives the part no PASS
+            continue
+    return result
+
+
 def gap(a, b, enough):
     """Largest distance found from either surface to the other, and whether every triangle was looked at.
 
@@ -141,7 +168,9 @@ def main():
     objects = [o for o in scene.objects if o.visible_get() and not o.hide_render
                and o.type in {"MESH", "CURVE", "SURFACE", "FONT", "META"}]
     parts, bounds, copies = {}, {}, 0
-    surfaces = file_surfaces(job["export"]) if job.get("export") else {}
+    export = job.get("export") or ""
+    usd = export.lower().endswith(ENDINGS)
+    surfaces = usd_surfaces(export, [o.name for o in objects]) if usd else file_surfaces(export) if export else {}
     # Physics is only right when every frame is played in turn, which is also how the exporter plays it
     in_turn = scene.rigidbody_world or any(m.type in HISTORY for o in scene.objects for m in o.modifiers)
     for frame in range(first, last + 1) if in_turn else frames:
@@ -168,8 +197,12 @@ def main():
                 part["boxes"].append(part["boxes"][-1])
             if obj.name in surfaces and "surface_gap" not in part and part["boxes"][-1]:
                 unit = max(evaluated.matrix_world.to_scale().to_tuple(), key=abs) * scene.unit_settings.scale_length
-                part["surface_gap"], part["surface_whole"] = gap(
-                    scene_surface(evaluated, graph), surfaces[obj.name], 10 * job["tolerance"] / (abs(unit) or 1))
+                own, (points, faces), enough = scene_surface(evaluated, graph), surfaces[obj.name], \
+                    10 * job["tolerance"] / (abs(unit) or 1)
+                part["surface_gap"], part["surface_whole"] = gap(own, (points, faces), enough)
+                if usd:  # the same part, if its own axes turn out to be Y up
+                    x, y, z = points.T
+                    part["turned_gap"], part["turned_whole"] = gap(own, (numpy.stack([x, -z, y], 1), faces), enough)
             part["matrices"].append([list(row) for row in evaluated.matrix_world][:3])
     result = {"token": job["token"], "blender": bpy.app.version_string,
               "unit_scale": scene.unit_settings.scale_length,
