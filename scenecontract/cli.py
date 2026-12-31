@@ -124,7 +124,7 @@ def check_export(blender, scene, export, folder, tolerance=.001, clip=None, fram
         raise CheckError("Frames and tolerance must be positive")
     folder.mkdir(parents=True)
     before = digest(scene)
-    seen = run_blender(blender, scene, {"frames": frames}, folder.resolve(), trust_scripts, timeout,
+    seen = run_blender(blender, scene, {"frames": frames, "export": str(export)}, folder.resolve(), trust_scripts, timeout,
                        "snapshot.py")
     if digest(scene) != before:
         raise CheckError("The scene file changed during the check")

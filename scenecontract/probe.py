@@ -18,6 +18,13 @@ ARM = 0.1  # metres. Objects without geometry are measured at the origin and thr
 
 def points(obj, scale):
     box = [Vector(c) for c in obj.bound_box]
+    if obj.type in {"CURVE", "SURFACE", "FONT"}:  # Blender does not refresh the bounds of a bent curve
+        mesh = obj.to_mesh()
+        if mesh and mesh.vertices:
+            low, high = ([pick(v.co[k] for v in mesh.vertices) for k in range(3)] for pick in (min, max))
+            box = [Vector((x, y, z)) for x in (low[0], high[0]) for y in (low[1], high[1])
+                   for z in (low[2], high[2])]
+        obj.to_mesh_clear()
     if obj.type == "EMPTY" or all(c == box[0] for c in box):
         box = [Vector(v) * ARM / scale for v in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
     return [[c * scale for c in obj.matrix_world @ p] for p in [Vector(), *box]]

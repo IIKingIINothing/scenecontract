@@ -153,12 +153,36 @@ wheel = box("Wheel", (1, 0, 0))
 drive(wheel, "rotation_euler", 1)
 ring = box("Ring", (0, 1, 0))
 ring.modifiers.new("Copies", "ARRAY").count = 3
+bpy.ops.object.select_all(action="DESELECT")
+rounded = box("Rounded", (0, 2, 0))  # rounding the edges leaves the bounds as they were
+rounded.modifiers.new("Round", "BEVEL").width = .03
+line = bpy.data.curves.new("Cable", "CURVE")
+line.dimensions, line.bevel_depth = "3D", .01
+spline = line.splines.new("POLY")
+spline.points.add(1)
+spline.points[0].co, spline.points[1].co = (0, 3, 0, 1), (.5, 3, 0, 1)
+cable = bpy.data.objects.new("Cable", line)
+scene.collection.objects.link(cable)
+hook = cable.modifiers.new("Bend", "HOOK")
+hook.object = arm
+hook.vertex_indices_set([1])
+hook.matrix_inverse = arm.matrix_world.inverted()
 bpy.context.view_layer.update()
 bpy.ops.wm.save_as_mainfile(filepath=folder + "/rig.blend")
 bpy.ops.export_scene.gltf(filepath=folder + "/default.glb")
 scene_mode = dict(export_animation_mode="SCENE", export_anim_scene_split_object=False)
 bpy.ops.export_scene.gltf(filepath=folder + "/scene.glb", **scene_mode)
 bpy.ops.export_scene.gltf(filepath=folder + "/right.glb", export_apply=True, **scene_mode)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.frame_start, scene.frame_end = 1, 121  # more than 60, so some frames are not sampled
+box("Falling", (0, 0, 5))
+bpy.ops.rigidbody.object_add()
+box("Still", (3, 0, 0))
+bpy.ops.wm.save_as_mainfile(filepath=folder + "/physics.blend")
+bpy.ops.export_scene.gltf(filepath=folder + "/physics.glb", **scene_mode)
+bpy.ops.export_scene.gltf(filepath=folder + "/no_physics.glb", export_animations=False)
 """
 
 
@@ -174,31 +198,42 @@ class BlenderCompareTests(unittest.TestCase):
         subprocess.run([BLENDER, "--background", "--factory-startup", "--python-exit-code", "2",
                         "--python", str(script), "--", cls.tmp.as_posix()], check=True, capture_output=True)
 
-    def problems(self, name, **options):
-        report = check_export(BLENDER, self.tmp / "rig.blend", self.tmp / f"{name}.glb",
+    def problems(self, name, scene="rig", **options):
+        report = check_export(BLENDER, self.tmp / f"{scene}.blend", self.tmp / f"{name}.glb",
                               Path(tempfile.mkdtemp(dir=self.tmp)) / "out", **options)
         return report["verdict"], {n: r["problem"] for n, r in report["parts"].items() if r["problem"]}
 
     def test_default_export_loses_the_driven_part_and_the_modifier(self):
         self.assertEqual(self.problems("default"),
-                         ("FAIL", {"Wheel": "out of place", "Ring": "different shape"}))
+                         ("FAIL", {"Wheel": "out of place", "Ring": "different shape",
+                                   "Rounded": "different shape", "Cable": "different shape"}))
 
     def test_scene_mode_keeps_motion_and_loses_the_modifier(self):
-        self.assertEqual(self.problems("scene"), ("FAIL", {"Ring": "different shape"}))
-        self.assertEqual(self.problems("scene", ignore=["Ring"]), ("PASS", {}))
+        lost = ["Ring", "Rounded", "Cable"]
+        self.assertEqual(self.problems("scene"), ("FAIL", dict.fromkeys(lost, "different shape")))
+        self.assertEqual(self.problems("scene", ignore=lost), ("PASS", {}))
 
     def test_right_settings_pass(self):
-        self.assertEqual(self.problems("right"), ("PASS", {}))
+        self.assertEqual(self.problems("right", ignore=["Cable"]), ("PASS", {}))
+
+    def test_cable_pulled_by_a_hook_is_seen(self):
+        """glTF cannot store this bend, and Blender keeps reporting the cable's first bounds."""
+        self.assertEqual(self.problems("right"), ("FAIL", {"Cable": "different shape"}))
+
+    def test_physics_is_played_in_turn(self):
+        self.assertEqual(self.problems("physics", "physics"), ("PASS", {}))
+        self.assertEqual(self.problems("no_physics", "physics"), ("FAIL", {"Falling": "out of place"}))
 
     def test_command_line(self):
         with contextlib.redirect_stdout(io.StringIO()) as shown, contextlib.redirect_stderr(io.StringIO()):
             for name, code in (("right", 0), ("default", 1)):
                 self.assertEqual(main([str(self.tmp / "rig.blend"), str(self.tmp / f"{name}.glb"), "--output",
-                                       str(self.tmp / f"cli_{name}"), "--blender", BLENDER]), code)
+                                       str(self.tmp / f"cli_{name}"), "--blender", BLENDER,
+                                       "--ignore", "Cable"]), code)
             self.assertEqual(main([str(self.tmp / "rig.blend"), str(self.tmp / "right.glb"), "--output",
                                    str(self.tmp / "cli_none"), "--blender", BLENDER, "--ignore", "Nothing"]), 2)
-        self.assertIn("3 of 3 parts match", shown.getvalue())
-        self.assertEqual(len(json.loads((self.tmp / "cli_right/report.json").read_text("utf8"))["parts"]), 3)
+        self.assertIn("4 of 4 parts match", shown.getvalue())
+        self.assertEqual(len(json.loads((self.tmp / "cli_right/report.json").read_text("utf8"))["parts"]), 4)
 
     def test_wrong_files(self):
         with self.assertRaisesRegex(CheckError, "Expected a .glb"):

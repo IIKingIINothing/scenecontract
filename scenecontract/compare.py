@@ -153,6 +153,9 @@ def _compare(file, scene, tolerance, clip, tracks):
         shape = max(math.dist(_apply(m, a), _apply(m, b)) * scale
                     for m, box in zip(part["matrices"], part["boxes"]) if box
                     for a, b in zip(_corners(box), _corners(boxes[name])))
+        # The gap between the two surfaces is in the part's own units, so apply its largest scale
+        stretch = max(math.hypot(*(line[c] for line in part["matrices"][0])) for c in range(3))
+        shape = max(shape, part.get("surface_gap", 0) * stretch * scale)
         row.update(place_error_m=error, shape_error_m=shape, frame=frame,
                    verdict=verdict(error, noise, tolerance))
         if row["verdict"] == FAIL:

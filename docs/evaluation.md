@@ -160,6 +160,33 @@ Plans, expected results and the selection rule were written before the checks.
 
 One of the two that match only together also has four parts bent by a skeleton, which were not checked. One of the failures is a scene with alternative actions, which its maker may have meant to export separately. The single failure in the last column is one part of 243 that loses a constant rotation. **Four files are too few for a rate.** They show that the default export and the scene's own playback often differ. They do not show how often a client would be affected.
 
+## 11. Twenty four animated models made by other people
+
+The plan, the selection rule and the predictions were frozen before any file was opened. Of 1,206 GitHub repositories found, the files of 400 owners were tried in a fixed order, and 24 files had parts that move without needing a skeleton. Each was exported by Blender 5.2.6 on Linux in four ways, and version 2.5.0 checked all 96 exports. The right answers came from a separate script that follows points on every part through Blender's own importer.
+
+| Export | Exports with a fault | Caught | False alarms | No verdict |
+|---|---:|---:|---:|---:|
+| Default | 22 of 24 | 21 | 0 of 2 | 2 |
+| Scene mode, modifiers applied | 20 of 24 | 19 | 0 of 4 | 3 |
+| Default, modifiers applied, Bake All Objects | 21 of 24 | 20 | 0 of 3 | 3 |
+| Scene mode, modifiers applied, one clip | 8 of 24 | 8 | 0 of 16 | 4 |
+
+The faults in the first three rows are mostly one thing: the motion is split into a clip per object, and only one clip plays. With all clips played together, 5, 16 and 11 files match. The last row was added after seeing the first three.
+
+By part, version 2.5.0 was less good. It passed 95 faulty parts in 5 files and failed 5 correct parts in 2 files:
+
+* **Cables bent by hooks.** Blender does not refresh the bounds of a bent curve, and the checker trusted them.
+* **Changes inside a part's bounds**, such as bevels left out by the default export.
+* **Physics.** The checker skipped frames. Blender's physics is only right when each frame is played in turn, so falling parts seemed to stand still.
+
+Version 2.6 fixes these. It gives the right answer for every part it can judge in the same 96 exports. **Those are the files that revealed the faults, so this is no estimate for new files.**
+
+A short script that compares part origins at three frames flagged 54 of the 71 faulty exports (three of those because Blender could not import the file) and 3 of the 25 correct ones. In the one clip exports it flagged 2 of 8. The glTF validator flagged 3 of 71.
+
+**Contracts.** Twelve were written by Claude from object names and parenting. On the `.blend` files 4 passed at the first try and 9 after corrections. Every correction was an error in the contract. Three could not be described, because the control is a bone, sits on a path or is driven by a constraint. On the exported files only 3 of the 12 controls slide or turn on one axis, which is all a contract can describe.
+
+**No person was timed.** Whether this is faster than looking is still unknown.
+
 ## Mistakes found on the way
 
 * The first comparison of the bike looked only at positions. It called a file perfect while the chain was missing, and called a repair complete while 38 parts had lost their smoothing and bevels. The comparison in version 2.5 checks shape and found both.
@@ -172,7 +199,7 @@ One of the two that match only together also has four parts bent by a skeleton, 
 
 ## Not yet tested
 
-The `.glb` reader on files made outside Blender. Blender on Linux or macOS, and any Blender except 5.2.6. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Older Python versions are untested.
+The `.glb` reader on files made outside Blender. Blender on macOS, and any Blender except 5.2.6. All tests pass with Blender 5.2.6 on Linux. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Older Python versions are untested.
 
 ## Next
 

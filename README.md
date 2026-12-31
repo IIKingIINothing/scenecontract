@@ -66,7 +66,9 @@ The report lists parts that are missing, empty, out of place or a different shap
 * `--clip NAME` picks a clip. Without it, the clip with the most motion is checked. If that fails, all clips are tried together and the report says whether that would match.
 * `--ignore PART` leaves a part out. The report says so.
 
-A scene exported as several separate actions will fail against the scene's timeline, even if that was intended. Parts bent by a skeleton, reshaped by morph targets or made by instancing are listed as not checked, and the verdict is then INCONCLUSIVE at best. A change of shape that stays inside a part's bounds is missed.
+**To export a scene that plays as one clip**, set Animation mode to Scene and switch off "Split Animation by Object", which Blender 5.2.6 leaves on. With it on, every object gets its own clip, and a player that runs one clip moves one object. For parts shaped by modifiers, also switch on Apply Modifiers, which drops shape keys on the parts it applies to.
+
+A scene exported as several separate actions will fail against the scene's timeline, even if that was intended. Parts bent by a skeleton, reshaped by morph targets or made by instancing are listed as not checked, and the verdict is then INCONCLUSIVE at best. The surface of each rigid part is also compared at the first frame, at up to 200 points from each side, so a change smaller than the spacing of those points can be missed.
 
 ## Write a contract
 
@@ -101,7 +103,7 @@ Blender stores positions as 32 bit floats. When that rounding could change the a
 ## What it cannot see
 
 * Anything between the tested positions of a `.blend`. The report states the largest gap.
-* A change inside a part's bounding box, or shape changes from morph targets.
+* In a contract, a change inside a part's bounding box. In both checks, shape changes from morph targets.
 * Parts you did not list.
 * Materials, collisions and image quality.
 * Several `.glb` clips played together. Each is judged alone.
@@ -109,9 +111,9 @@ Blender stores positions as 32 bit floats. When that rounding could change the a
 
 ## What is untested
 
-* Blender on Linux or macOS, and any Blender version except 5.2.6 on Windows. The parts that need only Python also pass on Linux, with Python 3.12 and 3.13.
+* Blender on macOS, and any Blender version except 5.2.6 on Windows and Linux.
 * Exported files made by tools other than Blender.
-* Finished scenes with constraints, drivers or animation. Four real interiors have been checked, and none contained any.
+* Contracts on many outside scenes. Twelve were tried, and most animated controls could not be described ([section 11](docs/evaluation.md)).
 * Contracts written by anyone but the author.
 
 [docs/evaluation.md](docs/evaluation.md) has the measurements, the mistakes made on the way and what they do not show.
