@@ -232,6 +232,18 @@ Both files also had real faults, so no correct export was failed.
 
 These last fixes came after seeing both sets, so the clean result on them is again no estimate for new files.
 
+## 13. A part that changes shape later
+
+Version 2.6.0 compared surfaces at the first frame only. A dent that appeared later passed if the part's bounding box stayed the same. The surface is now followed through every sampled frame. The idea came from a check by corner movement, but corners can slide along a flat surface without changing it. So movement only decides when to look, and the search from section 12 decides the verdict.
+
+* **Eleven made up scenes, all judged right.** Dents of 5 and 1.5 mm, a dent under a stretched part, a hole that opens and a wave fail. A dent of 0.8 mm, a dent under a squashed part, corners that slide in a flat face, a mesh that gets finer, a part that grows and a part that shrinks away pass. A twelfth case, a face that disappears while every corner stays, is in the tests.
+* **The 176 exports of 44 outside models.** No verdict changed on any export or on any of the 28,208 parts. This is thin evidence against false alarms: in one export each of 41 models, only 2 of 5,096 passing parts changed shape by more than 0.01 mm. The made up scenes test that side harder.
+* **One late dent was planted in a passing part of 41 outside models**, at a random corner. The dents were measured separately. Of 40 over 1 mm, 2.6.0 caught 7, through the bounding box. The new code catches 39. The 41st dent is 0.08 mm deep and passes. See [evidence/late_dents.csv](../evidence/late_dents.csv).
+* **The miss** is a dent of 1.33 mm. The search looks at five points on each triangle and found 0.33 mm. In the ones it caught, it found 54 to 100 percent of the true depth. So a gap just over the allowed error can pass.
+* **The cost:** 21 percent more time in nine runs on seven models (73 to 89 seconds in total).
+
+The planted dents came after the code was written, and nothing was changed because of them.
+
 ## Mistakes found on the way
 
 * The first comparison of the bike looked only at positions. It called a file perfect while the chain was missing, and called a repair complete while 38 parts had lost their smoothing and bevels. The comparison in version 2.5 checks shape and found both.

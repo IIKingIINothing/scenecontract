@@ -155,6 +155,53 @@ def gap(a, b, enough):
     return worst, whole
 
 
+def positions(evaluated, graph):
+    """Corners and the number of faces, without the cost of cutting the faces into triangles."""
+    if evaluated.type != "MESH":
+        points, faces = scene_surface(evaluated, graph)
+        return points, len(faces)
+    points = numpy.empty(3 * len(evaluated.data.vertices), numpy.float32)
+    evaluated.data.vertices.foreach_get("co", points)
+    return points.reshape(-1, 3), len(evaluated.data.polygons)
+
+
+class Later:
+    """Watches one part, whose shape in the file never changes, for a change of shape in the scene.
+
+    A corner that has moved by some distance can change the gap between the surfaces by no more than
+    that. So most frames need one subtraction, and only the others need the full search.
+    """
+
+    def __init__(self, points, gap_there, stored, tolerance):
+        self.points, self.count = points
+        self.gap, self.stored, self.tolerance = gap_there, stored, tolerance
+        self.known = None  # whether the verdict on the shape can no longer change
+
+    def look(self, evaluated, graph, unit_scale):
+        """The first gap over the allowed error, in metres, and whether every triangle was looked at."""
+        size = numpy.abs(evaluated.matrix_world.to_scale()) * unit_scale
+        if self.known is None:
+            self.known = self.gap * size.max() >= self.tolerance  # wrong from the start
+        if self.known:
+            return None
+        points, count = positions(evaluated, graph)
+        if (len(points), count) == (len(self.points), self.count):
+            moved = 0.0 if numpy.array_equal(points, self.points) else \
+                float(numpy.linalg.norm((points - self.points) * size, axis=1).max())
+            if self.gap * size.max() + moved < self.tolerance:
+                return None
+        here, faces = scene_surface(evaluated, graph)
+        stored, triangles = self.stored
+        if not len(faces) or numpy.linalg.norm(numpy.ptp(here, 0) * size) < self.tolerance:
+            return None  # nothing to see
+        found, whole = gap((here * size, faces), (stored * size, triangles), 10 * self.tolerance)
+        if found is None or not whole or found >= self.tolerance:
+            self.known = True
+            return found or 0.0, whole and found is not None
+        self.points, self.count, self.gap = points, count, found / max(size.min(), 1e-30)
+        return None
+
+
 def main():
     job_path, out_path = sys.argv[sys.argv.index("--") + 1:]
     if not bpy.app.background:
@@ -173,6 +220,7 @@ def main():
     surfaces = usd_surfaces(export, [o.name for o in objects]) if usd else file_surfaces(export) if export else {}
     # Physics is only right when every frame is played in turn, which is also how the exporter plays it
     in_turn = scene.rigidbody_world or any(m.type in HISTORY for o in scene.objects for m in o.modifiers)
+    watched = {}
     for frame in range(first, last + 1) if in_turn else frames:
         scene.frame_set(frame)
         if frame not in wanted:
@@ -204,6 +252,13 @@ def main():
                     x, y, z = points.T
                     part["turned_gap"], part["turned_whole"] = gap(own, (numpy.stack([x, -z, y], 1), faces), enough)
             part["matrices"].append([list(row) for row in evaluated.matrix_world][:3])
+            if part.get("surface_whole") and part["surface_gap"] is not None and part["boxes"][-1]:
+                if obj.name not in watched:
+                    watched[obj.name] = Later(positions(evaluated, graph), part["surface_gap"],
+                                              surfaces[obj.name], job["tolerance"])
+                late = watched[obj.name].look(evaluated, graph, scene.unit_settings.scale_length)
+                if late:
+                    part["late_gap"] = [late[0], frame, late[1]]
     result = {"token": job["token"], "blender": bpy.app.version_string,
               "unit_scale": scene.unit_settings.scale_length,
               "fps": scene.render.fps / scene.render.fps_base, "frames": frames, "parts": parts,
