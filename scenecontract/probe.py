@@ -30,6 +30,32 @@ def points(obj, scale):
     return [[c * scale for c in obj.matrix_world @ p] for p in [Vector(), *box]]
 
 
+def parents(obj, graph):
+    """For each parent: its position, and its matrix joined with the stored parent inverse."""
+    found = []
+    while obj.parent:
+        above = obj.parent.evaluated_get(graph).matrix_world
+        found.append((above.translation.copy(), above @ obj.matrix_parent_inverse))
+        obj = obj.parent
+    return found
+
+
+def chain(seen, scale):
+    """The largest coordinate that adds rounding to a part from its parents, and how many do so.
+
+    Blender places a child with the joined matrix. While that is the same in every pose, rounding
+    from the parents above it shifts all poses alike and does no harm.
+    """
+    far, links = 0.0, 0
+    for link in zip(*seen):
+        still = all(joined == link[0][1] for _, joined in link)
+        spots = [joined.translation for _, joined in link] + [at for at, _ in link if not still]
+        far, links = max(far, *(abs(c) * scale for spot in spots for c in spot)), links + 1
+        if still:
+            break
+    return far, links
+
+
 def measure(b, scale):
     scene, layer = bpy.context.scene, bpy.context.view_layer
     names = [b["control"], *b["follow"], *b["fixed"]]
@@ -43,6 +69,8 @@ def measure(b, scale):
     if control.library:
         raise ValueError(f"{b['name']}: control {control.name!r} is linked from another file")
 
+    above = {name: [] for name in names}
+
     def snapshot():
         layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
@@ -53,6 +81,7 @@ def measure(b, scale):
                 raise ValueError(f"{b['name']}: Blender does not evaluate {name!r}. "
                                  "It may be disabled or in an excluded collection")
             result[name] = points(evaluated, scale)
+            above[name].append(parents(obj, graph))
         return result
 
     initial = snapshot()
@@ -81,7 +110,9 @@ def measure(b, scale):
             control.matrix_world = step @ start
         poses.append(snapshot())
     restore()
-    return {"name": b["name"], "initial": initial, "poses": poses, "returned": snapshot()}
+    returned = snapshot()
+    return {"name": b["name"], "initial": initial, "poses": poses, "returned": returned,
+            "chains": {name: chain(seen, scale) for name, seen in above.items()}}
 
 
 def main():

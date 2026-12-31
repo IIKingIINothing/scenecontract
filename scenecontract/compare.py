@@ -7,7 +7,7 @@ import math
 import statistics
 
 from .delivery import Delivery, _join
-from .scoring import FAIL, INCONCLUSIVE, NOISE_STEPS, PASS, float32_step, verdict
+from .scoring import FAIL, INCONCLUSIVE, PASS, allowance, verdict
 
 
 def _corners(box):
@@ -116,8 +116,8 @@ def _compare(file, scene, tolerance, clip, tracks):
         index.update(found)
         unclear = {n for n in unclear if n not in names} | {n for n in names if names.count(n) > 1}
     parts = {n: p for n, p in scene["parts"].items() if any(p["boxes"])}
-    rows = {n: {"verdict": PASS, "problem": None, "place_error_m": None, "shape_error_m": None,
-                "frame": None} for n in parts}
+    rows = {n: {"verdict": PASS, "problem": None, "place_error_m": None,
+                "place_noise_m": None, "shape_error_m": None, "frame": None} for n in parts}
     boxes, broken = {}, _broken(file, tracks)
     for name, row in rows.items():
         node = file.nodes[index[name]] if name in index else None
@@ -157,12 +157,16 @@ def _compare(file, scene, tolerance, clip, tracks):
                 part = parts[name]
                 box = part["boxes"][k] or next(b for b in part["boxes"] if b)
                 here, there = part["matrices"][k], at(index[name])
-                error = far = 0
+                error = far = links = 0
+                above = file.parent.get(index[name])
+                while above is not None:  # a far parent brings its rounding with it
+                    far = max(far, *(abs(line[3]) / size for line in at(above)))
+                    above, links = file.parent.get(above), links + 1
                 for p in [(0, 0, 0), *_corners(box)]:
                     a = [c * scale for c in _apply(here, p)]
                     b = [c / size for c in _apply(there, p)]
                     error, far = max(error, math.dist(a, b)), max(far, *map(abs, a))
-                noise = NOISE_STEPS * float32_step(far / scale) * scale
+                noise = allowance(far / scale, links) * scale
                 place[name] = max(place[name], (error, noise, frame), key=rank)
         return place
     best = min((measure(s) for s in sorted(shifts)), key=lambda p: sum(v[0] for v in p.values()))
@@ -174,7 +178,7 @@ def _compare(file, scene, tolerance, clip, tracks):
         # The gap between the two surfaces is in the part's own units, so apply its largest scale
         stretch = max(math.hypot(*(line[c] for line in part["matrices"][0])) for c in range(3))
         shape = max(shape, part.get("surface_gap", 0) * stretch * scale)
-        row.update(place_error_m=error, shape_error_m=shape, frame=frame,
+        row.update(place_error_m=error, place_noise_m=noise, shape_error_m=shape, frame=frame,
                    verdict=verdict(error, noise, tolerance))
         if row["verdict"] == FAIL:
             row["problem"] = "out of place"

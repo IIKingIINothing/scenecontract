@@ -42,7 +42,22 @@ Correct scenes were measured at distances from 0 to 10 km, in three unit scales,
 * The allowance was doubled to 8 steps and checked on another 540 new scenes (68,040 measurements). The worst used 41 percent. None was failed in error. See [evidence/precision.csv](../evidence/precision.csv).
 * The cost: at 0.01 mm, metre scale scenes are inconclusive from 30 m out, and centimetre scale scenes from 10 m out.
 
-The allowance is measured on one simple assembly. Long parent chains could accumulate more rounding.
+**Far parents.** Version 2.6.0 set the allowance from where the part itself is. A part near the origin whose parent is far away carries the parent's rounding, so correct scenes got FAIL. The allowance now uses the largest coordinate in the chain of parents and adds 4 steps for each parent.
+
+Correct scenes were made with 1, 3 or 7 turned parents, 0 to 10 km away, at a tolerance of 0.01 mm. There are 576 for each check. Fixed code: [evidence/far_parents.csv](../evidence/far_parents.csv).
+
+| check | version | PASS | FAIL (wrong) | INCONCLUSIVE |
+|---|---|---|---|---|
+| contract | 2.6.0 | 323 | 245 | 8 |
+| contract | fixed | 252 | 0 | 324 |
+| export | 2.6.0 | 165 | 404 | 7 |
+| export | fixed | 144 | 0 | 432 |
+
+* On other scenes with up to 8 parents, the worst error used 81 percent of the allowance.
+* The cost: some correct scenes that passed before now get no verdict. At the default 1 mm nothing changes with parents 100 m away. In 240 scenes with parents 1 km away, 2.6.0 failed 1 and passed 239. The fixed code fails none, passes 52 and gives 188 no verdict.
+* On the 176 exports of 44 outside models at 1 mm, 2.6.0 and the fixed code placed all 28,208 parts alike and gave the same verdict on each. Only the placement rule differs between them, so surfaces were not searched again.
+* Parents that stay still in every tested pose add nothing in a contract check, except where the part is stored relative to them without a parent inverse.
+* These scenes use quaternion rotation for the control. With Euler angles close to 90 degrees of tilt, Blender itself places the control up to 0.24 mm off in our trials, which can fail a correct scene. That is not fixed.
 
 ## 4. The three behaviour demonstration
 

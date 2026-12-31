@@ -142,6 +142,14 @@ class Delivery:
         return [(x, y, z) for x in (low[0], high[0]) for y in (low[1], high[1])
                 for z in (low[2], high[2])]
 
+    def chain(self, i, tracks=None, time=None):
+        """The largest coordinate among a part's parents, and how many parents it has."""
+        far, links, up = 0.0, 0, i
+        while up in self.parent:
+            up, links = self.parent[up], links + 1
+            far = max(far, *map(abs, self.points(up, tracks, time)[0]))
+        return far, links
+
     def points(self, i, tracks=None, time=None):
         world, up = self._local(i, tracks or {}, time), i
         while up in self.parent:
@@ -210,5 +218,6 @@ def measure(path, behaviours):
         times = sorted({*times, *(t for v in b["values"] for t in _crossings(progress, times, v))})
         poses = [{n: file.points(i, tracks, t) for n, i in nodes.items()} for t in times]
         values = [_progress(b, initial[b["control"]], p[b["control"]]) for p in poses]
-        result.append({"initial": initial, "values": values, "poses": poses})
+        chains = {n: max(file.chain(i, tracks, t) for t in (None, *times)) for n, i in nodes.items()}
+        result.append({"initial": initial, "values": values, "poses": poses, "chains": chains})
     return result

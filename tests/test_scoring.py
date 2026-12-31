@@ -6,7 +6,7 @@ import unittest
 
 from scenecontract.contract import normalize
 from scenecontract.report import write_html
-from scenecontract.scoring import compare_rest, expected, float32_step, score_behaviour, verdict
+from scenecontract.scoring import allowance, compare_rest, expected, float32_step, score_behaviour, verdict
 
 DOOR = {"name": "Door", "control": "door", "edit": "rotate", "axis": "Z", "values": [0, 90],
         "follow": ["pull"], "fixed": ["frame"], "tolerance_m": 1e-4}
@@ -72,6 +72,24 @@ class ScoringTests(unittest.TestCase):
     def test_large_error_fails_even_when_noise_exceeds_tolerance(self):
         self.assertEqual(verdict(40, 3, 1), "FAIL")
         self.assertEqual(verdict(0, 3, 1), "INCONCLUSIVE")
+
+    def test_far_parents_widen_the_allowance(self):
+        def report(error, chains):
+            b = normalize(contract())["behaviours"][0]
+            opened = {**OPEN, "pull": [(x + error, y, z) for x, y, z in OPEN["pull"]]}
+            return score_behaviour(b, START, [START, opened], START, chains=chains)
+        far = {"pull": (1000.0, 1)}  # rounding there comes in steps of 0.06 mm
+        self.assertEqual(report(3e-4, None)["verdict"], "FAIL")
+        self.assertEqual(report(3e-4, far)["verdict"], "INCONCLUSIVE")
+        self.assertEqual(report(3e-4, {"door": (1000.0, 1)})["samples"][1]["objects"]["pull"]["verdict"], "FAIL")
+        self.assertEqual(report(.01, far)["verdict"], "FAIL")
+        moved = {**START, "pull": [(x + 3e-4, y, z) for x, y, z in START["pull"]]}
+        self.assertEqual(compare_rest(START, moved, 1e-4)["pull"]["verdict"], "FAIL")
+        self.assertEqual(compare_rest(START, moved, 1e-4, chains=far)["pull"]["verdict"], "INCONCLUSIVE")
+
+    def test_allowance_grows_with_distance_and_parents(self):
+        self.assertEqual(allowance(1), 8 * 2 ** -23)
+        self.assertEqual(allowance(2000, 3), 20 * 2 ** -13)
 
     def test_float32_step(self):
         self.assertEqual(float32_step(1), 2 ** -23)

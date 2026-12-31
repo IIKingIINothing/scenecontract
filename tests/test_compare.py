@@ -13,7 +13,7 @@ from scenecontract.cli import CheckError, check_export, main
 from scenecontract.compare import _unit_mistake, compare
 from scenecontract.delivery import read_glb
 from scenecontract.report import write_comparison
-from tests.test_delivery import HALF, TURN, write
+from tests.test_delivery import HALF, TURN, rewrite, write
 
 BLENDER = os.environ.get("SCENECONTRACT_BLENDER")
 BOX = [[0, -.1, 0], [.2, 0, .1]]  # the box in test_delivery.write, in Blender axes
@@ -28,16 +28,6 @@ def scene(door, pull, scale=1.0, box=BOX, **extra):
     return {"unit_scale": scale, "fps": 1, "frames": list(range(len(door))), "instanced_copies": 0,
             "parts": {"Door": {"matrices": door, "boxes": [box] * len(door), "surface_gap": 0},
                       "Pull": {"matrices": pull, "boxes": [box] * len(pull), "surface_gap": 0}, **extra}}
-
-
-def rewrite(path, change):
-    """Change the description inside a .glb file."""
-    doc, blob = read_glb(path)
-    change(doc)
-    text = json.dumps(doc).encode()
-    text += b" " * (-len(text) % 4)
-    path.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 28 + len(text) + len(blob), len(text),
-                                 0x4E4F534A) + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
 
 
 SLIDE = [(0, "translation", [(0, 0, 0), (1, 0, 0)])]
@@ -71,6 +61,18 @@ class CompareTests(unittest.TestCase):
         self.assertEqual(report["verdict"], "FAIL")
         self.assertEqual(report["parts"]["Door"]["verdict"], "PASS")
         self.assertIn("1 of 2 parts are out of place. Worst: Pull, 1000.00 mm at frame 1", report["findings"])
+
+    def test_far_parent_of_a_near_part(self):
+        """The door is right where the scene shows it, but hangs under a node 1 km away."""
+        def verdict(error, tolerance):
+            write(self.tmp / "a.glb", [(0, "translation", [(-1000, 0, 0), (-999, 0, 0)])], parented=True)
+            rewrite(self.tmp / "a.glb", lambda doc: doc["nodes"].append(
+                {"name": "Site", "translation": [1000, 0, 0], "children": [0]}))
+            seen = scene([place(error), place(1 + error)], [place(1 + error), place(2 + error)])
+            return compare(self.tmp / "a.glb", seen, tolerance)["verdict"]
+        self.assertEqual(verdict(3e-4, 1e-5), "INCONCLUSIVE")
+        self.assertEqual(verdict(.01, 1e-5), "FAIL")
+        self.assertEqual(verdict(3e-4, .01), "PASS")
 
     def test_positions_that_are_not_numbers_never_pass(self):
         for bad in ((float("nan"), 0, 0), (0, float("inf"), 0)):

@@ -1,4 +1,5 @@
 """End to end checks. Set SCENECONTRACT_BLENDER to a Blender executable to run them."""
+import csv
 import json
 import math
 import os
@@ -77,6 +78,18 @@ class BlenderTests(unittest.TestCase):
     def test_far_scene_needs_a_realistic_tolerance(self):
         self.assertEqual(self.run_case("far_good")["verdict"], "INCONCLUSIVE")
         self.assertEqual(self.run_case("far_good", {"tolerance_m": .005})["verdict"], "PASS")
+
+    def test_far_parents_never_fail_a_correct_scene(self):
+        out = self.tmp / "far.csv"
+        self.blender("experiments/far_parents.py", "--", str(out), "1")
+        with open(out, newline="") as file:
+            for row in csv.DictReader(file):
+                with self.subTest(**row):
+                    self.assertEqual(row["fail"], "0")
+                    if row["distance_m"] == "0":
+                        self.assertEqual(row["pass"], row["scenes"])
+                    if (row["check"], row["far_parents"], row["stored_inverse"]) == ("edit", "above", "True"):
+                        self.assertEqual(row["pass"], row["scenes"])  # parents that stay still do no harm
 
     def test_known_blind_spots(self):
         """These scenes are broken. Passing here records what the method cannot see."""

@@ -118,10 +118,11 @@ Only open scenes you trust. SceneContract never saves the scene and confirms tha
 
 Each part is measured at its origin and the eight corners of its bounding box. The error is the largest distance between where a point is and where a rigid move would put it, so one number in millimetres covers a part that lags, turns, stretches or stays behind. In a `.glb`, parts are measured at every keyframe, halfway between keyframes, and wherever the control passes a listed value.
 
-Blender stores positions as 32 bit floats. When that rounding could change the answer, the verdict is INCONCLUSIVE.
+Blender stores positions as 32 bit floats. When that rounding could change the answer, the verdict is INCONCLUSIVE. A part near the origin also carries the rounding of a parent that is far away, so the far parent counts. At the default 1 mm this starts to matter when a parent is about 1 km from the origin.
 
 ## What it cannot see
 
+* Small errors when a turned control sits within about 1 degree of 90 degrees of tilt. Blender's Euler angles lose precision there: up to 0.24 mm in our trials. A correct scene can then fail at a finer tolerance than that. Quaternion rotation avoids it.
 * Anything between the tested positions of a `.blend`. The report states the largest gap.
 * In a contract, a change inside a part's bounding box. In both checks, shape changes from morph targets.
 * Everything listed under [what a PASS covers](#what-a-pass-covers).

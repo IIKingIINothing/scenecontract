@@ -79,7 +79,7 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
         if approved or trust_scripts or positions:
             raise CheckError("--baseline, --positions and --trust-scripts apply to .blend scenes only")
         measured = delivery.measure(scene, contract["behaviours"])
-        results = [score_clip(b, m["initial"], m["values"], m["poses"])
+        results = [score_clip(b, m["initial"], m["values"], m["poses"], m["chains"])
                    for b, m in zip(contract["behaviours"], measured, strict=True)]
         return {"tool": f"scenecontract {__version__}", "scene": scene.name, "scene_sha256": before,
                 "verdict": combine(r["verdict"] for r in results), "blender": None,
@@ -89,16 +89,17 @@ def check(blender, scene, contract_path, folder, baseline=None, trust_scripts=Fa
     if digest(scene) != before:
         raise CheckError("The scene file changed during the check")
     scale = measured["unit_scale"]
-    results = [score_behaviour(b, m["initial"], m["poses"], m["returned"], scale)
+    results = [score_behaviour(b, m["initial"], m["poses"], m["returned"], scale, m["chains"])
                for b, m in zip(contract["behaviours"], measured["behaviours"], strict=True)]
-    rest, warnings = {}, []
+    rest, chains, warnings = {}, {}, []
     for m in measured["behaviours"]:
         rest.update(m["initial"])
+        chains.update({n: max(c, chains.get(n, c)) for n, c in m["chains"].items()})
     verdict = combine(r["verdict"] for r in results)
     changes = None
     if approved:
         tolerance = min(b["tolerance_m"] for b in contract["behaviours"])
-        changes = compare_rest(approved["rest_pose_m"], rest, tolerance, scale)
+        changes = compare_rest(approved["rest_pose_m"], rest, tolerance, scale, chains)
         verdict = combine([verdict, *(c["verdict"] for c in changes.values())])
     if measured["scripts_blocked"]:
         verdict = INCONCLUSIVE

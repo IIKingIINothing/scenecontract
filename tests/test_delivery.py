@@ -10,7 +10,7 @@ import unittest
 
 from scenecontract.cli import main
 from scenecontract.contract import add_positions, normalize
-from scenecontract.delivery import Delivery, measure
+from scenecontract.delivery import Delivery, measure, read_glb
 from scenecontract.scoring import score_clip
 
 HALF = math.sqrt(.5)
@@ -51,6 +51,16 @@ def write(path, tracks, parented=False, mode="LINEAR", clip="Open", kind=5126):
                                  0x4E4F534A) + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
 
 
+def rewrite(path, change):
+    """Change the description inside a .glb file."""
+    doc, blob = read_glb(path)
+    change(doc)
+    text = json.dumps(doc).encode()
+    text += b" " * (-len(text) % 4)
+    path.write_bytes(struct.pack("<4sIIII", b"glTF", 2, 28 + len(text) + len(blob), len(text),
+                                 0x4E4F534A) + text + struct.pack("<I4s", len(blob), b"BIN\0") + blob)
+
+
 class DeliveryTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -61,7 +71,7 @@ class DeliveryTests(unittest.TestCase):
         write(self.tmp / "a.glb", tracks, **options)
         b = normalize({"schema": "scenecontract/2", "behaviours": [behaviour]})["behaviours"][0]
         m = measure(self.tmp / "a.glb", [b])[0]
-        return score_clip(b, m["initial"], m["values"], m["poses"])
+        return score_clip(b, m["initial"], m["values"], m["poses"], m["chains"])
 
     def test_child_follows_slide_and_turn(self):
         self.assertEqual(self.score(SLIDE, [(0, "translation", [(0, 0, 0), (1, 0, 0)])],
@@ -69,6 +79,23 @@ class DeliveryTests(unittest.TestCase):
         report = self.score(SWING, [(0, "rotation", TURN)], parented=True)
         self.assertEqual(report["verdict"], "PASS")
         self.assertAlmostEqual(report["samples"][-1]["value"], 90, 4)
+
+    def test_far_parent_of_a_near_part(self):
+        """A pull near the origin hangs under a node 1 km away, where steps are 0.06 mm."""
+        for error, verdict in ((0, "INCONCLUSIVE"), (3e-4, "INCONCLUSIVE"), (.01, "FAIL")):
+            write(self.tmp / "a.glb", [(0, "translation", [(0, 0, 0), (1, 0, 0)]),
+                                       (1, "translation", [(-999, 0, 0), (-999 + error, 0, 0)])])
+
+            def far(doc):
+                doc["nodes"][0]["children"] = [3]
+                doc["nodes"][1]["translation"] = [-999, 0, 0]
+                doc["nodes"].append({"name": "Site", "translation": [1000, 0, 0], "children": [1]})
+            rewrite(self.tmp / "a.glb", far)
+            b = normalize({"schema": "scenecontract/2", "behaviours": [SLIDE]})["behaviours"][0]
+            m = measure(self.tmp / "a.glb", [b])[0]
+            self.assertEqual(m["chains"], {"Door": (0, 0), "Pull": (1001, 2), "Frame": (0, 0)})
+            report = score_clip(b, m["initial"], m["values"], m["poses"], m["chains"])
+            self.assertEqual(report["verdict"], verdict)
 
     def test_part_missing_from_the_clip(self):
         report = self.score(SLIDE, [(0, "translation", [(0, 0, 0), (1, 0, 0)])])

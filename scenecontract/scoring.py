@@ -8,12 +8,22 @@ import math
 
 PASS, FAIL, INCONCLUSIVE = "PASS", "FAIL", "INCONCLUSIVE"
 NOISE_STEPS = 8  # allowance in float32 steps, measured by experiments/precision.py
+LINK_STEPS = 4  # more for each parent above the part, measured by experiments/far_parents.py
 
 
 def float32_step(size):
     """Gap between neighbouring 32 bit floats near this size. Blender stores transforms so."""
     size = abs(size)
     return 2.0 ** (math.frexp(size)[1] - 24) if size > 2.0 ** -126 else 2.0 ** -149
+
+
+def allowance(size, links=0):
+    """Rounding to expect in a position found through this many parents.
+
+    `size` is the largest coordinate met on the way, not only where the part ends up: a part near
+    the origin still carries the rounding of a parent that is far away.
+    """
+    return (NOISE_STEPS + LINK_STEPS * links) * float32_step(size)
 
 
 def direction(axis):
@@ -56,19 +66,23 @@ def _check(pose, names):
             raise ValueError(f"Invalid coordinates for {name!r}")
 
 
-def _compare(goal, actual, tolerance, scale, origin_only):
+def _compare(goal, actual, tolerance, scale, origin_only, chain):
     if len(goal) != len(actual):
         raise ValueError("The number of measured points changed between poses")
     distances = [math.dist(g, a) for g, a in zip(goal, actual)]
-    size = max(abs(c) for p in [*goal, *actual] for c in p)
-    noise = NOISE_STEPS * float32_step(size / scale) * scale
+    size = max(chain[0], *(abs(c) for p in [*goal, *actual] for c in p))
+    noise = allowance(size / scale, chain[1]) * scale
     error = distances[0] if origin_only else max(distances)
     return {"error_m": error, "origin_error_m": distances[0], "noise_m": noise,
             "verdict": verdict(error, noise, tolerance)}
 
 
-def score_behaviour(b, initial, poses, returned, scale=1.0):
-    """Score every requested edit, then the return to the starting pose."""
+def score_behaviour(b, initial, poses, returned, scale=1.0, chains=None):
+    """Score every requested edit, then the return to the starting pose.
+
+    `chains` gives, for each object, the largest coordinate among its parents and how many it has.
+    """
+    chains = chains or {}
     names = [b["control"], *b["follow"], *b["fixed"]]
     if len(poses) != len(b["values"]):
         raise ValueError("Missing or unexpected samples")
@@ -83,7 +97,7 @@ def score_behaviour(b, initial, poses, returned, scale=1.0):
             goal = initial[name] if name in b["fixed"] else [
                 expected(p, b["edit"], b["axis"], value, pivot) for p in initial[name]]
             rows[name] = _compare(goal, pose[name], b["tolerance_m"], scale,
-                                  b["compare"] == "origin")
+                                  b["compare"] == "origin", chains.get(name, (0, 0)))
         samples.append({"value": value, "return_to_start": back, "objects": rows,
                         "verdict": combine(r["verdict"] for r in rows.values())})
     tested = sorted(b["values"])
@@ -92,8 +106,9 @@ def score_behaviour(b, initial, poses, returned, scale=1.0):
             "findings": _findings(b, names, samples), "samples": samples}
 
 
-def score_clip(b, initial, values, poses):
+def score_clip(b, initial, values, poses, chains=None):
     """Score a delivered clip. Its own control motion supplies the edits."""
+    chains = chains or {}
     names = [b["control"], *b["follow"], *b["fixed"]]
     pivot, samples = initial[b["control"]][0], []
     for pose in (initial, *poses):
@@ -103,7 +118,8 @@ def score_clip(b, initial, values, poses):
         for name in names:
             goal = initial[name] if name in b["fixed"] else [
                 expected(p, b["edit"], b["axis"], value, pivot) for p in initial[name]]
-            rows[name] = _compare(goal, pose[name], b["tolerance_m"], 1.0, b["compare"] == "origin")
+            rows[name] = _compare(goal, pose[name], b["tolerance_m"], 1.0, b["compare"] == "origin",
+                                  chains.get(name, (0, 0)))
         samples.append({"value": value, "return_to_start": False, "objects": rows,
                         "verdict": combine(r["verdict"] for r in rows.values())})
     findings = _findings(b, names, samples)
@@ -148,13 +164,14 @@ def _findings(b, names, samples):
     return out
 
 
-def compare_rest(before, after, tolerance, scale=1.0):
+def compare_rest(before, after, tolerance, scale=1.0, chains=None):
     """Compare two starting poses, to find parts that moved between revisions."""
+    chains = chains or {}
     rows = {}
     for name in sorted(set(before) | set(after)):
         if name not in before or name not in after:
             rows[name] = {"verdict": INCONCLUSIVE, "error_m": None}
         else:
-            r = _compare(before[name], after[name], tolerance, scale, False)
+            r = _compare(before[name], after[name], tolerance, scale, False, chains.get(name, (0, 0)))
             rows[name] = {"verdict": r["verdict"], "error_m": r["error_m"]}
     return rows
