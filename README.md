@@ -125,6 +125,7 @@ Blender stores positions as 32 bit floats. When that rounding could change the a
 
 * Small errors when a turned control sits within about 1 degree of 90 degrees of tilt. Blender's Euler angles lose precision there: up to 0.24 mm in our trials. A correct scene can then fail at a finer tolerance than that. Quaternion rotation avoids it.
 * Anything between the tested positions of a `.blend`. The report states the largest gap.
+* Whether rigid body physics that is not baked repeats itself. Blender can work the same scene out differently each time it opens, so the same file can fail one check and pass the next. The report says so. Bake the physics first.
 * In a contract, a change inside a part's bounding box. In both checks, shape changes from morph targets.
 * Everything listed under [what a PASS covers](#what-a-pass-covers).
 * Parts you did not list.

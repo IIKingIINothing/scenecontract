@@ -261,7 +261,10 @@ def main():
                     seen = watched[obj.name, name].look(evaluated, graph, scene.unit_settings.scale_length)
                     if seen:
                         part[late] = [seen[0], frame, seen[1]]
+    physics = scene.rigidbody_world
     result = {"token": job["token"], "blender": bpy.app.version_string,
+              "unbaked_physics": bool(physics and physics.enabled and physics.collection
+                                      and physics.collection.objects and not physics.point_cache.is_baked),
               "unit_scale": scene.unit_settings.scale_length,
               "fps": scene.render.fps / scene.render.fps_base, "frames": frames, "parts": parts,
               "instanced_copies": copies, "scripts_blocked": bool(bpy.app.autoexec_fail)}

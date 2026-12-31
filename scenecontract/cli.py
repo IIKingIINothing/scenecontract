@@ -140,6 +140,10 @@ def check_export(blender, scene, export, folder, tolerance=.001, clip=None, fram
         warnings.append(f"Left out on request: {', '.join(ignore)}.")
     if seen["instanced_copies"]:
         warnings.append(f"{seen['instanced_copies']} instanced copies in the scene were not checked.")
+    if seen["unbaked_physics"]:
+        warnings.append("This scene's rigid body physics is not baked. Blender can work it out differently "
+                        "each time, so parts may be out of place in one check and in place in the next. "
+                        "Bake it, save the scene and export again.")
     if seen["scripts_blocked"]:
         result["verdict"] = INCONCLUSIVE
         warnings.append("This scene contains scripts that were blocked, so its motion may be wrong "

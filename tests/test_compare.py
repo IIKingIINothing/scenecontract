@@ -436,6 +436,12 @@ class BlenderCompareTests(unittest.TestCase):
         self.assertEqual(self.problems("physics", "physics"), ("PASS", {}))
         self.assertEqual(self.problems("no_physics", "physics"), ("FAIL", {"Falling": "out of place"}))
 
+    def test_physics_that_is_not_baked_is_mentioned(self):
+        for scene, expected in (("physics", 1), ("rig", 0)):
+            report = check_export(BLENDER, self.tmp / f"{scene}.blend", self.tmp / "right.glb",
+                                  self.tmp / f"note_{scene}", ignore=[])
+            self.assertEqual(sum("not baked" in w for w in report["warnings"]), expected)
+
     def test_missing_faces_are_seen_when_every_corner_is_there(self):
         self.assertEqual(self.problems("grid", "grid"), ("PASS", {}))
         for name in ("hole1", "hole2"):
