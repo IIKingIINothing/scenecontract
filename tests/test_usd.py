@@ -101,6 +101,41 @@ class UsdTests(unittest.TestCase):
                 self.assertEqual(report["verdict"], "INCONCLUSIVE")
                 self.assertIn(text, report["parts"]["Pull"]["problem"])
 
+    def test_shape_that_ignores_its_part_is_not_judged(self):
+        """The part moves in the file, but its shape is told to ignore every transform above it."""
+        def detach(stage):
+            part = UsdGeom.Xform.Define(stage, "/Part")
+            part.GetPrim().CreateAttribute("userProperties:blender:object_name", Sdf.ValueTypeNames.String).Set("Pull")
+            move = part.AddTranslateOp()
+            for t, x in enumerate((1, 2)):
+                move.Set(Gf.Vec3d(x, 0, 0), t)
+            Sdf.CopySpec(stage.GetRootLayer(), "/Pull", stage.GetRootLayer(), "/Part/Shape")
+            stage.RemovePrim("/Pull")
+            shape = UsdGeom.Mesh.Get(stage, "/Part/Shape")
+            shape.GetPrim().RemoveProperty("xformOp:translate")
+            shape.ClearXformOpOrder()
+            if ignore:
+                shape.AddTranslateOp().Set(Gf.Vec3d(1, 0, 0))
+                shape.SetResetXformStack(True)
+        for ignore, verdict in ((False, "PASS"), (True, "INCONCLUSIVE")):
+            self.assertEqual(self.write(change=detach)["parts"]["Pull"]["verdict"], verdict)
+
+    def test_key_times_rounded_to_32_bits(self):
+        """A far part on a turning parent, read a hair before the last key."""
+        from scenecontract.usd import UsdDelivery
+        end = float(Gf.Vec3f(250 / 24)[0])
+        self.assertGreater(end, 250 / 24)
+
+        def orbit(stage):
+            hub = UsdGeom.Xform.Define(stage, "/Hub").AddOrientOp()
+            hub.Set(Gf.Quatf(0.99355990, 0, 0, -0.11330817), 10.375)
+            hub.Set(Gf.Quatf(1, 0, 0, 7.15e-8), end)
+            UsdGeom.Xform.Define(stage, "/Hub/Far").AddTranslateOp().Set(Gf.Vec3d(50, 0, 0))
+        self.write(change=orbit)
+        file = UsdDelivery(self.path)
+        at = file.worlds({}, 250 / 24)(file.stage.GetPrimAtPath("/Hub/Far"))
+        self.assertLess(abs(at[1][3]), 1e-4)
+
     def test_positions_that_are_not_numbers(self):
         report = self.write(pull=(1, float("nan")))
         self.assertEqual(report["parts"]["Pull"]["problem"], "not numbers")

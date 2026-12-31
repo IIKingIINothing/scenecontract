@@ -3,6 +3,7 @@
 Parts are rigid shapes on the stage's own timeline, with every reference loaded and default variants.
 Blender brings the library along. Outside Blender it is the usd-core package.
 """
+import bisect
 import math
 import re
 
@@ -140,7 +141,8 @@ class UsdDelivery:
                     mesh.GetFaceVertexIndicesAttr().ValueMightBeTimeVarying():
                 return "reshaped over time, which is not measured"
             for p in chain[:chain.index(owner)]:
-                if self.geom.Xformable(p).TransformMightBeTimeVarying():
+                space = self.geom.Xformable(p)
+                if space.TransformMightBeTimeVarying() or space and space.GetResetXformStack():
                     return "made of shapes that move on their own, which is not measured"
             if mesh.GetSubdivisionSchemeAttr().Get() != "none":
                 return "a surface that viewers smooth, which is not measured"
@@ -206,6 +208,12 @@ class UsdDelivery:
 
     def worlds(self, _, time):
         """World matrices in metres with Z up, for a part's number or one of the prims above it."""
+        # Converters round the time of a key to 32 bits. Reading a hair beside a key makes USD blend two
+        # rotations, and its own rounding of a small 32 bit turn can move a distant part by centimetres.
+        k = bisect.bisect_left(self.times, time)
+        key = min(self.times[max(0, k - 1):k + 1], key=lambda t: abs(t - time), default=time)
+        if abs(key - time) <= 2 ** -23 * abs(time):
+            time = key
         at = self.geom.XformCache(self.usd.TimeCode(time * self.rate))
 
         def blender(i):
