@@ -192,6 +192,28 @@ cut.to_mesh(grid.data)
 e(filepath=folder + "/hole.usdc")
 """
 
+LATE = """
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, 11
+for name, x, depth in (("Dented", 0, .005), ("Shallow", 2, .0008), ("Still", 4, 0)):
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=8, y_subdivisions=8, size=1, location=(x, 0, 0))
+    plate = bpy.context.object
+    plate.name = name
+    for v in plate.data.vertices:
+        v.co.z = -.03 if max(map(abs, v.co)) > .49 else 0  # the rim keeps the bounds the same
+    if depth:
+        plate.shape_key_add(name="Basis")
+        key = plate.shape_key_add(name="Late")
+        for v, k in zip(plate.data.vertices, key.data):
+            k.co.z = v.co.z - depth * (max(map(abs, v.co)) < .2)
+        for frame, value in ((1, 0), (6, 0), (11, 1)):
+            key.value = value
+            key.keyframe_insert("value", frame=frame)
+bpy.context.scene.frame_set(1)
+bpy.ops.wm.save_as_mainfile(filepath=folder + "/late.blend")
+e(filepath=folder + "/late.usda", export_shapekeys=False)
+"""
+
 
 @unittest.skipUnless(BLENDER and Usd, "needs usd-core and SCENECONTRACT_BLENDER")
 class BlenderUsdTests(unittest.TestCase):
@@ -202,7 +224,7 @@ class BlenderUsdTests(unittest.TestCase):
         cls.tmp = Path(tmp.name).resolve()
         script = cls.tmp / "rig.py"
         rig = SCRIPT.split("\n\nbpy.ops.wm.read_factory_settings", 1)[0]  # the first of its scenes
-        script.write_text(rig + EXPORT + GRID, encoding="utf8")
+        script.write_text(rig + EXPORT + GRID + LATE, encoding="utf8")
         subprocess.run([BLENDER, "--background", "--factory-startup", "--python-exit-code", "2",
                         "--python", str(script), "--", cls.tmp.as_posix()], check=True, capture_output=True)
 
@@ -221,6 +243,17 @@ class BlenderUsdTests(unittest.TestCase):
     def test_missing_faces_are_seen_when_every_corner_is_there(self):
         self.assertEqual(self.problems("grid.usdc", "grid"), ("PASS", {}))
         self.assertEqual(self.problems("hole.usdc", "grid"), ("FAIL", {"Grid": "different shape"}))
+
+    def test_changes_of_shape_after_the_first_frame(self):
+        self.assertEqual(self.problems("late.usda", "late"), ("FAIL", {"Dented": "changes shape"}))
+        stage = Usd.Stage.Open(str(self.tmp / "late.usda"))
+        for prim in stage.Traverse():  # now each part has Y up axes of its own, as glTF converters write
+            if prim.IsA(UsdGeom.Mesh):
+                points = UsdGeom.Mesh(prim).GetPointsAttr()
+                points.Set([Gf.Vec3f(x, z, -y) for x, y, z in points.Get()])
+                UsdGeom.Xformable(prim.GetParent()).AddRotateXOp(opSuffix="axes").Set(90)
+        stage.Export(str(self.tmp / "late_turned.usda"))
+        self.assertEqual(self.problems("late_turned.usda", "late"), ("FAIL", {"Dented": "changes shape"}))
 
     def test_default_export_has_no_animation(self):
         verdict, problems = self.problems("default.usdc", ignore=["Cable"])

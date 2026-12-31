@@ -153,22 +153,22 @@ def _compare(file, scene, tolerance, clip, tracks):
     _, _, best, shapes, turned = min(tries, key=lambda t: t[:2])
     for name, (error, noise, frame) in best.items():
         part, row, shape = parts[name], rows[name], shapes[name]
+        late, late_frame, late_whole = part.get("turned_late_gap" if turned else "late_gap", (0, None, True))
         row.update(place_error_m=error, place_noise_m=noise, shape_error_m=shape, frame=frame,
                    verdict=verdict(error, noise, tolerance))
         if row["verdict"] == FAIL:
             row["problem"] = "out of place"
         elif shape >= tolerance:
             row.update(verdict=FAIL, problem="different shape")
-        elif part.get("late_gap", (0,))[0] >= tolerance:
-            row.update(verdict=FAIL, problem="changes shape", shape_error_m=part["late_gap"][0],
-                       frame=part["late_gap"][1])
+        elif late >= tolerance:
+            row.update(verdict=FAIL, problem="changes shape", shape_error_m=late, frame=late_frame)
         elif row["verdict"] == INCONCLUSIVE:
             row["problem"] = "too close to call at 32 bit precision"
         elif "surface_gap" not in part:
             row.update(verdict=INCONCLUSIVE, problem="its surface is stored in a form that is not read")
         elif not part.get("turned_whole" if turned else "surface_whole", True):
             row.update(verdict=INCONCLUSIVE, problem="its surface differs in too many places to search whole")
-        elif "late_gap" in part and not part["late_gap"][2]:
+        elif not late_whole:
             row.update(verdict=INCONCLUSIVE, problem="its surface changes in too many places to search whole")
     moving = [n for n, p in parts.items() if any(
         max(math.dist(_apply(m, c), _apply(p["matrices"][0], c)) for c in _corners(next(filter(None, p["boxes"]))))

@@ -247,18 +247,20 @@ def main():
                 unit = max(evaluated.matrix_world.to_scale().to_tuple(), key=abs) * scene.unit_settings.scale_length
                 own, (points, faces), enough = scene_surface(evaluated, graph), surfaces[obj.name], \
                     10 * job["tolerance"] / (abs(unit) or 1)
-                part["surface_gap"], part["surface_whole"] = gap(own, (points, faces), enough)
+                stored = {"surface": (points, faces)}
                 if usd:  # the same part, if its own axes turn out to be Y up
                     x, y, z = points.T
-                    part["turned_gap"], part["turned_whole"] = gap(own, (numpy.stack([x, -z, y], 1), faces), enough)
+                    stored["turned"] = numpy.stack([x, -z, y], 1), faces
+                for name, there in stored.items():
+                    part[name + "_gap"], part[name + "_whole"] = found, whole = gap(own, there, enough)
+                    if whole and found is not None:
+                        watched[obj.name, name] = Later(positions(evaluated, graph), found, there, job["tolerance"])
             part["matrices"].append([list(row) for row in evaluated.matrix_world][:3])
-            if part.get("surface_whole") and part["surface_gap"] is not None and part["boxes"][-1]:
-                if obj.name not in watched:
-                    watched[obj.name] = Later(positions(evaluated, graph), part["surface_gap"],
-                                              surfaces[obj.name], job["tolerance"])
-                late = watched[obj.name].look(evaluated, graph, scene.unit_settings.scale_length)
-                if late:
-                    part["late_gap"] = [late[0], frame, late[1]]
+            for name, late in (("surface", "late_gap"), ("turned", "turned_late_gap")):
+                if part["boxes"][-1] and (obj.name, name) in watched:
+                    seen = watched[obj.name, name].look(evaluated, graph, scene.unit_settings.scale_length)
+                    if seen:
+                        part[late] = [seen[0], frame, seen[1]]
     result = {"token": job["token"], "blender": bpy.app.version_string,
               "unit_scale": scene.unit_settings.scale_length,
               "fps": scene.render.fps / scene.render.fps_base, "frames": frames, "parts": parts,
