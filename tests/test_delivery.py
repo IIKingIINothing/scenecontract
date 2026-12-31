@@ -138,6 +138,15 @@ class DeliveryTests(unittest.TestCase):
                             mode="STEP")
         self.assertEqual([round(s["value"], 6) for s in report["samples"]], [0, 0, 1])
 
+    def test_step_clip_read_at_frame_times(self):
+        times = [k / 30 for k in range(1, 181)]
+        write(self.tmp / "a.glb", [(0, "translation", [(k, 0, 0) for k in range(180)])], mode="STEP")
+        file = Delivery(self.tmp / "a.glb")
+        (key, (_, values, mode)), = file.tracks("Open").items()
+        stored = [struct.unpack("<f", struct.pack("<f", t))[0] for t in times]  # what a file holds
+        got = [file.points(0, {key: (stored, values, mode)}, t)[0][0] for t in times]
+        self.assertEqual([round(x) for x in got], list(range(180)))
+
     def test_unreadable_files_are_errors_not_verdicts(self):
         slide = [(0, "translation", [(0, 0, 0), (1, 0, 0)])]
         for options, message in (({"mode": "CUBICSPLINE"}, "Cubic"), ({"clip": "Shut"}, "one clip"),

@@ -119,7 +119,8 @@ class Delivery:
                 continue
             times, values, mode = tracks[i, path]
             after = min(bisect_left(times, time), len(times) - 1)
-            if times[after] <= time or after == 0:
+            # Files store times as 32 bit floats, so a frame can seem to fall just before its own key
+            if times[after] - time <= 1e-6 * max(1, times[after]) or after == 0:
                 out[path] = values[after]
             elif mode == "STEP":
                 out[path] = values[after - 1]
