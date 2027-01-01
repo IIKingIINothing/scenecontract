@@ -1,0 +1,32 @@
+model,dent_mm,undented_y_up,dented_plain,dented_y_up,problem
+runs_030_1,4.999,PASS,FAIL,FAIL,changes shape
+runs_059_0,5.000,PASS,FAIL,FAIL,different shape
+runs_095_0,4.997,PASS,FAIL,FAIL,changes shape
+runs_097_1,4.634,PASS,FAIL,FAIL,changes shape
+runs_118_0,4.991,PASS,FAIL,FAIL,changes shape
+runs_137_1,3.341,PASS,FAIL,FAIL,changes shape
+runs_153_0,4.980,PASS,FAIL,FAIL,changes shape
+runs_168_0,5.000,PASS,FAIL,FAIL,changes shape
+runs_182_1,5.000,PASS,FAIL,FAIL,changes shape
+runs_183_0,2.877,PASS,FAIL,FAIL,changes shape
+runs_295_0,4.266,PASS,FAIL,FAIL,changes shape
+runs_327_1,4.999,PASS,FAIL,FAIL,changes shape
+runs_340_0,5.000,PASS,FAIL,FAIL,different shape
+runs_349_0,4.966,PASS,FAIL,FAIL,changes shape
+runs3_016_1,4.999,PASS,FAIL,FAIL,changes shape
+runs3_031_0,4.997,INCONCLUSIVE,INCONCLUSIVE,INCONCLUSIVE,"a surface that viewers smooth, which is not measured"
+runs3_039_0,3.156,PASS,FAIL,FAIL,changes shape
+runs3_064_0,4.659,PASS,FAIL,FAIL,changes shape
+runs3_101_1,3.146,PASS,FAIL,FAIL,changes shape
+runs3_106_1,2.192,PASS,FAIL,FAIL,different shape
+runs3_134_0,4.983,PASS,FAIL,FAIL,changes shape
+runs3_143_0,5.462,PASS,FAIL,FAIL,changes shape
+runs3_150_0,5.000,PASS,FAIL,FAIL,changes shape
+runs3_202_0,4.153,PASS,FAIL,FAIL,changes shape
+runs3_221_0,4.619,PASS,FAIL,FAIL,changes shape
+runs3_229_0,1.766,PASS,FAIL,FAIL,changes shape
+runs3_282_0,5.000,PASS,FAIL,FAIL,changes shape
+runs3_306_4,5.000,PASS,FAIL,FAIL,different shape
+runs3_317_0,4.550,PASS,FAIL,FAIL,changes shape
+runs3_376_4,5.000,PASS,FAIL,FAIL,different shape
+runs3_381_0,5.000,PASS,FAIL,FAIL,changes shape

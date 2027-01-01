@@ -55,7 +55,7 @@ Correct scenes were made with 1, 3 or 7 turned parents, 0 to 10 km away, at a to
 
 * On other scenes with up to 8 parents, the worst error used 81 percent of the allowance.
 * The cost: some correct scenes that passed before now get no verdict. At the default 1 mm nothing changes with parents 100 m away. In 240 scenes with parents 1 km away, 2.6.0 failed 1 and passed 239. The fixed code fails none, passes 52 and gives 188 no verdict.
-* On the 176 exports of 44 outside models at 1 mm, 2.6.0 and the fixed code placed all 28,208 parts alike and gave the same verdict on each. Only the placement rule differs between them, so surfaces were not searched again.
+* On the 176 exports of 44 outside models at 1 mm, 2.6.0 and the fixed code placed all 28,208 parts alike and gave the same verdict on each. Only the placement rule differs between them, so surfaces were not searched again. The complete version 2.7.0 was later run on all of them, surfaces included, and no verdict changed.
 * Parents that stay still in every tested pose add nothing in a contract check, except where the part is stored relative to them without a parent inverse.
 * These scenes use quaternion rotation for the control. With Euler angles close to 90 degrees of tilt, Blender itself places the control up to 0.24 mm off in our trials, which can fail a correct scene. That is not fixed.
 
@@ -200,7 +200,7 @@ A short script that compares part origins at three frames flagged 54 of the 71 f
 
 **Contracts.** Twelve were written by Claude from object names and parenting. On the `.blend` files 4 passed at the first try and 9 after corrections. Every correction was an error in the contract. Three could not be described, because the control is a bone, sits on a path or is driven by a constraint. On the exported files only 3 of the 12 controls slide or turn on one axis, which is all a contract can describe.
 
-**No person was timed.** Whether this is faster than looking is still unknown.
+**No person was timed in this test.** Whether this is faster than looking is still unknown.
 
 ## 12. Twenty more models, and what the first three fixes missed
 
@@ -244,6 +244,38 @@ Version 2.6.0 compared surfaces at the first frame only. A dent that appeared la
 
 The planted dents came after the code was written, and nothing was changed because of them.
 
+## 14. OpenUSD files
+
+Version 2.7.0 can compare a scene with a USD export. It reads the file with Pixar's own library. Truth in both tests below was decided by a separate checker that shares no code with SceneContract and follows sample points of every part, at 1 mm.
+
+**First test: 120 files from the 24 models of section 11**, 48 of them written by Adobe's glTF converter.
+
+| | Files | FAIL | No verdict | PASS |
+|---|---:|---:|---:|---:|
+| Faulty | 62 | 59 | 3 | 0 |
+| Correct | 49 | 0 | 16 | 33 |
+| The separate checker could not decide | 9 | 5 | 4 | 0 |
+
+Two faults of the tool were found in these files and then fixed, so this is no estimate for new ones.
+
+**Second test: 17 fresh models, 83 files.** The plan and the code were frozen before any of these models was opened. The aim was 30 models, and the search found 17.
+
+| | Files | FAIL | No verdict | PASS |
+|---|---:|---:|---:|---:|
+| Faulty | 62 | 56 | 6 | 0 |
+| Correct | 21 | 5 | 2 | 14 |
+
+* **The five correct files that failed were examined.** In four the tool was right and the separate checker was blind to the fault. One was a real false alarm: the tool read the file a hair beside a stored moment, and rounding moved a distant planet by 35 mm.
+* **Few models.** In the two main groups, of 12 and 7 faulty files, none passed. The true share that passes could still be up to 24 and 35 percent (95 percent ranges).
+* **Planted faults.** The frozen code caught 15 of 15 missing faces and 12 of 12 parts left behind. It caught 0 of 12 shapes that were told to ignore their part's movement.
+* **Three changes came after this test:** the false alarm is gone, shapes that ignore their part get no verdict, and the report says when physics is not baked. Results with them are no estimate for new files.
+
+**Parts with Y up axes.** Converters often store each part with Y up axes of its own. Files were rewritten that way by a separate script and checked against their scenes. All 11 made up scenes of section 13 were judged right, as with the plain files. In 31 of the outside models of section 13 that could be checked quickly, the same late dents were planted. 30 were caught, in the plain and the Y up files alike, and the undented part passed each time. The 31st is in a smoothed part, which gets no verdict. See [evidence/late_dents_usd.csv](../evidence/late_dents_usd.csv).
+
+**Physics that is not baked** can differ each time Blender opens a scene. One outside scene ended in 4 states in 10 identical runs of Blender 5.2.6, so the same file passed in some checks and failed in others.
+
+What the exports themselves got wrong: Blender's USD export has animation off by default, so every moving model arrived still. Three scenes with a small unit scale arrived 1,000 times too large.
+
 ## Mistakes found on the way
 
 * The first comparison of the bike looked only at positions. It called a file perfect while the chain was missing, and called a repair complete while 38 parts had lost their smoothing and bevels. The comparison in version 2.5 checks shape and found both.
@@ -256,7 +288,7 @@ The planted dents came after the code was written, and nothing was changed becau
 
 ## Not yet tested
 
-The `.glb` reader on files made outside Blender. Blender on macOS, and any Blender except 5.2.6. All tests pass with Blender 5.2.6 on Linux. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Older Python versions are untested.
+The `.glb` reader on files made outside Blender. Blender on macOS, and any Blender except 5.2.6. All tests of version 2.7.0 pass with Blender 5.2.6 on Linux. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Older Python versions are untested.
 
 ## Next
 

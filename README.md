@@ -138,7 +138,7 @@ Blender stores positions as 32 bit floats. When that rounding could change the a
 
 * Blender on macOS, and any Blender version except 5.2.6 on Windows and Linux.
 * `.glb` files made by tools other than Blender. For USD, one other tool was tried: Adobe's glTF converter.
-* How often it is wrong on new files. It was run on 176 exports of 44 outside models, passed no faulty export and failed no correct one, after faults that some of these files revealed were fixed ([sections 11 and 12](docs/evaluation.md)).
+* How often it is wrong on new files. It was run on 176 glTF exports of 44 outside models, passed no faulty export and failed no correct one, after faults that some of these files revealed were fixed ([sections 11 and 12](docs/evaluation.md)). For USD, a test on 17 fresh models passed no faulty file and failed one correct file wrongly, which is fixed. That is too few models to promise much ([section 14](docs/evaluation.md)).
 * Contracts on many outside scenes. Twelve were tried, and most animated controls could not be described ([section 11](docs/evaluation.md)).
 * Contracts written by anyone but the author.
 
