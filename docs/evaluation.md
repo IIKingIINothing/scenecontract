@@ -288,7 +288,7 @@ What the exports themselves got wrong: Blender's USD export has animation off by
 
 ## Not yet tested
 
-The `.glb` reader on files made outside Blender. Blender on macOS, and any Blender except 5.2.6. All tests of version 2.7.0 pass with Blender 5.2.6 on Linux. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Older Python versions are untested.
+The `.glb` reader on files made outside Blender. Blender on macOS, and any Blender except 5.2.6. All 116 tests of version 2.7.0 pass with Blender 5.2.6 on Linux and on Windows 11. The tests that need only Python pass on Windows with Python 3.13 and on Linux with 3.12 and 3.13. Older Python versions are untested.
 
 ## Next
 
